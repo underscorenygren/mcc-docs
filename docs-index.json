@@ -1,7 +1,7 @@
 [
   {
     "path": "mobile-auth-proxy.html",
-    "title": "Mobile Auth &amp; Proxy Architecture",
+    "title": "Mobile Auth & Proxy Architecture",
     "date": "2026-11-25",
     "topic": "mobile"
   },
@@ -13,7 +13,7 @@
   },
   {
     "path": "message-classifier-design.html",
-    "title": "Message-to-Spore Classifier &mdash; Design Doc",
+    "title": "Message-to-Spore Classifier \u2014 Design Doc",
     "date": "2026-11-18",
     "topic": ""
   },
@@ -37,7 +37,7 @@
   },
   {
     "path": "agent-modes-and-state.html",
-    "title": "Agent Behavioral Modes &amp; State Machines",
+    "title": "Agent Behavioral Modes & State Machines",
     "date": "2026-11-15",
     "topic": "agent"
   },
@@ -115,7 +115,7 @@
   },
   {
     "path": "ios-backgrounding.html",
-    "title": "iOS Backgrounding &amp; App Lifecycle",
+    "title": "iOS Backgrounding & App Lifecycle",
     "date": "2026-11-05",
     "topic": ""
   },

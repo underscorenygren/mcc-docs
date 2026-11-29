@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 
 python3 -c "
-import os, json, re
+import os, json, re, html
 from datetime import datetime
 
 docs = []
@@ -33,7 +33,7 @@ for f in sorted(os.listdir('.')):
                     if raw.endswith(suffix):
                         raw = raw[:-len(suffix)]
                 if raw:
-                    title = raw
+                    title = html.unescape(raw)
     except:
         pass
 
