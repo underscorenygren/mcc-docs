@@ -139,3 +139,24 @@ To https://github.com/underscorenygren/mcc-docs.git
 To https://github.com/underscorenygren/mcc-docs.git
    21eb436..9b6a636  main -> main
 2026-11-25T05:18:03Z published: mobile-auth-proxy.html
+fatal: Unable to create '/home/macbook/mcc-docs/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+Everything up-to-date
+2026-11-29T03:07:47Z published: docs-index.json,gen-index.sh
+[main e8bc580] auto-publish: index.html,session-reports.html
+ 2 files changed, 107 insertions(+)
+ create mode 100644 session-reports.html
+To https://github.com/underscorenygren/mcc-docs.git
+   ab65f3f..e8bc580  main -> main
+2026-12-03T17:51:44Z published: index.html,session-reports.html
+[main d5e60bb] auto-publish: low-cholesterol-eating.html
+ 1 file changed, 297 insertions(+)
+ create mode 100644 low-cholesterol-eating.html
+To https://github.com/underscorenygren/mcc-docs.git
+   e8bc580..d5e60bb  main -> main
+2026-12-03T18:46:20Z published: low-cholesterol-eating.html
