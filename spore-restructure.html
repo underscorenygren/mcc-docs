@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spore Data Restructure</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .diagram {
+    background: var(--code-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.2rem;
+    font-family: 'SF Mono', 'Fira Code', monospace;
+    font-size: 0.82rem;
+    line-height: 1.5;
+    overflow-x: auto;
+    white-space: pre;
+    color: var(--text-muted);
+    margin: 1rem 0 1.5rem;
+  }
+  .decision {
+    border-left: 3px solid var(--accent);
+    padding-left: 1rem;
+    margin: 1rem 0;
+  }
+  .decision strong {
+    color: var(--accent);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    font-size: 0.9rem;
+  }
+  th, td {
+    border: 1px solid var(--border);
+    padding: 0.5rem 0.75rem;
+    text-align: left;
+  }
+  th {
+    background: var(--surface);
+    color: var(--text);
+    font-weight: 600;
+  }
+  td {
+    color: var(--text-muted);
+  }
+  td code, th code {
+    font-size: 0.82rem;
+  }
+</style>
+</head>
+<body>
+
+<nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+  <a href="index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
+</nav>
+
+<h1>Spore Data Restructure</h1>
+<p class="subtitle">Caps, tags, versioning, and a unified viewer. Design doc for sowing item #9.</p>
+
+<h2>TL;DR</h2>
+
+<p>Replace the flat <code>spores.json</code> monolith with a directory-per-project structure ("caps"), add lightweight tags, enable git-based version history, and merge the static spores page with the live WebSocket viewer into a single build-triggered page. Rename IDs away from the Linear-era <code>MCC-N</code> prefix.</p>
+
+<h2>Current State</h2>
+
+<ul>
+  <li>All 100 spores live in one file: <code>spores/spores.json</code> (114 KB)</li>
+  <li>IDs use <code>MCC-N</code> numbering inherited from Linear (e.g. <code>MCC-11</code>, <code>MCC-11.3</code>)</li>
+  <li>Spores reference a <code>seed_slug</code> field (23 distinct slugs) but the file is flat &mdash; no directory structure</li>
+  <li>No snapshot history. The only versioning is git commits on <code>spores.json</code></li>
+  <li>Two separate viewers: a static <code>/spores/</code> page and a live <code>spores-ws</code> WebSocket tile in the supervisor dashboard</li>
+  <li>The WebSocket tile (<code>web/src/tiles/spores-react.tsx</code>) fetches the full spore set over WebSocket and renders client-side</li>
+</ul>
+
+<h2>1. Caps &mdash; Project Groupings</h2>
+
+<p>A <strong>cap</strong> is a named project directory under <code>spores/</code>. Each cap contains the spores for one seed. The term comes from "spore cap" &mdash; the fruiting body that holds spores.</p>
+
+<div class="diagram">spores/
+  voice-bridge/
+    spores.json          # Array of spores for this cap
+  mobile-app/
+    spores.json
+  realtime-voice/
+    spores.json
+  infrastructure/
+    spores.json          # Cross-cutting: chatbus, sysbus, deploy
+  reporting/
+    spores.json          # Harvest reports, sowing, session reviews
+  ...
+  _index.json            # Generated: cap metadata, counts, last-updated
+  _history/              # Version snapshots (see section 3)</div>
+
+<h3>Cap list</h3>
+
+<p>Caps map 1:1 to seeds. The current 17 seeds become 17 cap directories. Some seed slugs consolidate naturally:</p>
+
+<table>
+  <tr><th>Cap slug</th><th>Current seed(s)</th><th>Status</th></tr>
+  <tr><td><code>voice-bridge</code></td><td>voice-bridge, claude-by-voice</td><td>active</td></tr>
+  <tr><td><code>mobile-app</code></td><td>mobile-app</td><td>active</td></tr>
+  <tr><td><code>slack</code></td><td>slack</td><td>active</td></tr>
+  <tr><td><code>taskmaster</code></td><td>taskmaster, mcc-tasks, task-tracking</td><td>active</td></tr>
+  <tr><td><code>realtime-voice</code></td><td>realtime-voice, realtime, mcc-realtime</td><td>idle</td></tr>
+  <tr><td><code>infrastructure</code></td><td>infrastructure, chatbus</td><td>active</td></tr>
+  <tr><td><code>reporting</code></td><td>reporting, formalize-mcc-activity, mcc-activity</td><td>active</td></tr>
+  <tr><td><code>docs-site</code></td><td>docs-site</td><td>active</td></tr>
+  <tr><td><code>mcc-notes</code></td><td>mcc-notes</td><td>active</td></tr>
+  <tr><td><code>linear-sync</code></td><td>linear-sync</td><td>active</td></tr>
+  <tr><td><code>lisa</code></td><td>lisa</td><td>idle</td></tr>
+  <tr><td><code>private-blog</code></td><td>private-blog</td><td>idle</td></tr>
+  <tr><td><code>game</code></td><td>game (To the Lighthouse)</td><td>idle</td></tr>
+  <tr><td><code>kill-team</code></td><td>kill-team</td><td>idle</td></tr>
+  <tr><td><code>clauder</code></td><td>clauder</td><td>idle</td></tr>
+  <tr><td><code>personal</code></td><td>personal</td><td>misc</td></tr>
+  <tr><td><code>testing-policy</code></td><td>testing-policy, jsonl-stop-hook</td><td>active</td></tr>
+</table>
+
+<div class="decision">
+  <strong>Decision:</strong> Caps are fixed and manually curated. The <code>seeds.json</code> file remains the registry. A cap directory is created when a seed gets its first spore. The <code>spore-this</code> skill infers the cap from context (repo name, file paths, topic keywords) and sets <code>seed_slug</code> accordingly.
+</div>
+
+<h3>Per-cap spores.json format</h3>
+
+<p>Each cap's <code>spores.json</code> is a plain array of spore objects &mdash; no wrapper. The global metadata (version, generated_at) moves to <code>_index.json</code>.</p>
+
+<div class="diagram">[
+  {
+    "id": "voice-bridge-47",
+    "title": "Fix mute button TTS feedback",
+    "state": "done",
+    "priority": 2,
+    "tags": ["bug"],
+    "parent_id": null,
+    "sources": [...],
+    "outcomes": [...],
+    "created_at": "2026-11-20T...",
+    "updated_at": "2026-11-21T..."
+  },
+  ...
+]</div>
+
+<p>Removed fields: <code>seed_slug</code> (implied by directory), <code>owner</code> (rarely used, derivable from assignee). Added: <code>tags</code>.</p>
+
+<h2>2. Tags</h2>
+
+<p>Tags replace the current <code>labels</code> array with a fixed vocabulary. They sub-categorize work within a cap but are not a filtering mechanism &mdash; they provide structure for humans scanning a list.</p>
+
+<table>
+  <tr><th>Tag</th><th>Meaning</th><th>Examples</th></tr>
+  <tr><td><code>feature</code></td><td>New capability</td><td>Add voice history ring buffer</td></tr>
+  <tr><td><code>bug</code></td><td>Something broken</td><td>Fix audio pitch at wrong sample rate</td></tr>
+  <tr><td><code>research</code></td><td>Investigation, design, evaluation</td><td>Evaluate NATS vs Redis Streams</td></tr>
+  <tr><td><code>chore</code></td><td>Maintenance, cleanup, infra</td><td>Delete unused auto-worker code</td></tr>
+</table>
+
+<div class="decision">
+  <strong>Decision:</strong> Tags are a closed set. If something doesn't fit, use <code>chore</code>. No custom tags. The <code>spore-this</code> skill infers the tag from the conversation (bug report language &rarr; <code>bug</code>, "should we" / "how would" language &rarr; <code>research</code>, default &rarr; <code>feature</code>).
+</div>
+
+<h2>3. Version Stack</h2>
+
+<p>Every commit that touches <code>spores/</code> creates an implicit snapshot via git. The design adds an explicit, browsable history layer on top.</p>
+
+<h3>How it works</h3>
+
+<ol>
+  <li>A post-commit hook detects changes to <code>spores/**</code></li>
+  <li>It copies the current state to <code>spores/_history/YYYY-MM-DD-HHMMSS.json</code> &mdash; a single file containing all spores across all caps, flattened</li>
+  <li>The snapshot includes a header with the commit hash, timestamp, and a diff summary (spores added, changed, removed)</li>
+</ol>
+
+<div class="diagram">spores/_history/
+  2026-12-03-041500.json    # { commit: "abc1234", spores: [...], diff: {...} }
+  2026-12-02-230000.json
+  2026-12-01-180000.json
+  ...
+  index.json                # Generated: list of snapshots with dates + summaries</div>
+
+<h3>Snapshot format</h3>
+
+<div class="diagram">{
+  "commit": "abc1234",
+  "timestamp": "2026-12-03T04:15:00Z",
+  "diff": {
+    "added": ["voice-bridge-52"],
+    "changed": ["taskmaster-11"],
+    "removed": []
+  },
+  "spores": [...]           // Full flattened array
+}</div>
+
+<div class="decision">
+  <strong>Decision:</strong> Snapshots are daily-granularity by default (keep the last snapshot per day, prune intra-day snapshots after 7 days). Git itself is the high-resolution history. The <code>_history/</code> directory is for browsing, not for version control.
+</div>
+
+<h3>Browsing history</h3>
+
+<p>The spores page at <code>/spores/</code> gets a "History" link. History view shows a timeline of snapshots. Each snapshot shows the diff (what changed) and links to the full state at that point. No separate app &mdash; same static HTML page with a <code>?snapshot=2026-12-03</code> query param.</p>
+
+<h2>4. Unified Viewer</h2>
+
+<p>Today there are two viewers: a static <code>spores.html</code> page and a WebSocket-connected React tile (<code>spores-react.tsx</code>). The restructure merges these into one pattern.</p>
+
+<h3>The core insight</h3>
+
+<p>Building the spores page IS fetching the data. The build script reads all <code>spores/*/spores.json</code> files, assembles the full dataset, and renders a static HTML page. There is no runtime data fetch &mdash; the page contains the data.</p>
+
+<h3>Build-triggered refresh</h3>
+
+<div class="diagram">  spore mutation
+       |
+       v
+  commit to spores/
+       |
+       v
+  spores-ws event (via sysbus)
+       |
+       v
+  debounced rebuild
+       |
+       v
+  static HTML regenerated
+       |
+       v
+  browser reload signal</div>
+
+<p>The WebSocket connection (<code>spores-ws</code>) becomes a signal channel only. It does not carry spore data. It sends one message: "data changed, reload." The browser debounces this and triggers a page reload (or a fetch of the new static page content).</p>
+
+<h3>Debounce behavior</h3>
+
+<p>Multiple spore mutations can land in quick succession (e.g., a teammate closing 5 spores in a batch). The rebuild must not run N times for N events.</p>
+
+<div class="decision">
+  <strong>Decision:</strong> Finish the current build, then check if any events arrived during that build. If yes, run exactly one more build. If no, stop. This is a "trailing edge" debounce: at most 2 builds per burst, regardless of burst size.
+</div>
+
+<div class="diagram">  Events:  E1  E2  E3  ----  E4  E5
+  Builds:  [===BUILD 1===]  [===BUILD 2===]  done
+                             ^
+                             triggered because E4/E5 arrived during BUILD 1</div>
+
+<h3>Build script</h3>
+
+<p>The build script replaces the current <code>spores.html</code> generation. It:</p>
+
+<ol>
+  <li>Reads all <code>spores/*/spores.json</code> files</li>
+  <li>Reads <code>seeds.json</code> for cap metadata (names, status)</li>
+  <li>Sorts spores: active by priority, done by completion date</li>
+  <li>Renders a static HTML page with all spore data embedded as inline JSON</li>
+  <li>Writes to the output directory (served by nginx)</li>
+</ol>
+
+<p>Build time target: under 500ms. The dataset is small (100-200 spores). No external API calls during build.</p>
+
+<h3>Dashboard tile</h3>
+
+<p>The supervisor dashboard tile (<code>spores-react.tsx</code>) continues to exist but simplifies. Instead of maintaining its own WebSocket connection and client-side state machine, it either:</p>
+
+<ul>
+  <li><strong>Option A:</strong> Embeds an iframe to the static spores page (simplest, isolated)</li>
+  <li><strong>Option B:</strong> Fetches the static page's embedded JSON on load and on <code>spores-ws</code> signal (keeps React rendering, drops WebSocket data protocol)</li>
+</ul>
+
+<div class="decision">
+  <strong>Decision:</strong> Option B. The tile fetches <code>/spores/data.json</code> (a build artifact alongside the HTML page) on mount and on each <code>spores-ws</code> "changed" signal. The React tile handles rendering; the build script handles data assembly. Clean separation.
+</div>
+
+<h2>5. Naming Convention</h2>
+
+<p>The <code>MCC-N</code> prefix is a Linear artifact. It carries no meaning in the spore system.</p>
+
+<h3>New format</h3>
+
+<div class="diagram">&lt;cap-slug&gt;-&lt;sequential-number&gt;
+
+Examples:
+  voice-bridge-1
+  voice-bridge-47
+  taskmaster-11
+  mobile-app-3
+  infrastructure-12</div>
+
+<p>Numbers are sequential within each cap, starting from 1. Sub-spores use dot notation: <code>taskmaster-11.1</code>, <code>taskmaster-11.2</code>.</p>
+
+<div class="decision">
+  <strong>Decision:</strong> IDs are <code>&lt;cap&gt;-&lt;N&gt;</code>. The number is auto-assigned: <code>max(existing IDs in cap) + 1</code>. The <code>spore-this</code> skill and <code>spore-query</code> CLI both generate IDs this way. Old <code>MCC-N</code> IDs are rewritten during migration.
+</div>
+
+<h3>ID stability</h3>
+
+<p>Once assigned, an ID never changes. If a spore moves between caps (rare), it keeps its original ID. Cross-references in <code>parent_id</code>, <code>blocked_by</code>, and <code>outcomes</code> use the full ID string.</p>
+
+<h2>6. Migration Path</h2>
+
+<p>Migration is a one-time script that converts the current flat structure to the new one.</p>
+
+<h3>Steps</h3>
+
+<ol>
+  <li><strong>Build cap mapping.</strong> Read <code>spores.json</code>. Group spores by <code>seed_slug</code>. Consolidate duplicate slugs per the cap table above (e.g., <code>claude-by-voice</code> + <code>voice-bridge</code> &rarr; <code>voice-bridge</code>).</li>
+  <li><strong>Assign new IDs.</strong> Within each cap, sort spores by <code>created_at</code>. Assign sequential IDs: <code>&lt;cap&gt;-1</code>, <code>&lt;cap&gt;-2</code>, etc. Build an <code>old_id &rarr; new_id</code> lookup table.</li>
+  <li><strong>Rewrite references.</strong> Walk all spores and rewrite <code>parent_id</code>, <code>blocked_by</code>, and any ID references in <code>sources</code>/<code>outcomes</code> using the lookup table.</li>
+  <li><strong>Remove deprecated fields.</strong> Drop <code>seed_slug</code> (now implicit), <code>owner</code>. Rename <code>labels</code> &rarr; <code>tags</code>, normalizing values to the closed tag set.</li>
+  <li><strong>Write cap directories.</strong> Create <code>spores/&lt;cap&gt;/spores.json</code> for each cap.</li>
+  <li><strong>Generate index.</strong> Write <code>spores/_index.json</code> with cap metadata.</li>
+  <li><strong>Snapshot baseline.</strong> Create the first <code>_history/</code> entry from the migrated state.</li>
+  <li><strong>Archive old file.</strong> Move <code>spores/spores.json</code> to <code>spores/archive/spores-v2-flat.json</code>.</li>
+</ol>
+
+<h3>Validation</h3>
+
+<ul>
+  <li>Total spore count before = total spore count after</li>
+  <li>All <code>parent_id</code> references resolve to an existing spore in the same cap</li>
+  <li>All <code>blocked_by</code> references resolve (can be cross-cap)</li>
+  <li>No duplicate IDs within a cap</li>
+  <li>Every spore has a valid tag</li>
+</ul>
+
+<h3>Rollback</h3>
+
+<p>The archived flat file plus git history means rollback is <code>git revert</code>. The migration commit includes both the old and new files, so a single revert restores the previous state.</p>
+
+<h2>File Changes Summary</h2>
+
+<table>
+  <tr><th>File / Directory</th><th>Change</th></tr>
+  <tr><td><code>spores/spores.json</code></td><td>Archived &rarr; <code>spores/archive/spores-v2-flat.json</code></td></tr>
+  <tr><td><code>spores/&lt;cap&gt;/spores.json</code></td><td>New: one per cap</td></tr>
+  <tr><td><code>spores/_index.json</code></td><td>New: cap metadata and counts</td></tr>
+  <tr><td><code>spores/_history/</code></td><td>New: snapshot directory</td></tr>
+  <tr><td><code>seeds.json</code></td><td>Unchanged (caps derived from seeds)</td></tr>
+  <tr><td><code>SCHEMA.md</code></td><td>Updated: new ID format, tags field, removed owner/seed_slug</td></tr>
+  <tr><td><code>bin/spore-query.js</code></td><td>Updated: read from cap directories instead of flat file</td></tr>
+  <tr><td><code>bin/migrate-spores.js</code></td><td>New: one-time migration script</td></tr>
+  <tr><td><code>src/client/index.ts</code></td><td>Updated: new ID format, tags type, processMessage changes</td></tr>
+  <tr><td><code>web/src/tiles/spores.ts</code></td><td>Updated: fetch <code>/spores/data.json</code> instead of WebSocket data</td></tr>
+  <tr><td><code>web/src/tiles/spores-react.tsx</code></td><td>Updated: simpler data flow (fetch on signal, not full WS protocol)</td></tr>
+</table>
+
+<h2>Open Questions</h2>
+
+<ul>
+  <li><strong>Cross-cap references.</strong> A spore in <code>infrastructure</code> might block a spore in <code>voice-bridge</code>. The <code>blocked_by</code> field uses full IDs so this works, but the build script needs to resolve cross-cap references when rendering dependency lines.</li>
+  <li><strong>History retention.</strong> How many snapshots to keep? Proposal: 30 daily snapshots (1 month), then monthly snapshots indefinitely. Git has everything regardless.</li>
+  <li><strong>Build trigger integration.</strong> The post-commit hook needs to call the build script. If the hook runs in mcc-tasks but the spores page is served from the voice repo's nginx, there's a cross-repo coordination step. Options: webhook, shared filesystem, or move the spores page build into mcc-tasks itself.</li>
+</ul>
+
+</body>
+</html>
