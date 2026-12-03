@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Code Convention Linter &mdash; Node/TS Tooling Deep Dive</title>
+<link rel="stylesheet" href="style.css">
+<style>
+  .rule-card {
+    background: var(--surface);
+    border-radius: 8px;
+    padding: 1.25rem;
+    margin-bottom: 1.5rem;
+    border-left: 3px solid var(--accent);
+  }
+  .rule-card h3 { margin-top: 0; }
+  .tool-badge {
+    display: inline-block;
+    font-size: 0.72rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    padding: 0.15em 0.6em;
+    border-radius: 3px;
+    font-weight: 600;
+    margin-right: 0.3rem;
+    margin-bottom: 0.3rem;
+  }
+  .tool-badge.eslint { background: #1e3a5f; color: #7dd3fc; }
+  .tool-badge.ts-morph { background: #2d1b69; color: #c4b5fd; }
+  .tool-badge.dep-cruiser { background: #064e3b; color: #6ee7b7; }
+  .tool-badge.typescript { background: #3b2c1a; color: #e09f3e; }
+  .detection { margin: 0.75rem 0; }
+  .detection strong { color: var(--accent2); }
+  .verdict-box {
+    background: #0d2818;
+    border: 1px solid var(--green);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin: 1.5rem 0;
+  }
+  .verdict-box strong { color: var(--green); }
+  .antipattern-box {
+    background: #2a1515;
+    border: 1px solid #e74c3c;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    margin: 0.75rem 0;
+    font-size: 0.9rem;
+  }
+  .antipattern-box strong { color: #e74c3c; }
+</style>
+</head>
+<body>
+
+<nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+  <a href="index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
+</nav>
+
+<h1>Code Convention Linter</h1>
+<p class="subtitle">Node/TS tooling for each convention rule &mdash; what it checks, how to detect violations, specific packages and config.</p>
+<p class="meta">MCC-50 &middot; Deep Dive &middot; December 2026</p>
+
+<div class="callout">
+<strong>Context:</strong> This doc extends the <a href="https://docs.mushroomcloudcomputing.com/agent-convention-enforcement.html">MCC-50 research report</a>, which established a three-tier enforcement gradient (soft/medium/hard). Here we go concrete: for each convention rule, which npm package detects violations and what config makes it work. Node/TS only &mdash; no Go coverage.
+</div>
+
+<h2>1. Import Cycle Detection</h2>
+
+<div class="rule-card">
+<h3>What it checks</h3>
+<p>Circular dependencies between modules: A imports B, B imports C, C imports A. These cause subtle runtime bugs (undefined values at import time), make refactoring dangerous, and signal tangled architecture.</p>
+
+<h3>Tools</h3>
+<span class="tool-badge dep-cruiser">dependency-cruiser</span>
+<span class="tool-badge eslint">eslint-plugin-import</span>
+
+<div class="detection">
+<strong>Primary: dependency-cruiser</strong>
+<p>The most turnkey solution. Installs as a dev dependency, ships with a built-in circular detection rule, and generates visual dependency graphs.</p>
+</div>
+
+<pre><code># Install
+npm install --save-dev dependency-cruiser
+
+# Initialize config
+npx depcruise --init
+
+# Run circular dependency check
+npx depcruise --no-config --include-only "^src" --do-not-follow "node_modules" src</code></pre>
+
+<p>The default config (<code>.dependency-cruiser.cjs</code>) includes circular detection. The key rule:</p>
+
+<pre><code>// .dependency-cruiser.cjs
+module.exports = {
+  forbidden: [
+    {
+      name: "no-circular",
+      severity: "error",
+      comment: "Circular dependencies cause undefined imports at runtime",
+      from: {},
+      to: {
+        circular: true
+      }
+    }
+  ],
+  options: {
+    doNotFollow: {
+      path: "node_modules"
+    },
+    tsPreCompilationDeps: true,
+    tsConfig: {
+        fileName: "tsconfig.json"
+    },
+    enhancedResolveOptions: {
+      exportsFields: ["exports"],
+      conditionNames: ["import", "require", "node", "default"]
+    }
+  }
+};</code></pre>
+
+<div class="detection">
+<strong>Alternative: eslint-plugin-import</strong>
+<p>Catches cycles inline during editing, but slower on large codebases because it resolves every import.</p>
+</div>
+
+<pre><code>npm install --save-dev eslint-plugin-import
+
+// eslint.config.js (flat config)
+import importPlugin from "eslint-plugin-import";
+
+export default [
+  {
+    plugins: { import: importPlugin },
+    rules: {
+      "import/no-cycle": ["error", { maxDepth: 5 }]
+    }
+  }
+];</code></pre>
+
+<div class="verdict-box">
+<strong>Recommendation:</strong> Use dependency-cruiser as the primary tool (fast, CI-friendly, generates graphs). Add <code>import/no-cycle</code> as a secondary check for inline editor feedback if ESLint is already in the project.
+</div>
+</div>
+
+<h2>2. Public/Private Export Boundaries</h2>
+
+<div class="rule-card">
+<h3>What it checks</h3>
+<p>Modules exposing internals that should stay private. For example: a tile reaching into another tile's helper function, or external code importing a file that isn't part of the module's public API (barrel export).</p>
+
+<h3>Tools</h3>
+<span class="tool-badge eslint">eslint-plugin-boundaries</span>
+<span class="tool-badge ts-morph">ts-morph</span>
+<span class="tool-badge typescript">package.json exports</span>
+
+<div class="detection">
+<strong>Primary: eslint-plugin-boundaries</strong>
+<p>Defines "element types" (groups of files) and rules about which types can import from which. This is the 80/20 tool for public/private enforcement.</p>
+</div>
+
+<pre><code>npm install --save-dev eslint-plugin-boundaries
+
+// eslint.config.js
+import boundaries from "eslint-plugin-boundaries";
+
+export default [
+  {
+    plugins: { boundaries },
+    settings: {
+      "boundaries/elements": [
+        { type: "shared", pattern: ["shared/**"], mode: "full" },
+        { type: "tile", pattern: ["web/src/tiles/**"], mode: "full" },
+        { type: "web-core", pattern: ["web/src/**"], mode: "full" },
+        { type: "mobile", pattern: ["mobile/src/**"], mode: "full" },
+        { type: "pages", pattern: ["web/src/pages/**"], mode: "full" }
+      ],
+      "boundaries/ignore": ["**/*.test.*", "**/*.spec.*"]
+    },
+    rules: {
+      "boundaries/element-types": ["error", {
+        default: "disallow",
+        rules: [
+          // shared/ can only import from shared/
+          { from: ["shared"], allow: ["shared"] },
+          // tiles can import shared and web-core, but NOT other tiles
+          { from: ["tile"], allow: ["shared", "web-core"] },
+          // web-core can import shared
+          { from: ["web-core"], allow: ["shared", "web-core", "tile", "pages"] },
+          // mobile can import shared but not web
+          { from: ["mobile"], allow: ["shared", "mobile"] },
+          // pages can import tiles and shared
+          { from: ["pages"], allow: ["shared", "web-core", "tile"] }
+        ]
+      }],
+      // Prevent importing private files (non-index)
+      "boundaries/entry-point": ["error", {
+        default: "disallow",
+        rules: [
+          {
+            target: ["shared"],
+            allow: ["index.ts", "**/*.ts"]
+          },
+          {
+            target: ["tile"],
+            allow: ["*-react.tsx", "*.ts"]
+          }
+        ]
+      }]
+    }
+  }
+];</code></pre>
+
+<div class="detection">
+<strong>Alternative: ts-morph (custom script)</strong>
+<p>For fine-grained checks that eslint-plugin-boundaries can't express &mdash; like "only types marked <code>export</code> in the barrel file are part of the public API." Write a script that walks the AST.</p>
+</div>
+
+<pre><code>npm install --save-dev ts-morph
+
+// scripts/check-exports.ts
+import { Project, SyntaxKind } from "ts-morph";
+
+const project = new Project({
+  tsConfigFilePath: "tsconfig.json"
+});
+
+// Find all barrel files (index.ts)
+const barrels = project.getSourceFiles("**/index.ts");
+
+for (const barrel of barrels) {
+  const dir = barrel.getDirectory();
+  const exportedNames = new Set(
+    barrel.getExportDeclarations()
+      .flatMap(d => d.getNamedExports())
+      .map(n => n.getName())
+  );
+
+  // Check all files in the directory for non-exported symbols
+  // that are imported from outside the directory
+  for (const file of dir.getSourceFiles()) {
+    if (file === barrel) continue;
+    const exported = file.getExportedDeclarations();
+    for (const [name] of exported) {
+      if (!exportedNames.has(name)) {
+        // Find external importers of this non-public symbol
+        const refs = file.getClass(name)?.findReferences()
+          ?? file.getFunction(name)?.findReferences()
+          ?? [];
+        for (const ref of refs) {
+          for (const entry of ref.getReferences()) {
+            const refFile = entry.getSourceFile().getFilePath();
+            if (!refFile.startsWith(dir.getPath())) {
+              console.error(
+                `VIOLATION: ${refFile} imports non-public "${name}" from ${file.getFilePath()}`
+              );
+              process.exitCode = 1;
+            }
+          }
+        }
+      }
+    }
+  }
+}</code></pre>
+
+<div class="detection">
+<strong>Hard enforcement: package.json exports field</strong>
+<p>For workspace packages, the <code>exports</code> field in <code>package.json</code> physically restricts which paths are importable. Unlisted paths cause a resolution error.</p>
+</div>
+
+<pre><code>// shared/package.json
+{
+  "name": "@project/shared",
+  "exports": {
+    ".": "./src/index.ts",
+    "./api": "./src/api/index.ts",
+    "./types": "./src/types/index.ts"
+  }
+  // Any import like "@project/shared/internal/helper" will fail
+}</code></pre>
+</div>
+
+<h2>3. Encapsulation Violations</h2>
+
+<div class="rule-card">
+<h3>What it checks</h3>
+<p>Code that breaks encapsulation: tiles importing from other tiles directly (should use bus events), shared code importing platform-specific code (web/mobile), or any module reaching into another module's internals.</p>
+
+<h3>Tools</h3>
+<span class="tool-badge eslint">eslint-plugin-boundaries</span>
+<span class="tool-badge dep-cruiser">dependency-cruiser</span>
+<span class="tool-badge eslint">eslint-plugin-import</span>
+
+<div class="detection">
+<strong>Primary: dependency-cruiser forbidden rules</strong>
+<p>Dependency-cruiser's <code>forbidden</code> array can express "module A must never depend on module B" with regex patterns. More flexible than eslint-plugin-boundaries for non-standard encapsulation rules.</p>
+</div>
+
+<pre><code>// .dependency-cruiser.cjs — encapsulation rules
+module.exports = {
+  forbidden: [
+    // Shared must not import web or mobile code
+    {
+      name: "shared-no-platform",
+      severity: "error",
+      comment: "shared/ is cross-platform — no web or mobile imports",
+      from: { path: "^shared/" },
+      to: { path: "^(web/src|mobile/src)/" }
+    },
+    // Tiles must not import from other tiles
+    {
+      name: "no-cross-tile-import",
+      severity: "error",
+      comment: "Tiles communicate via bus events, not direct imports",
+      from: { path: "^web/src/tiles/([^/]+)" },
+      to: {
+        path: "^web/src/tiles/([^/]+)",
+        pathNot: "$1"  // Allow importing from same tile
+      }
+    },
+    // Mobile must not import web-specific code
+    {
+      name: "mobile-no-web",
+      severity: "error",
+      comment: "Mobile cannot depend on web/src",
+      from: { path: "^mobile/src/" },
+      to: { path: "^web/src/" }
+    },
+    // No importing node_modules internals
+    {
+      name: "no-internal-node-modules",
+      severity: "warn",
+      comment: "Import from package entry points, not internal paths",
+      from: {},
+      to: {
+        path: "node_modules/[^/]+/.+",
+        pathNot: "node_modules/[^/]+/(index|main|lib|dist|src)"
+      }
+    }
+  ]
+};</code></pre>
+
+<div class="detection">
+<strong>Alternative: eslint no-restricted-imports</strong>
+<p>Built into ESLint core (no plugin needed). Simpler but less expressive &mdash; good for one-off restrictions.</p>
+</div>
+
+<pre><code>// eslint.config.js
+export default [
+  {
+    files: ["shared/**/*.ts"],
+    rules: {
+      "no-restricted-imports": ["error", {
+        patterns: [
+          {
+            group: ["web/src/*", "../web/*", "../../web/*"],
+            message: "shared/ must not import from web/"
+          },
+          {
+            group: ["mobile/src/*", "../mobile/*"],
+            message: "shared/ must not import from mobile/"
+          }
+        ]
+      }]
+    }
+  },
+  {
+    files: ["web/src/tiles/**/*.ts", "web/src/tiles/**/*.tsx"],
+    rules: {
+      "no-restricted-imports": ["error", {
+        patterns: [{
+          group: ["./*-react", "./*-react.tsx", "../*-react", "../*-react.tsx"],
+          message: "Tiles must not import from other tiles. Use bus events."
+        }]
+      }]
+    }
+  }
+];</code></pre>
+
+<div class="detection">
+<strong>DOM API leakage in shared code (ts-morph)</strong>
+<p>Detect when shared/ code uses browser-only globals like <code>window</code>, <code>document</code>, or <code>localStorage</code>.</p>
+</div>
+
+<pre><code>// scripts/check-shared-platform.ts
+import { Project } from "ts-morph";
+
+const project = new Project({ tsConfigFilePath: "tsconfig.json" });
+const domGlobals = ["window", "document", "localStorage", "sessionStorage",
+                     "navigator", "location", "history", "alert", "confirm"];
+
+for (const file of project.getSourceFiles("shared/**/*.ts")) {
+  for (const id of file.getDescendantsOfKind(SyntaxKind.Identifier)) {
+    if (domGlobals.includes(id.getText())) {
+      // Check it's not in a type position or string
+      const parent = id.getParent();
+      if (parent?.getKind() !== SyntaxKind.TypeReference) {
+        console.error(
+          `VIOLATION: ${file.getFilePath()}:${id.getStartLineNumber()} ` +
+          `uses DOM global "${id.getText()}" — shared/ must be platform-agnostic`
+        );
+        process.exitCode = 1;
+      }
+    }
+  }
+}</code></pre>
+</div>
+
+<h2>4. Function Signature Patterns</h2>
+
+<div class="rule-card">
+<h3>What it checks</h3>
+<p>Consistency in function signatures: tile factories must follow the <code>createReact*Tile</code> pattern, bus handlers must accept typed event objects, API functions must return <code>Result&lt;T&gt;</code> types. Enforcing signature shapes prevents drift.</p>
+
+<h3>Tools</h3>
+<span class="tool-badge ts-morph">ts-morph</span>
+<span class="tool-badge eslint">eslint custom rule</span>
+<span class="tool-badge typescript">TypeScript strict mode</span>
+
+<div class="detection">
+<strong>Primary: ts-morph AST validation</strong>
+<p>Write a script that validates function signatures match expected patterns. This is the most flexible approach for project-specific conventions.</p>
+</div>
+
+<pre><code>// scripts/check-signatures.ts
+import { Project, SyntaxKind, Node } from "ts-morph";
+
+const project = new Project({ tsConfigFilePath: "web/tsconfig.json" });
+
+// Rule 1: Tile factories must follow createReact*Tile pattern
+for (const file of project.getSourceFiles("web/src/tiles/*-react.tsx")) {
+  const defaultExport = file.getDefaultExportSymbol();
+  const namedExports = file.getExportedDeclarations();
+
+  let hasFactory = false;
+  for (const [name, decls] of namedExports) {
+    if (name.match(/^createReact\w+Tile$/)) {
+      hasFactory = true;
+      // Validate the factory accepts the right context shape
+      for (const decl of decls) {
+        if (Node.isFunctionDeclaration(decl) || Node.isArrowFunction(decl)) {
+          const params = decl.getParameters();
+          if (params.length === 0) {
+            console.error(
+              `VIOLATION: ${file.getFilePath()} — factory ${name}() must accept a context parameter`
+            );
+            process.exitCode = 1;
+          }
+        }
+      }
+    }
+  }
+
+  if (!hasFactory) {
+    console.error(
+      `VIOLATION: ${file.getFilePath()} — tile must export a createReact*Tile factory function`
+    );
+    process.exitCode = 1;
+  }
+}
+
+// Rule 2: Shared API functions must return Result<T> or Promise<Result<T>>
+for (const file of project.getSourceFiles("shared/api/**/*.ts")) {
+  for (const fn of file.getFunctions()) {
+    if (!fn.isExported()) continue;
+    const returnType = fn.getReturnType().getText();
+    if (!returnType.includes("Result")) {
+      console.error(
+        `VIOLATION: ${file.getFilePath()}:${fn.getStartLineNumber()} — ` +
+        `exported function "${fn.getName()}" must return Result<T>, got: ${returnType}`
+      );
+      process.exitCode = 1;
+    }
+  }
+}</code></pre>
+
+<div class="detection">
+<strong>Alternative: Custom ESLint rule</strong>
+<p>For simpler naming convention checks, a custom ESLint rule avoids the ts-morph dependency. Use <code>eslint-plugin-local-rules</code> or write an inline plugin.</p>
+</div>
+
+<pre><code>npm install --save-dev eslint-plugin-local-rules
+
+// eslint-local-rules/tile-factory-naming.js
+module.exports = {
+  meta: {
+    type: "problem",
+    docs: { description: "Tile files must export a createReact*Tile function" }
+  },
+  create(context) {
+    const filename = context.getFilename();
+    if (!filename.match(/tiles\/.*-react\.tsx$/)) return {};
+
+    let hasFactory = false;
+    return {
+      ExportNamedDeclaration(node) {
+        const decl = node.declaration;
+        if (decl?.type === "FunctionDeclaration" &&
+            decl.id?.name.match(/^createReact\w+Tile$/)) {
+          hasFactory = true;
+        }
+      },
+      "Program:exit"() {
+        if (!hasFactory) {
+          context.report({
+            loc: { line: 1, column: 0 },
+            message: "Tile must export a createReact*Tile factory function"
+          });
+        }
+      }
+    };
+  }
+};</code></pre>
+
+<div class="detection">
+<strong>TypeScript strict mode as baseline</strong>
+<p>These <code>tsconfig.json</code> flags catch many signature issues automatically:</p>
+</div>
+
+<pre><code>{
+  "compilerOptions": {
+    "strict": true,                    // All strict checks
+    "noImplicitAny": true,             // No untyped parameters
+    "strictFunctionTypes": true,       // Contravariant parameter checking
+    "noUncheckedIndexedAccess": true,  // Array/object access returns T | undefined
+    "exactOptionalPropertyTypes": true // undefined !== missing
+  }
+}</code></pre>
+</div>
+
+<h2>5. Orphan Detection</h2>
+
+<div class="rule-card">
+<h3>What it checks</h3>
+<p>Files that exist but have no importers &mdash; dead code, abandoned experiments, or modules that lost their last consumer during a refactor.</p>
+
+<h3>Tools</h3>
+<span class="tool-badge dep-cruiser">dependency-cruiser</span>
+<span class="tool-badge ts-morph">ts-morph</span>
+
+<div class="detection">
+<strong>Primary: dependency-cruiser orphan rule</strong>
+</div>
+
+<pre><code>// .dependency-cruiser.cjs
+{
+  name: "no-orphans",
+  severity: "warn",
+  comment: "Files with no importers are likely dead code",
+  from: {
+    orphan: true,
+    pathNot: [
+      "(^|/)\\.[^/]+",        // dotfiles
+      "\\.test\\.tsx?$",       // test files
+      "\\.spec\\.tsx?$",
+      "^web/src/app\\.ts$",   // entry points
+      "^shared/index\\.ts$"
+    ]
+  },
+  to: {}
+}</code></pre>
+
+<div class="detection">
+<strong>Alternative: ts-morph reference counting</strong>
+</div>
+
+<pre><code>// scripts/find-orphans.ts
+import { Project } from "ts-morph";
+
+const project = new Project({ tsConfigFilePath: "tsconfig.json" });
+const entryPoints = ["web/src/app.ts", "shared/index.ts"];
+
+for (const file of project.getSourceFiles("**/*.ts")) {
+  const path = file.getFilePath();
+  if (entryPoints.some(e => path.endsWith(e))) continue;
+  if (path.includes(".test.") || path.includes("node_modules")) continue;
+
+  const referencingFiles = file.getReferencingSourceFiles();
+  if (referencingFiles.length === 0) {
+    console.warn(`ORPHAN: ${path} — no importers found`);
+  }
+}</code></pre>
+</div>
+
+<h2>6. Dependency Direction Enforcement</h2>
+
+<div class="rule-card">
+<h3>What it checks</h3>
+<p>Layered architecture: higher layers depend on lower layers, never the reverse. For example, tiles depend on shared, but shared must not depend on tiles. The dependency graph should be a DAG with a clear direction.</p>
+
+<h3>Tools</h3>
+<span class="tool-badge dep-cruiser">dependency-cruiser</span>
+
+<div class="detection">
+<strong>dependency-cruiser layer rules</strong>
+<p>Define layers and allowed dependency directions:</p>
+</div>
+
+<pre><code>// .dependency-cruiser.cjs
+{
+  name: "no-upward-dependency",
+  severity: "error",
+  comment: "Lower layers must not depend on higher layers",
+  from: { path: "^shared/" },
+  to: { path: "^(web/src|mobile/src)/" }
+},
+{
+  name: "tiles-no-pages",
+  severity: "error",
+  comment: "Tiles are consumed by pages, not the reverse",
+  from: { path: "^web/src/tiles/" },
+  to: { path: "^web/src/pages/" }
+}</code></pre>
+</div>
+
+<h2>Implementation Roadmap</h2>
+
+<table>
+<tr><th>Phase</th><th>Tool</th><th>Effort</th><th>Coverage</th></tr>
+<tr>
+  <td>1 (now)</td>
+  <td><code>dependency-cruiser</code></td>
+  <td>30 min</td>
+  <td>Circular deps, orphans, layer violations, encapsulation. Config-only, no code changes.</td>
+</tr>
+<tr>
+  <td>2</td>
+  <td><code>eslint-plugin-boundaries</code></td>
+  <td>1-2 hr</td>
+  <td>Import restrictions by element type. Inline editor feedback. Requires ESLint setup.</td>
+</tr>
+<tr>
+  <td>3</td>
+  <td><code>no-restricted-imports</code></td>
+  <td>15 min</td>
+  <td>Quick one-off bans (shared no-web, no cross-tile). Built into ESLint, zero deps.</td>
+</tr>
+<tr>
+  <td>4</td>
+  <td><code>ts-morph</code> scripts</td>
+  <td>Half day</td>
+  <td>Factory naming, return types, DOM leakage. Custom per-project. Run in CI.</td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>package.json exports</code></td>
+  <td>Half day</td>
+  <td>Hard boundary: unlisted paths are unreachable. Requires workspace package restructuring.</td>
+</tr>
+</table>
+
+<h2>Package Summary</h2>
+
+<table>
+<tr><th>Package</th><th>npm</th><th>What it does</th><th>Runs as</th></tr>
+<tr>
+  <td><code>dependency-cruiser</code></td>
+  <td><a href="https://www.npmjs.com/package/dependency-cruiser">dependency-cruiser</a></td>
+  <td>Circular detection, orphans, forbidden deps, layer rules, dep graphs</td>
+  <td>CLI / CI script</td>
+</tr>
+<tr>
+  <td><code>eslint-plugin-boundaries</code></td>
+  <td><a href="https://www.npmjs.com/package/eslint-plugin-boundaries">eslint-plugin-boundaries</a></td>
+  <td>Element-type import restrictions</td>
+  <td>ESLint rule (inline)</td>
+</tr>
+<tr>
+  <td><code>eslint-plugin-import</code></td>
+  <td><a href="https://www.npmjs.com/package/eslint-plugin-import">eslint-plugin-import</a></td>
+  <td>Inline cycle detection, import ordering</td>
+  <td>ESLint rule (inline)</td>
+</tr>
+<tr>
+  <td><code>ts-morph</code></td>
+  <td><a href="https://www.npmjs.com/package/ts-morph">ts-morph</a></td>
+  <td>TypeScript AST access for custom checks</td>
+  <td>Script / CI step</td>
+</tr>
+<tr>
+  <td><code>no-restricted-imports</code></td>
+  <td>(built into ESLint)</td>
+  <td>Pattern-based import bans</td>
+  <td>ESLint rule (inline)</td>
+</tr>
+</table>
+
+<div class="callout green">
+<strong>Start here:</strong> dependency-cruiser is the highest-value, lowest-effort tool. Install it, run it with defaults, and fix what it finds. The circular dependency and orphan rules alone catch the most common convention violations.
+</div>
+
+</body>
+</html>
