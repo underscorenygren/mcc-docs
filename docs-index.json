@@ -1,5 +1,23 @@
 [
   {
+    "path": "gpt-live-prompting.html",
+    "title": "GPT-Live Prompting Guidelines",
+    "date": "2026-12-03",
+    "topic": ""
+  },
+  {
+    "path": "low-cholesterol-eating.html",
+    "title": "Low Cholesterol Eating Guide",
+    "date": "2026-12-03",
+    "topic": ""
+  },
+  {
+    "path": "session-reports.html",
+    "title": "Session Reports \u2014 2026-12-03/04",
+    "date": "2026-12-03",
+    "topic": ""
+  },
+  {
     "path": "mobile-auth-proxy.html",
     "title": "Mobile Auth & Proxy Architecture",
     "date": "2026-11-25",
