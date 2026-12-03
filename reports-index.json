@@ -1,0 +1,12 @@
+[
+  {"path":"reports/render.html?src=sowing-2026-12-02.json","title":"Sowing Report 2026-12-02","type":"sowing","date":"2026-12-02"},
+  {"path":"reports/render.html?src=sowing-2026-12-03.json","title":"Sowing Report 2026-12-03","type":"sowing","date":"2026-12-03"},
+  {"path":"reports/render.html?src=reaping-2026-12-02.json","title":"Reaping Report 2026-12-02","type":"reaping","date":"2026-12-02"},
+  {"path":"reports/render.html?src=reaping-2026-12-03.json","title":"Reaping Report 2026-12-03","type":"reaping","date":"2026-12-03"},
+  {"path":"session-review-2026-12-04.html","title":"Session Review 2026-12-04","type":"session-review","date":"2026-12-04"},
+  {"path":"reconcile.html","title":"Reconciliation","type":"reconcile","date":"2026-12-03"},
+  {"path":"audit-2026-11-12.html","title":"Audit 2026-11-12","type":"audit","date":"2026-11-12"},
+  {"path":"timeline.html","title":"Timeline","type":"timeline","date":"2026-12-03"},
+  {"path":"history.html","title":"History","type":"history","date":"2026-12-03"},
+  {"path":"pm.html","title":"PM Report","type":"pm","date":"2026-12-03"}
+]
