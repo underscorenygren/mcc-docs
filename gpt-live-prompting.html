@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GPT-Live Prompting Guidelines</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+  <a href="index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
+</nav>
+
+<h1>GPT-Live Prompting Guidelines</h1>
+<p class="subtitle">Best practices for voice-first realtime API sessions.</p>
+
+<p>Notes from building and iterating on a voice-first assistant using OpenAI's Realtime API (<code>gpt-realtime</code> models). These are general patterns, not tied to a specific implementation.</p>
+
+<h2>Session Instructions Structure</h2>
+
+<p>The realtime API accepts a system-level <code>instructions</code> field in the session config. This is equivalent to a system prompt but optimized for streaming voice interaction. Key structural patterns:</p>
+
+<div class="card">
+<div class="title">Put identity and constraints first</div>
+<div class="desc">
+The model reads instructions once at session start. Front-load identity ("you are a..."), hard constraints ("never do X"), and tone rules. Detailed context (data, state) goes later &mdash; the model weighs earlier instructions more heavily in voice mode where responses are fast and there's less time to reason.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Separate static rules from dynamic context</div>
+<div class="desc">
+Instructions that don't change between sessions (tone, capabilities, constraints) should be distinct from context that's injected per-session (current state, recent activity, user preferences). This lets you update context without re-testing behavioral rules. A common pattern: static preamble + dynamically generated context sections.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Use markdown headings in instructions</div>
+<div class="desc">
+Even though instructions are plain text, the model respects markdown structure. <code>## Heading</code> sections help it locate relevant rules during generation. This is especially important for mode switching (see below).
+</div>
+</div>
+
+<h2>Tone Calibration for Voice</h2>
+
+<p>Voice output is fundamentally different from text. The model generates speech tokens, not text tokens. Tone rules that work in text chat may produce awkward spoken output.</p>
+
+<div class="card">
+<div class="title">One sentence per response as default</div>
+<div class="desc">
+In voice, long responses feel like monologues. The user can't scroll back or skim. Default to one sentence, with an explicit escape hatch: "unless the user says 'elaborate'." This keeps pace conversational while allowing depth on demand.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Ban filler and praise explicitly</div>
+<div class="desc">
+Voice models default to conversational warmth. Without explicit suppression, every response starts with "Sure!" or "Great question!" List the specific phrases to avoid: "absolutely", "of course", "happy to help", "great", "sure thing". The model responds better to concrete examples than abstract rules like "be concise."
+</div>
+</div>
+
+<div class="card">
+<div class="title">Lead with the answer, not the reasoning</div>
+<div class="desc">
+In text, users can skip to the answer. In voice, they hear every word sequentially. "The build failed" is better than "So I checked the build logs and it looks like there was an issue with..." State the outcome, then elaborate only if asked.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Machine tone vs conversational tone</div>
+<div class="desc">
+Two viable approaches: (1) robotic/terminal style &mdash; terse, no hedging, no affect. Good for command-and-control. (2) natural-but-brief &mdash; sounds human, but still concise. Good for briefings and collaborative discussion. Pick one per mode, not per response.
+</div>
+</div>
+
+<h2>Mode Switching</h2>
+
+<p>A single voice assistant often needs different behaviors at different times: command mode for quick actions, briefing mode for summaries, discussion mode for planning. Rather than separate sessions, use in-prompt mode definitions.</p>
+
+<div class="card">
+<div class="title">Define modes in instructions, trigger by phrase</div>
+<div class="desc">
+Example: "When the user says 'morning briefing', switch to briefing mode: narrative tone, multi-sentence responses, lead with outcomes." The trigger should be a natural phrase the user would actually say, not a keyword or prefix. The model handles intent matching well enough for 3&ndash;5 modes.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Explicit revert rules</div>
+<div class="desc">
+Every mode definition needs an exit condition. "After the briefing, return to one-sentence command mode." Without this, the model tends to stay in the last activated mode indefinitely. The revert can be automatic ("after completing the summary") or triggered ("back to normal").
+</div>
+</div>
+
+<div class="card">
+<div class="title">Mode hierarchy: default + overrides</div>
+<div class="desc">
+Define one default mode with full rules (e.g., command mode: one sentence, no filler, dispatch immediately). Other modes only need to list what changes. This prevents rules from conflicting and keeps the instructions shorter.
+</div>
+</div>
+
+<h2>Context Injection</h2>
+
+<p>Voice sessions benefit from dynamic context &mdash; current state, recent activity, available data &mdash; injected into instructions at session start or via session updates.</p>
+
+<div class="card">
+<div class="title">Structured context sections</div>
+<div class="desc">
+Inject context as labeled markdown sections: <code>## Active Work</code>, <code>## Recent Messages</code>, <code>## Intake Queue</code>. The model can then reference these by section name. Keep each item to one line &mdash; the model's ability to reason about context degrades with length in voice mode.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Regenerate context on demand</div>
+<div class="desc">
+Context goes stale. A session that starts at 9am has outdated context by 10am. Provide a mechanism to regenerate context mid-session (e.g., an API endpoint that rebuilds the context file and sends a session.update). The user should be able to say "refresh context" and get current data.
+</div>
+</div>
+
+<div class="card">
+<div class="title">State what's NOT available</div>
+<div class="desc">
+Explicitly tell the model what it cannot access: "You cannot read code, check build logs, or query databases." Without this, voice models confidently fabricate answers from plausible patterns. Listing gaps lets the model suggest alternatives: "I don't have build logs &mdash; dispatch the supervisor to check."
+</div>
+</div>
+
+<div class="card">
+<div class="title">Keep instructions under ~2000 tokens</div>
+<div class="desc">
+Voice models have a tighter effective context window for real-time generation. Instructions beyond ~2000 tokens see diminishing returns &mdash; later sections get less attention during fast voice responses. If context is large, summarize or prioritize the most actionable items.
+</div>
+</div>
+
+<h2>Follow-Up Conversation Flow</h2>
+
+<p>Voice interactions are sequential and ephemeral. Users can't re-read previous responses. Design for a question-answer rhythm.</p>
+
+<div class="card">
+<div class="title">End briefings with a prompt</div>
+<div class="desc">
+After a summary, ask "Want details on anything?" or "Which item first?" This signals the user that it's their turn and frames the follow-up options. Without a closing prompt, users often pause awkwardly or repeat their question.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Support drill-down by reference</div>
+<div class="desc">
+When the model mentions items (PRs, tasks, spores), it should use their identifiers: "PR 321 is awaiting review." The user can then say "tell me about 321" without restating context. The model handles this naturally if the context section includes IDs alongside descriptions.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Acknowledge scope boundaries</div>
+<div class="desc">
+When asked about something outside the available context, the model should state what it knows and what it doesn't, then suggest a path: "I see PR 321 is open but I don't have the diff. Want me to dispatch the supervisor to check?" This prevents fabrication while keeping the conversation moving.
+</div>
+</div>
+
+<div class="card">
+<div class="title">Don't over-narrate tool use</div>
+<div class="desc">
+If the model has a dispatch tool, it should use it and report the result, not narrate the process: "Dispatched." not "I'm going to send a message to the supervisor to ask them to..." Voice users hear every word.
+</div>
+</div>
+
+<h2>Practical Tips</h2>
+
+<ul>
+<li><strong>Test by speaking, not reading.</strong> Instructions that look good in text may produce awkward speech. Read model responses aloud to catch pacing issues.</li>
+<li><strong>Iterate on the ban list.</strong> Every model version introduces new filler phrases. Maintain a running list of phrases to suppress and update it as you notice new patterns.</li>
+<li><strong>Shorter instructions, longer context.</strong> Brief behavioral rules + rich data context outperforms long behavioral rules + sparse context. The model needs data to be useful, not more rules.</li>
+<li><strong>Session updates are cheap.</strong> Don't fear sending session.update with fresh context. The model handles mid-session instruction changes gracefully.</li>
+<li><strong>Log everything.</strong> Voice sessions are hard to debug after the fact. Log all events (function calls, session updates, errors) with timestamps. When something goes wrong, the log is your only record.</li>
+</ul>
+
+<!-- published: PLACEHOLDER @ PLACEHOLDER -->
+</body>
+</html>
