@@ -8,6 +8,7 @@
   {"path":"reports/render.html?src=reaping-2026-12-03.json","title":"Reaping Report 2026-12-03","type":"reaping","date":"2026-12-03","datetime":"2026-12-03T21:15:00Z"},
   {"path":"reports/render.html?src=reaping-2026-12-03c.json","title":"Reaping Report 2026-12-03 (rev c)","type":"reaping","date":"2026-12-03","datetime":"2026-12-04T06:30:00Z"},
   {"path":"reports/render.html?src=reaping-2026-12-04.json","title":"Reaping Report 2026-12-04","type":"reaping","date":"2026-12-04","datetime":"2026-12-04T20:15:00Z"},
+  {"path":"reports/render.html?src=reaping-2026-12-04b.json","title":"Reaping Report 2026-12-04 (rev b)","type":"reaping","date":"2026-12-04","datetime":"2026-12-04T23:30:00Z"},
   {"path":"session-review-2026-12-04.html","title":"Session Review 2026-12-04","type":"session-review","date":"2026-12-04","datetime":"2026-12-03T20:01:03+00:00"},
   {"path":"reconcile.html","title":"Reconciliation","type":"reconcile","date":"2026-12-03"},
   {"path":"audit-2026-11-12.html","title":"Audit 2026-11-12","type":"audit","date":"2026-11-12"},

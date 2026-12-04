@@ -160,3 +160,37 @@ To https://github.com/underscorenygren/mcc-docs.git
 To https://github.com/underscorenygren/mcc-docs.git
    e8bc580..d5e60bb  main -> main
 2026-12-03T18:46:20Z published: low-cholesterol-eating.html
+[main cbee102] auto-publish: cloudflare-access-service-token.html
+ 1 file changed, 100 insertions(+)
+ create mode 100644 cloudflare-access-service-token.html
+To https://github.com/underscorenygren/mcc-docs.git
+   a14866f..cbee102  main -> main
+2026-12-03T22:46:39Z published: cloudflare-access-service-token.html
+[main d674eb8] auto-publish: index.html
+ 1 file changed, 7 insertions(+)
+To https://github.com/underscorenygren/mcc-docs.git
+   cbee102..d674eb8  main -> main
+2026-12-03T22:47:11Z published: index.html
+[main fe6c9a5] auto-publish: code-convention-linter.html,index.html
+ 2 files changed, 701 insertions(+), 2 deletions(-)
+ create mode 100644 code-convention-linter.html
+To https://github.com/underscorenygren/mcc-docs.git
+   d674eb8..fe6c9a5  main -> main
+2026-12-03T23:12:15Z published: code-convention-linter.html,index.html
+[main 6cd8d4f] auto-publish: index.html,spore-restructure.html
+ 2 files changed, 364 insertions(+), 2 deletions(-)
+ create mode 100644 spore-restructure.html
+To https://github.com/underscorenygren/mcc-docs.git
+   fe6c9a5..6cd8d4f  main -> main
+2026-12-03T23:12:46Z published: index.html,spore-restructure.html
+[post-commit] Regenerating docs-index.json...
+Generated docs-index.json with 36 entries
+[main dfbfd0c] auto: regenerate docs-index.json
+ 1 file changed, 24 insertions(+)
+[post-commit] docs-index.json updated in follow-up commit.
+[main 827d635] auto-publish: report-cycle-conventions.html
+ 1 file changed, 174 insertions(+)
+ create mode 100644 report-cycle-conventions.html
+To https://github.com/underscorenygren/mcc-docs.git
+   6cd8d4f..dfbfd0c  main -> main
+2026-12-04T18:38:06Z published: report-cycle-conventions.html
