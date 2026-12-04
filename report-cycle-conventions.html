@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Report Cycle Conventions — Sowing, Reaping, Harvest</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+  <a href="index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
+</nav>
+
+<h1>Report Cycle Conventions</h1>
+<p class="subtitle">Sowing, Reaping, and Harvest — the three-phase work tracking cycle.</p>
+
+<h2>Overview</h2>
+
+<p>Work tracking follows a three-phase cycle that maps intent to execution to evaluation. Each phase produces a JSON report stored in <code>mcc-tasks/site/reports/</code> and rendered via <code>render.html</code>.</p>
+
+<table>
+<tr><th>Phase</th><th>When</th><th>What</th><th>Who</th></tr>
+<tr><td><strong>Sowing</strong></td><td>End of session / before leaving</td><td>Declare what should happen next</td><td>Human (via voice) + supervisor</td></tr>
+<tr><td><strong>Reaping</strong></td><td>After execution window closes</td><td>Measure each sowed item against evidence</td><td>Supervisor</td></tr>
+<tr><td><strong>Harvest</strong></td><td>End of day / periodic</td><td>Summarize what shipped, what's stale, what's next</td><td>Supervisor (automated)</td></tr>
+</table>
+
+<h2>Sowing</h2>
+
+<p>A sowing report captures intent — what work should be done in the next execution window (overnight, during a focus block, etc.). The user dictates items via voice; the supervisor structures them into JSON.</p>
+
+<h3>Creation flow</h3>
+
+<ol>
+<li>User describes items by voice or chat. Supervisor captures each as a structured item.</li>
+<li>Supervisor publishes a draft report (<code>frozen_at: "draft"</code>).</li>
+<li>User reviews iteratively — edits, adds, removes, re-prioritizes. Each revision gets a new version suffix (a, b, c).</li>
+<li>User approves. Supervisor sets <code>frozen_at</code> to an ISO 8601 timestamp.</li>
+<li>Supervisor creates one internal task per sowed item and begins execution.</li>
+</ol>
+
+<h3>File naming</h3>
+
+<pre><code>sowing-YYYY-MM-DD[suffix].json
+</code></pre>
+
+<ul>
+<li><strong>Date</strong> is the session date, not the generation date.</li>
+<li><strong>Suffix</strong> (a, b, c, ...) tracks revisions within a day. Each major edit gets a new file — no in-place overwrites once published.</li>
+<li>The final frozen version is the canonical one. Earlier drafts are retained for history.</li>
+</ul>
+
+<h3>Item fields</h3>
+
+<p>Each sowed item has:</p>
+<ul>
+<li><code>num</code> — sequential within the report</li>
+<li><code>title</code> — imperative one-liner</li>
+<li><code>current_state</code> / <code>desired_state</code> — what exists vs what should exist after</li>
+<li><code>item_type</code> — <code>build</code>, <code>fix</code>, <code>investigate</code>, <code>design</code>, <code>deploy</code>, <code>cleanup</code></li>
+<li><code>size</code> — <code>small</code>, <code>medium</code>, <code>large</code></li>
+<li><code>tracking</code> — <code>hotfix</code> (do directly), <code>new-spore</code> (create a spore), <code>spored</code> (already tracked)</li>
+<li><code>spore_id</code> / <code>spore_url</code> — link to existing spore if tracked</li>
+</ul>
+
+<h3>Draft vs Frozen</h3>
+
+<ul>
+<li><code>frozen_at: "draft"</code> — still being edited. Renderer shows a yellow DRAFT badge.</li>
+<li><code>frozen_at: "2026-12-04T01:52:00Z"</code> — locked. Renderer shows a purple FROZEN badge. No further edits.</li>
+</ul>
+
+<h3>Open questions</h3>
+
+<p>The <code>open_questions</code> array captures unresolved decisions during the voice review. Each should be resolved (prefixed with "RESOLVED:") before freezing.</p>
+
+<h2>Reaping</h2>
+
+<p>A reaping report measures each sowed item against evidence. It's generated after the execution window closes — typically the next morning after overnight work.</p>
+
+<h3>Verdict categories</h3>
+
+<table>
+<tr><th>Verdict</th><th>Meaning</th></tr>
+<tr><td><code>done</code></td><td>Desired state achieved, evidence exists (commit, PR, doc, deploy)</td></tr>
+<tr><td><code>partial</code></td><td>Some progress but not complete — artifact exists but needs follow-up</td></tr>
+<tr><td><code>missed</code></td><td>Not started, no evidence</td></tr>
+<tr><td><code>deferred</code></td><td>Intentionally postponed — lower priority or blocked</td></tr>
+</table>
+
+<h3>Evidence</h3>
+
+<p>Every verdict must cite evidence. Each evidence entry has:</p>
+<ul>
+<li><code>type</code> — <code>commit</code>, <code>pr</code>, <code>deploy</code>, <code>spore</code>, <code>doc</code></li>
+<li><code>id</code> — short hash, PR number, spore ID</li>
+<li><code>status</code> — <code>on-main</code>, <code>on-branch</code>, <code>merged</code>, <code>open</code>, <code>verified</code>, <code>unverified</code></li>
+</ul>
+
+<h3>Carry forward</h3>
+
+<p>The <code>carry_forward</code> array lists titles of partial/missed/deferred items that should appear in the next sow. This creates continuity between cycles.</p>
+
+<h2>Harvest</h2>
+
+<p>A harvest report is a broader daily summary — what shipped across all work (not just sowed items), what's stale, what's next. It's generated by the <code>harvest-report</code> skill from git commits, chatbus messages, spore state, and PR data.</p>
+
+<p>Harvest reports are independent of the sow/reap cycle. They can run daily even without a sowing report.</p>
+
+<h2>Renderer</h2>
+
+<p>All reports are rendered by <code>render.html?src=filename.json</code> on the tasks site. The renderer:</p>
+
+<ul>
+<li>Fetches JSON with a cache-bust timestamp (<code>_t=Date.now()</code>)</li>
+<li>Checks content-type to detect non-JSON responses (CF 404 pages)</li>
+<li>Displays draft/frozen badges based on <code>frozen_at</code></li>
+<li>Shows <code>generated_at</code> timestamp in the header</li>
+<li>Links between sowing and reaping reports when <code>sowing_ref</code> is present</li>
+</ul>
+
+<h2>Index generation</h2>
+
+<p>Report indexes are auto-generated by post-commit hooks:</p>
+<ul>
+<li><code>mcc-tasks</code> — <code>build-reports-index.sh</code> runs after commits touching <code>site/</code> or <code>spores/</code></li>
+<li><code>mcc-docs</code> — <code>gen-index.sh</code> runs after commits touching <code>*.html</code> files</li>
+</ul>
+
+<p>Both hooks create a follow-up commit with the regenerated index JSON. The hooks use <code>--no-verify</code> to avoid triggering the JSON pre-commit validator on the auto-generated output.</p>
+
+<h2>Skill structure</h2>
+
+<p>Each report type has a skill under <code>voice/skills/</code>:</p>
+
+<pre><code>skills/
+  sowing-report/
+    prompt.md       # JSON schema + rules for LLM
+    gather.sh       # Assembles input from chatbus, git, spores
+  reaping-report/
+    prompt.md
+    gather.sh
+  harvest-report/
+    prompt.md
+    gather.sh
+  shared/
+    render.html     # Universal viewer (loads JSON via ?src=)
+    gather-commits.sh
+    gather-messages.sh
+    gather-spores.sh
+    gather-prs.sh
+    gather-events.sh
+</code></pre>
+
+<p>Prompts output JSON only. Presentation is handled by the shared renderer. This separation means changing how reports look doesn't require regenerating data.</p>
+
+<h2>Lessons learned</h2>
+
+<div class="callout yellow">
+<p><strong>Cloudflare Pages caching is aggressive.</strong> Even with <code>_headers</code> set to <code>no-cache</code>, edge caches can serve stale content. The cache-bust query param (<code>_t=timestamp</code>) is essential. For critical updates, also use a new filename (version suffix).</p>
+</div>
+
+<div class="callout yellow">
+<p><strong>Voice review needs visible state.</strong> The draft/frozen distinction was added because the reviewer (via voice) couldn't tell if edits had been applied. Timestamps and state badges give the reviewer confidence that they're looking at the latest version.</p>
+</div>
+
+<div class="callout yellow">
+<p><strong>Permission blocks are invisible.</strong> Background agents dispatched for sowing items can get stuck on permission prompts with no signal to the supervisor. Future: monitor JSONL for tool-call gaps to detect this.</p>
+</div>
+
+<!-- published: COMMIT_HASH @ TIMESTAMP -->
+</body>
+</html>
