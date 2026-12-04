@@ -1,5 +1,23 @@
 [
   {
+    "path": "report-cycle-conventions.html",
+    "title": "Report Cycle Conventions \u2014 Sowing, Reaping, Harvest",
+    "date": "2026-12-04",
+    "topic": ""
+  },
+  {
+    "path": "cloudflare-access-service-token.html",
+    "title": "Cloudflare Access Service Token Setup",
+    "date": "2026-12-03",
+    "topic": ""
+  },
+  {
+    "path": "code-convention-linter.html",
+    "title": "Code Convention Linter \u2014 Node/TS Tooling Deep Dive",
+    "date": "2026-12-03",
+    "topic": ""
+  },
+  {
     "path": "gpt-live-prompting.html",
     "title": "GPT-Live Prompting Guidelines",
     "date": "2026-12-03",
@@ -14,6 +32,12 @@
   {
     "path": "session-reports.html",
     "title": "Session Reports \u2014 2026-12-03/04",
+    "date": "2026-12-03",
+    "topic": ""
+  },
+  {
+    "path": "spore-restructure.html",
+    "title": "Spore Data Restructure",
     "date": "2026-12-03",
     "topic": ""
   },
