@@ -1,0 +1,76 @@
+{
+  "type": "sowing",
+  "version": 1,
+  "date": "2026-12-05",
+  "generated_at": "2026-12-05T18:00:00Z",
+  "frozen_at": null,
+  "summary": "Services landing page, UI polish, spore hygiene, human review workflow",
+  "context": "Post PR #355 session. Sysbus removed and merged, status tile redesigned, tool sounds restored. Erik reviewing spore backlog and dictating work items before a walk.",
+  "items": [
+    {
+      "num": 1,
+      "title": "Build MCC services landing page",
+      "current_state": "No centralized listing of MCC services. Users must know individual URLs.",
+      "desired_state": "Static page at mushroomcloudcomputing.com/services listing all MCC services with brief descriptions: main dashboard, activity viewer, spores/tasks, docs, realtime, admin.",
+      "item_type": "build",
+      "size": "medium",
+      "tracking": "new-spore",
+      "spore_id": null,
+      "spore_url": null
+    },
+    {
+      "num": 2,
+      "title": "Add activity.mushroomcloudcomputing.com link in activity tile",
+      "current_state": "Activity tile shows events but has no link to the full activity viewer.",
+      "desired_state": "Activity tile header includes a clickable link to activity.mushroomcloudcomputing.com for the full viewer.",
+      "item_type": "fix",
+      "size": "small",
+      "tracking": "hotfix",
+      "spore_id": null,
+      "spore_url": null
+    },
+    {
+      "num": 3,
+      "title": "Implement message source metadata in chatbus messages",
+      "current_state": "No platform/source metadata on chatbus messages. Supervisor can't determine origin from logs.",
+      "desired_state": "Messages carry user-agent/platform field (mobile/web/realtime/terminal). Supervisor can read message origin from logs.",
+      "item_type": "build",
+      "size": "medium",
+      "tracking": "spored",
+      "spore_id": "MCC-66",
+      "spore_url": "https://tasks.mushroomcloudcomputing.com/spores/?focus=MCC-66"
+    },
+    {
+      "num": 4,
+      "title": "Build spore reconciliation power",
+      "current_state": "Stale spores accumulate. Closing them is manual — Erik reviews one by one.",
+      "desired_state": "A power (powers/spore-reconcile/) that cross-references open spores against recent commits, closed issues, and deployed state. Outputs a JSON report of spores recommended for closure. Could be run as part of reaping or standalone.",
+      "item_type": "build",
+      "size": "medium",
+      "tracking": "new-spore",
+      "spore_id": null,
+      "spore_url": null
+    },
+    {
+      "num": 5,
+      "title": "Fix supervisor activity entry parsing in UI",
+      "current_state": "Activity viewer shows supervisor entries but parses them differently than expected after format changes.",
+      "desired_state": "Activity viewer correctly parses and displays supervisor activity events in the new format.",
+      "item_type": "fix",
+      "size": "small",
+      "tracking": "spored",
+      "spore_id": "MCC-84",
+      "spore_url": "https://tasks.mushroomcloudcomputing.com/spores/?focus=MCC-84"
+    }
+  ],
+  "open_questions": [
+    "Services landing page: should it live at /services or be a hosted page on docs.mushroomcloudcomputing.com?",
+    "Spore reconciliation: run automatically on session end or only on demand?",
+    "Spore reconciliation: run automatically on session end or only on demand?"
+  ],
+  "grouping": {
+    "UI polish": [2, 5],
+    "Infrastructure": [3],
+    "New features": [1, 4]
+  }
+}
