@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>claude --print Audit</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+  <a href="index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
+</nav>
+
+<h1>claude --print Audit</h1>
+<p class="subtitle">Survey of all batch Claude CLI usage — input sizes, failure modes, and reliability recommendations.</p>
+
+<h2>Active callers</h2>
+
+<p>The system uses <code>claude --print</code> (Claude Code's non-interactive batch mode) in several places. Each pipes gathered data through a prompt and expects structured JSON output.</p>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0;">
+<thead>
+<tr style="border-bottom: 2px solid var(--border, #334155); text-align: left;">
+  <th style="padding: 0.4rem 0.6rem;">Caller</th>
+  <th style="padding: 0.4rem 0.6rem;">Input size</th>
+  <th style="padding: 0.4rem 0.6rem;">Prompt size</th>
+  <th style="padding: 0.4rem 0.6rem;">Model</th>
+  <th style="padding: 0.4rem 0.6rem;">Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem; font-weight: 600;">Harvest report</td>
+  <td style="padding: 0.4rem 0.6rem;">~45 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">2.4 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">default (Sonnet)</td>
+  <td style="padding: 0.4rem 0.6rem;">Largest common use. Full day of commits, messages, spores, PRs.</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem; font-weight: 600;">Traceability report</td>
+  <td style="padding: 0.4rem 0.6rem; color: #f87171;">~141 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">4 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">default (Sonnet)</td>
+  <td style="padding: 0.4rem 0.6rem;"><strong>Largest input.</strong> 18h window. High truncation risk.</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem; font-weight: 600;">Status report</td>
+  <td style="padding: 0.4rem 0.6rem;">~39 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">3.6 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">default (Sonnet)</td>
+  <td style="padding: 0.4rem 0.6rem;">Variable time horizon (default 12h).</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem; font-weight: 600;">Sowing report</td>
+  <td style="padding: 0.4rem 0.6rem;">varies</td>
+  <td style="padding: 0.4rem 0.6rem;">2 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">default (Sonnet)</td>
+  <td style="padding: 0.4rem 0.6rem;">Recent messages + spore intake. Usually small.</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem; font-weight: 600;">Reaping report</td>
+  <td style="padding: 0.4rem 0.6rem;">varies</td>
+  <td style="padding: 0.4rem 0.6rem;">2.6 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">default (Sonnet)</td>
+  <td style="padding: 0.4rem 0.6rem;">Cross-references sowing items against outcomes.</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem; font-weight: 600;">Taskmaster cron</td>
+  <td style="padding: 0.4rem 0.6rem;">~2-5 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">inline</td>
+  <td style="padding: 0.4rem 0.6rem;">default (Sonnet)</td>
+  <td style="padding: 0.4rem 0.6rem;">Runs every 10 min. Idle detection only.</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem; font-weight: 600;">Lisabot</td>
+  <td style="padding: 0.4rem 0.6rem;">&lt;1 KB</td>
+  <td style="padding: 0.4rem 0.6rem;">inline</td>
+  <td style="padding: 0.4rem 0.6rem;">default (Sonnet)</td>
+  <td style="padding: 0.4rem 0.6rem;">Single message. No truncation risk.</td>
+</tr>
+<tr>
+  <td style="padding: 0.4rem 0.6rem; font-weight: 600;">Reconciler</td>
+  <td style="padding: 0.4rem 0.6rem;">varies</td>
+  <td style="padding: 0.4rem 0.6rem;">varies</td>
+  <td style="padding: 0.4rem 0.6rem;">default (Sonnet)</td>
+  <td style="padding: 0.4rem 0.6rem;">Semantic matching of work items.</td>
+</tr>
+</tbody>
+</table>
+
+<h2>Known failure modes</h2>
+
+<div class="card" style="border-left: 3px solid #f87171; margin-bottom: 0.8rem;">
+<h3 style="margin-bottom: 0.3rem;">1. Output truncation with large inputs</h3>
+<p>The traceability gather produces 141 KB (~35K tokens) of input. While this fits within Sonnet's 200K context window, the <strong>output token cap</strong> (default 8192 tokens) is the bottleneck. A report classifying 36 messages with evidence mapping easily exceeds this limit, producing truncated or malformed JSON.</p>
+</div>
+
+<div class="card" style="border-left: 3px solid #fde68a; margin-bottom: 0.8rem;">
+<h3 style="margin-bottom: 0.3rem;">2. No model pinned — silent drift</h3>
+<p>None of the callers specify <code>--model</code>. They all inherit the CLI default. If the default changes across environments or CLI versions, report quality varies silently with no way to trace the cause.</p>
+</div>
+
+<div class="card" style="border-left: 3px solid #fde68a; margin-bottom: 0.8rem;">
+<h3 style="margin-bottom: 0.3rem;">3. No output validation</h3>
+<p>Reports pipe <code>claude --print</code> output directly to a JSON file. If the output includes preamble text, is truncated mid-object, or contains markdown fencing, the file is silently corrupt. Downstream renderers then fail with no useful error.</p>
+</div>
+
+<div class="card" style="border-left: 3px solid var(--border, #334155); margin-bottom: 0.8rem;">
+<h3 style="margin-bottom: 0.3rem;">4. Cold start latency</h3>
+<p>Each invocation is a fresh API call (~3-5s minimum). Acceptable for cron-triggered reports, but could bottleneck sequential message processing (e.g., chat bot replies).</p>
+</div>
+
+<h2>Recommendations</h2>
+
+<h3>Immediate fixes</h3>
+<ol>
+<li><strong>Pin <code>--model claude-sonnet-4-6</code></strong> in all callers for reproducible behavior.</li>
+<li><strong>Add <code>--max-tokens 16384</code></strong> for reports that produce large structured JSON.</li>
+<li><strong>Validate output with <code>jq .</code></strong> before writing to file — fail gracefully instead of writing corrupt JSON.</li>
+<li><strong>Chunk large inputs</strong> — split into message batches, process in multiple calls, merge results.</li>
+</ol>
+
+<h3>Model selection guidance</h3>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0;">
+<thead>
+<tr style="border-bottom: 2px solid var(--border, #334155); text-align: left;">
+  <th style="padding: 0.4rem 0.6rem;">Use case</th>
+  <th style="padding: 0.4rem 0.6rem;">Recommended model</th>
+  <th style="padding: 0.4rem 0.6rem;">Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem;">Simple classification (idle detection)</td>
+  <td style="padding: 0.4rem 0.6rem;">Haiku 4.5</td>
+  <td style="padding: 0.4rem 0.6rem;">Fast, cheap, binary decision</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem;">Short reports (sowing, status)</td>
+  <td style="padding: 0.4rem 0.6rem;">Sonnet 4.6</td>
+  <td style="padding: 0.4rem 0.6rem;">Good speed/quality balance</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem;">Complex reports (traceability, harvest)</td>
+  <td style="padding: 0.4rem 0.6rem;">Sonnet 4.6 + higher max_tokens</td>
+  <td style="padding: 0.4rem 0.6rem;">Needs structured JSON with many items</td>
+</tr>
+<tr>
+  <td style="padding: 0.4rem 0.6rem;">Semantic matching (reconciliation)</td>
+  <td style="padding: 0.4rem 0.6rem;">Sonnet 4.6</td>
+  <td style="padding: 0.4rem 0.6rem;">Requires reasoning for fuzzy matching</td>
+</tr>
+</tbody>
+</table>
+
+<h3>Chunking strategy for large inputs</h3>
+
+<p>For the traceability report (141 KB input):</p>
+<ol>
+<li>Split messages into batches of 10</li>
+<li>Run <code>claude --print</code> per batch with the same classification prompt</li>
+<li>Merge batch results into final JSON array</li>
+<li>Run one final call to generate summary + coverage stats from merged data</li>
+</ol>
+<p>This reduces per-call input from 141 KB to ~15-20 KB and keeps output well within token limits.</p>
+
+<h2>Token budget estimate</h2>
+
+<table style="width: 100%; border-collapse: collapse; font-size: 0.85rem; margin: 1rem 0;">
+<thead>
+<tr style="border-bottom: 2px solid var(--border, #334155); text-align: left;">
+  <th style="padding: 0.4rem 0.6rem;">Report</th>
+  <th style="padding: 0.4rem 0.6rem;">Input tokens</th>
+  <th style="padding: 0.4rem 0.6rem;">Output tokens</th>
+  <th style="padding: 0.4rem 0.6rem;">Calls/day</th>
+  <th style="padding: 0.4rem 0.6rem;">Daily cost (Sonnet)</th>
+</tr>
+</thead>
+<tbody>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem;">Harvest</td>
+  <td style="padding: 0.4rem 0.6rem;">~12K</td>
+  <td style="padding: 0.4rem 0.6rem;">~2K</td>
+  <td style="padding: 0.4rem 0.6rem;">1</td>
+  <td style="padding: 0.4rem 0.6rem;">~$0.05</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem;">Traceability</td>
+  <td style="padding: 0.4rem 0.6rem;">~37K</td>
+  <td style="padding: 0.4rem 0.6rem;">~8K</td>
+  <td style="padding: 0.4rem 0.6rem;">1</td>
+  <td style="padding: 0.4rem 0.6rem;">~$0.20</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem;">Status</td>
+  <td style="padding: 0.4rem 0.6rem;">~10K</td>
+  <td style="padding: 0.4rem 0.6rem;">~3K</td>
+  <td style="padding: 0.4rem 0.6rem;">1-2</td>
+  <td style="padding: 0.4rem 0.6rem;">~$0.05</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem;">Sowing/Reaping</td>
+  <td style="padding: 0.4rem 0.6rem;">~5K each</td>
+  <td style="padding: 0.4rem 0.6rem;">~2K each</td>
+  <td style="padding: 0.4rem 0.6rem;">2</td>
+  <td style="padding: 0.4rem 0.6rem;">~$0.04</td>
+</tr>
+<tr style="border-bottom: 1px solid var(--border, #334155);">
+  <td style="padding: 0.4rem 0.6rem;">Taskmaster</td>
+  <td style="padding: 0.4rem 0.6rem;">~1.5K</td>
+  <td style="padding: 0.4rem 0.6rem;">~0.1K</td>
+  <td style="padding: 0.4rem 0.6rem;">144</td>
+  <td style="padding: 0.4rem 0.6rem;">~$0.15</td>
+</tr>
+<tr style="font-weight: 600;">
+  <td style="padding: 0.4rem 0.6rem;">Total estimate</td>
+  <td style="padding: 0.4rem 0.6rem;" colspan="3"></td>
+  <td style="padding: 0.4rem 0.6rem;">~$0.50/day</td>
+</tr>
+</tbody>
+</table>
+
+<p>Switching taskmaster to Haiku would cut its share by ~10x.</p>
+
+<!-- published: PLACEHOLDER @ TIMESTAMP -->
+</body>
+</html>
