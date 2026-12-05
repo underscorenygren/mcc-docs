@@ -194,3 +194,14 @@ Generated docs-index.json with 36 entries
 To https://github.com/underscorenygren/mcc-docs.git
    6cd8d4f..dfbfd0c  main -> main
 2026-12-04T18:38:06Z published: report-cycle-conventions.html
+[post-commit] Regenerating docs-index.json...
+Generated docs-index.json with 37 entries
+[main d7d4e56] auto: regenerate docs-index.json
+ 1 file changed, 6 insertions(+)
+[post-commit] docs-index.json updated in follow-up commit.
+[main 22e95e8] auto-publish: claude-print-audit.html
+ 1 file changed, 229 insertions(+)
+ create mode 100644 claude-print-audit.html
+To https://github.com/underscorenygren/mcc-docs.git
+   904138a..d7d4e56  main -> main
+2026-12-05T04:18:46Z published: claude-print-audit.html
