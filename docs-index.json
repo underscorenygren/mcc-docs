@@ -1,5 +1,11 @@
 [
   {
+    "path": "claude-print-audit.html",
+    "title": "claude --print Audit",
+    "date": "2026-12-05",
+    "topic": ""
+  },
+  {
     "path": "report-cycle-conventions.html",
     "title": "Report Cycle Conventions \u2014 Sowing, Reaping, Harvest",
     "date": "2026-12-04",
