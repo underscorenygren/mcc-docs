@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expo testing features vs. recent broken mobile builds — evaluation (2026-12-07)</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+  <a href="index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
+</nav>
+
+<h1>Expo testing features vs. recent broken mobile builds — evaluation (2026-12-07)</h1>
+<p class="subtitle">Whether Expo Simulators or the Maestro job in EAS Workflows would have caught four recent mobile build failures, what they cost, and cheaper checks that do.</p>
+
+<p>Sow item 32. Question: &quot;Expo recently launched a testing feature. Can we use that to avoid so many broken builds?&quot;</p>
+<h2>TL;DR</h2>
+<ul>
+<li>The feature is most likely <strong>Expo Simulators</strong> (cloud iOS simulators / Android emulators, generally available 2026-11-12). The other candidate is the older <strong>Maestro end-to-end test job in EAS Workflows</strong> (still labelled alpha; results/insights update 2026-06-24). Confidence that Simulators is the one meant: about 70%.</li>
+<li>Neither would have caught the four recent failures in practice. Two were server-side or config problems, one was a pure logic bug, and the fourth sits behind Google sign-in, which neither feature can get through without new test-only code.</li>
+<li>All four are caught by cheaper checks: two unit tests, one <code>expo config</code> assertion in CI, and a post-deploy API smoke test that uses a mobile session token. Estimated effort: about one day total, no Expo plan change.</li>
+<li>Both Expo features require a paid plan (Starter is $19/month) and a separate simulator build, which is not the ad-hoc binary that gets installed on the phone.</li>
+<li>Recommendation: do the cheap checks first. Add one &quot;app launches&quot; simulator flow later only if launch crashes or blank screens start occurring; none of the recent failures were of that kind.</li>
+</ul>
+<h2>1. What Expo launched</h2>
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Date</th>
+<th>Status</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Expo Simulators — cloud iOS Simulator / Android Emulator sessions, started from a build, driven by a coding agent, Appium, or a browser preview</td>
+<td>2026-11-12 (blog), limited preview before that</td>
+<td>GA on paid plans; the <code>eas simulator:*</code> CLI commands are documented as experimental</td>
+<td><a href="https://expo.dev/blog/introducing-expo-simulators-cloud-simulators-built-for-agents">https://expo.dev/blog/introducing-expo-simulators-cloud-simulators-built-for-agents</a></td>
+</tr>
+<tr>
+<td>Expo Services phone app (Workflows, Observe, Simulators from a phone)</td>
+<td>2026-11-18</td>
+<td>Released, Simulators in the iOS app only</td>
+<td><a href="https://expo.dev/changelog/expo-services-app">https://expo.dev/changelog/expo-services-app</a></td>
+</tr>
+<tr>
+<td>Maestro job in EAS Workflows — runs Maestro YAML flows against a simulator/emulator build in CI</td>
+<td>Predates 2026</td>
+<td>Alpha per docs</td>
+<td><a href="https://docs.expo.dev/eas/workflows/examples/e2e-tests/">https://docs.expo.dev/eas/workflows/examples/e2e-tests/</a> and <a href="https://docs.expo.dev/eas/workflows/pre-packaged-jobs/">https://docs.expo.dev/eas/workflows/pre-packaged-jobs/</a></td>
+</tr>
+<tr>
+<td>Maestro testing: insights, clearer results, failed-only retries</td>
+<td>2026-06-24</td>
+<td>Insights on Production/Enterprise plans only</td>
+<td><a href="https://expo.dev/changelog/maestro-testing-improvements">https://expo.dev/changelog/maestro-testing-improvements</a></td>
+</tr>
+<tr>
+<td>Maestro Cloud job in EAS Workflows (third-party device cloud, separate subscription)</td>
+<td>2025-12-15</td>
+<td>Available</td>
+<td><a href="https://expo.dev/blog/expo-now-supports-maestro-cloud-testing-in-your-ci-workflow">https://expo.dev/blog/expo-now-supports-maestro-cloud-testing-in-your-ci-workflow</a></td>
+</tr>
+<tr>
+<td>TesterArmy agentic CI (guest post, third-party service)</td>
+<td>2026-09-29</td>
+<td>Not an Expo feature</td>
+<td><a href="https://expo.dev/blog/agentic-ci-for-expo-apps-with-testerarmy">https://expo.dev/blog/agentic-ci-for-expo-apps-with-testerarmy</a></td>
+</tr>
+</tbody></table>
+<p>Changelog index used for dates: <a href="https://expo.dev/changelog">https://expo.dev/changelog</a> (entries visible back to 2026-05-13).</p>
+<p><strong>Which one was meant.</strong> Expo Simulators is the only testing-related product launch in the last two months and was announced under that name. The Maestro job is older and was only updated in June. The two are separate: the Workflows <code>maestro</code> job runs on its own simulator, not on an Expo Simulators session (<a href="https://docs.expo.dev/eas/simulators/works-with/maestro/">https://docs.expo.dev/eas/simulators/works-with/maestro/</a>). The conclusions below hold for either.</p>
+<h2>2. How each works</h2>
+<h3>Expo Simulators</h3>
+<ul>
+<li><strong>What it does.</strong> Starts a remote iOS Simulator, installs a build, and lets a controller tap, type, and take screenshots. Returns a screen recording, screenshots, logs, network traffic, and CPU/memory usage. It is positioned for coding agents verifying their own changes, and works from Linux — no Mac needed.</li>
+<li><strong>Setup.</strong> <code>eas simulator:start --platform ios --type agent-device --build-id &lt;id&gt; --non-interactive</code>, then drive it with <code>eas simulator:exec ...</code>, then <code>eas simulator:stop</code>. Needs <code>EXPO_TOKEN</code> (already in <code>.env</code>). <code>agent-device</code> can run a subset of Maestro YAML. Docs: <a href="https://docs.expo.dev/preview/eas-simulator/get-started/">https://docs.expo.dev/preview/eas-simulator/get-started/</a></li>
+<li><strong>Limits</strong> (<a href="https://docs.expo.dev/eas/simulators/limitations/">https://docs.expo.dev/eas/simulators/limitations/</a>): iOS sessions run simulator builds only (<code>.app</code> in a <code>.tar.gz</code>), not a device <code>.ipa</code>; no physical devices; 115-minute session cap; sessions keep billing until stopped; paid plans only.</li>
+</ul>
+<h3>Maestro job in EAS Workflows</h3>
+<ul>
+<li><strong>What it does.</strong> A workflow builds the app for the simulator, then a <code>maestro</code> job installs it and runs YAML flows (<code>launchApp</code>, <code>tapOn</code>, <code>assertVisible</code>). Each flow passes or fails; failures include a screenshot and recording.</li>
+<li><strong>Setup for this app.</strong><ol>
+<li>New build profile in <code>mobile/eas.json</code>, for example <code>e2e-test</code> with <code>&quot;withoutCredentials&quot;: true</code> and <code>&quot;ios&quot;: {&quot;simulator&quot;: true}</code>. The existing <code>preview</code> profile has <code>simulator: false</code> and cannot be used. The existing <code>development</code> profile is a dev client, not a release-like build.</li>
+<li>Flow files under <code>mobile/.maestro/</code>, with <code>appId: com.mushroomcloudcomputing.mobile</code>.</li>
+<li>A workflow file under <code>.eas/workflows/</code> with a <code>build</code> job (<code>platform: ios</code>, <code>profile: e2e-test</code>) followed by a <code>maestro</code> job (<code>build_id</code>, <code>flow_path</code>).</li>
+<li>The GitHub repository linked to the Expo project if it should trigger on pull requests.</li>
+</ol>
+</li>
+<li><strong>Limits.</strong> Alpha status. Simulator builds only.</li>
+</ul>
+<h3>Cost</h3>
+<p>From <a href="https://expo.dev/pricing">https://expo.dev/pricing</a> (read 2026-12-07):</p>
+<table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Price</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Free plan</td>
+<td>15 iOS builds/month, 60 CI/CD minutes. Maestro tests not available. Simulators not available.</td>
+</tr>
+<tr>
+<td>Starter plan</td>
+<td>$19/month, includes $45 build credit</td>
+</tr>
+<tr>
+<td>Production plan</td>
+<td>$199/month, includes $225 build credit (needed for Maestro insights)</td>
+</tr>
+<tr>
+<td>iOS build, medium worker</td>
+<td>$2 per build</td>
+</tr>
+<tr>
+<td>Maestro test job</td>
+<td>$0.05 plus CI/CD minutes (the unit of the $0.05 is not stated on the page)</td>
+</tr>
+<tr>
+<td>CI/CD minutes, macOS medium</td>
+<td>$0.075/minute</td>
+</tr>
+<tr>
+<td>Expo Simulators</td>
+<td>$0.10/minute; paid plans include 60 minutes/month until 2027 (from the launch blog post)</td>
+</tr>
+</tbody></table>
+<p>Rough cost of one Maestro run on Starter: $2 simulator build + about $0.40–$0.80 of macOS minutes for a 5–10 minute job + $0.05, so about $2.50–$3. This is in addition to the ad-hoc build that actually goes on the phone. The $45 credit covers roughly 15 such runs or 22 plain builds per month, not both.</p>
+<h3>Limits specific to this app</h3>
+<p>These are assessments from reading the code, not statements from Expo.</p>
+<ul>
+<li><strong>Google sign-in.</strong> Login is <code>expo-auth-session</code> → Google in the system browser (<code>mobile/src/auth/google.ts</code>). Scripting a real Google login on a cloud simulator is unreliable (2FA, bot checks) and puts account credentials in CI. Everything past the login screen is therefore unreachable unless a test-only way to inject a session is added to the app and the server. That is new code and a new way around the auth layer, which needs its own review.</li>
+<li><strong>Real backend.</strong> There is no mock backend for mobile. Flows would run against the production bridge. Results then depend on the server&#39;s state, and a failure does not say whether the app or the server is at fault.</li>
+<li><strong>Different binary.</strong> The simulator build shares the JavaScript with the ad-hoc build but is a separate native build with a different EAS build ID. Passing on the simulator does not prove the ad-hoc build installs or behaves the same. The update check in particular will not behave the same.</li>
+<li><strong>Audio.</strong> Voice capture and playback (the main function of the app) cannot be meaningfully tested on a cloud simulator. Expo&#39;s limitation page does not mention microphone support either way.</li>
+<li><strong>No <code>testID</code>s.</strong> <code>mobile/</code> has none. Flows would match on visible text, which breaks when labels change.</li>
+</ul>
+<h2>3. Would it have caught the recent failures?</h2>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>Failure</th>
+<th>Caught by Simulators / Maestro?</th>
+<th>Cheaper check that catches it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>a</td>
+<td>&quot;Session invalid&quot;, all tiles red after login. Cause: oauth2-proxy was not recreated after a compose change and rejected <code>?session=</code> requests.</td>
+<td><strong>No.</strong> Server-side; no mobile build was at fault. A test would also need to be past Google sign-in, and would need to run after the server deploy, not on the mobile build.</td>
+<td>Post-deploy smoke test: request each endpoint the mobile app uses with a mobile session token and assert 2xx. Add as a section in <code>ops/smoke-test.sh</code>. The &quot;recreate the service and confirm running arguments&quot; rule in <code>.claude/rules/single-trigger.md</code> covers the cause.</td>
+</tr>
+<tr>
+<td>b</td>
+<td>Update check compared the build completion time with a stamp written before the build, so it always reported an update.</td>
+<td><strong>No.</strong> A simulator build has a different build ID from the latest preview build, so the badge would not show the real-world result.</td>
+<td>Unit test on <code>mobile/src/version-check.ts</code>: same build ID → up to date; different ID → update; HTTP error → <code>check failed</code>. Would have failed on the date logic with one realistic fixture.</td>
+</tr>
+<tr>
+<td>c</td>
+<td>&quot;Session expired&quot; banner because a 403 on a secondary fetch (<code>/docs/</code> index) is treated as session expiry.</td>
+<td><strong>In principle yes, in practice no.</strong> A flow that logs in, opens each tab, and asserts <code>Session expired</code> is not visible would catch it, but only with the session-injection work above and against the real backend.</td>
+<td>Unit test on <code>createMobileFetch</code> (<code>mobile/src/platform/deps.ts:78</code>) and <code>mobile-transport.ts:32</code>: 403 must not call <code>onAuthExpired</code>; only 401 does. Plus the endpoint smoke test from (a), which would show <code>/docs/</code> returning 403. Both code paths still treat 403 as expiry as of this commit.</td>
+</tr>
+<tr>
+<td>d</td>
+<td><code>mobile/app.config.ts</code> silently overrides <code>mobile/app.json</code> (name, version).</td>
+<td><strong>No.</strong> Config problem; nothing on screen reflects it.</td>
+<td>CI step: <code>npx expo config --json</code> and assert <code>name</code> and <code>version</code> match <code>APP_VERSION</code> in <code>mobile/src/config/build.ts</code>. Better: remove the duplication (sow item 26), after which the assertion is one line.</td>
+</tr>
+</tbody></table>
+<p>Related observation: the mobile CI job runs only Jest, and Jest matches two test files (<code>defaults.test.ts</code>, <code>validateBridgeUrl.test.ts</code>). There is no typecheck step and no bundle step. Three consecutive &quot;stamp build … for EAS retry&quot; commits (b6ed609, eda3e8a, 3ba9f71) suggest build-time failures as well; their cause was not investigated here. <code>tsc --noEmit</code> and <code>npx expo export --platform ios</code> in CI would catch type and bundling errors before an EAS build is spent.</p>
+<h2>4. Recommendation</h2>
+<h3>Do first (about one day, no cost)</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Change</th>
+<th>Catches</th>
+<th>Effort</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>Unit tests for <code>version-check.ts</code> and for 401-vs-403 handling in <code>createMobileFetch</code> / <code>mobile-transport.ts</code>; change 403 so it is not treated as expiry</td>
+<td>b, c</td>
+<td>2–3 hours</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Add <code>npm run typecheck</code>, <code>npx expo export --platform ios</code>, and an <code>expo config</code> name/version assertion to the <code>mobile-test</code> job in <code>.github/workflows/test.yml</code></td>
+<td>d, type and bundle errors</td>
+<td>1–2 hours</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Mobile API section in <code>ops/smoke-test.sh</code>: each endpoint the app calls, with a mobile session token, must return 2xx. Run after every deploy (already required by the single-trigger rule)</td>
+<td>a, the server half of c</td>
+<td>2–4 hours. Open question: how the script obtains a valid mobile session token without a Google login.</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Collapse the two Expo configs (sow item 26)</td>
+<td>d at the source</td>
+<td>Already tracked</td>
+</tr>
+</tbody></table>
+<h3>Optional later (about half a day, requires Starter plan at $19/month)</h3>
+<p>One launch smoke check on a simulator build: app starts and the login screen is visible. Either a single Maestro flow in an EAS Workflow triggered manually or by a PR label, or an Expo Simulators session started by the supervisor before stamping an EAS build (the 60 included minutes per month cover this). It detects launch crashes, blank screens, and missing native modules. None of failures a–d were of that type, so the value is unproven until such a failure occurs.</p>
+<h3>Not worth doing now</h3>
+<ul>
+<li>Automating Google sign-in in a simulator.</li>
+<li>A test-only session injection path in the app, unless the launch check proves useful and deeper flows are wanted.</li>
+<li>Running end-to-end tests on every PR (about $2.50–$3 per run, 15+ minutes).</li>
+<li>Maestro insights (Production plan, $199/month), Maestro Cloud, TesterArmy, sharding.</li>
+</ul>
+<h2>Not verified</h2>
+<ul>
+<li>Which Expo plan the account is on. If it is Free, neither feature is available.</li>
+<li>The unit of the $0.05 Maestro charge, and the current Simulators rate on the pricing page itself (the $0.10/minute and 60 included minutes come from the launch blog post and secondary reports; the billing reference page lists no numbers).</li>
+<li>Whether EAS Workflows needs extra configuration for an app in a subdirectory (<code>mobile/</code>) of the linked repository.</li>
+<li>Whether Expo Simulators supports microphone input; the limitations page does not say.</li>
+<li>No build, workflow, or simulator session was run for this evaluation. Effort and cost figures are estimates.</li>
+</ul>
+
+<!-- published: PENDING @ PENDING -->
+</body>
+</html>
