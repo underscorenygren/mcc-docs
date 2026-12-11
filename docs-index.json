@@ -1,5 +1,11 @@
 [
   {
+    "path": "work-over-time-views.html",
+    "title": "Work Over Time: Simple Views for Tracked Work",
+    "date": "2026-12-11",
+    "topic": ""
+  },
+  {
     "path": "expo-testing-evaluation.html",
     "title": "Expo testing features vs. recent broken mobile builds \u2014 evaluation (2026-12-07)",
     "date": "2026-12-08",

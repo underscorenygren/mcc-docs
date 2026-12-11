@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Over Time: Simple Views for Tracked Work</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.tldr { background: var(--surface); border-left: 3px solid var(--accent2); border-radius: 0 6px 6px 0; padding: 1rem 1.25rem; margin: 1rem 0 1.5rem; }
+.tldr ul { margin-bottom: 0; }
+.mock { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 0.9rem 1rem 0.6rem; margin: 1rem 0; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 0.4rem; }
+.scroll svg { display: block; }
+.note { color: var(--text-muted); font-size: 0.88rem; }
+.assess { font-size: 0.92rem; }
+.assess li { margin-bottom: 0.2rem; }
+.explore { border: 1px dashed var(--yellow); border-radius: 6px; padding: 0.7rem 1rem; color: var(--text); font-size: 0.92rem; margin: 1rem 0; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; font-size: 0.82rem; color: var(--text); margin-bottom: 0.7rem; }
+.lg { display: inline-flex; align-items: center; gap: 0.35rem; white-space: nowrap; }
+.sw { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 0.35rem; vertical-align: -1px; }
+.lg .sw { margin-right: 0; }
+.sw-backlog { background: #e24d8b; }
+.sw-todo { background: #338ced; }
+.sw-in_progress { background: #d28e05; }
+.sw-done { background: #00a888; }
+.count { color: var(--text-muted); font-weight: 400; margin-left: 0.25rem; }
+.rid { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.85em; color: #fff; }
+
+/* day-diff board */
+.daysel { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.6rem; }
+.daysel button { background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 5px; padding: 0.3rem 0.7rem; font: inherit; font-size: 0.85rem; cursor: pointer; }
+.daysel button:hover { border-color: var(--text-muted); }
+.daysel button[aria-pressed="true"] { background: var(--surface2); border-color: var(--text); color: #fff; font-weight: 600; }
+.daysel button:focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+.boardnote { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.5rem; }
+.cols { display: grid; grid-template-columns: repeat(4, minmax(158px, 1fr)); gap: 0.5rem; min-width: 660px; }
+.col { background: var(--bg); border-radius: 6px; padding: 0.5rem; }
+.colhead { font-size: 0.8rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text); margin-bottom: 0.5rem; }
+.tile { border: 1px solid var(--border); border-left: 3px solid var(--border); border-radius: 5px; padding: 0.35rem 0.5rem 0.4rem; margin-bottom: 0.4rem; font-size: 0.82rem; line-height: 1.35; }
+.tile.t-backlog { border-left-color: #e24d8b; }
+.tile.t-todo { border-left-color: #338ced; }
+.tile.t-in_progress { border-left-color: #d28e05; }
+.tile.t-done { border-left-color: #00a888; }
+.tile .tid { font-family: 'SF Mono', 'Fira Code', monospace; font-size: 0.74rem; color: var(--text-muted); }
+.tile .tpar { margin-left: 0.4rem; }
+.tile .ttitle { color: var(--text-muted); }
+.tile.changed { background: var(--surface2); border-color: #64748b; box-shadow: 0 0 0 1px #64748b; }
+.tile.changed .ttitle { color: #fff; font-weight: 600; }
+.tile.changed .tid { color: var(--text); }
+.badge { display: inline-block; margin: 0.25rem 0.25rem 0 0; padding: 0 0.4rem; border-radius: 3px; background: #0f172a; border: 1px solid #94a3b8; color: #fff; font-size: 0.72rem; }
+
+/* svg text */
+svg text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+.ax { fill: #94a3b8; font-size: 11px; }
+.rl { fill: #cbd5e1; font-size: 12px; }
+.rl .rid { fill: #fff; font-size: 11px; }
+.dl { fill: #e2e8f0; font-size: 12px; }
+.plab { fill: #e2e8f0; font-size: 10px; font-family: 'SF Mono', 'Fira Code', monospace; }
+.plab.par { fill: #fff; font-weight: 600; }
+.plab.new { fill: #fde68a; }
+.sign { fill: #0b1220; font-size: 10px; font-weight: 600; }
+.sign2 { fill: #cbd5e1; font-size: 11px; }
+
+table.mini { width: auto; min-width: 60%; font-size: 0.82rem; margin: 0.6rem 0 0.4rem; }
+table.mini th, table.mini td { padding: 0.25rem 0.7rem; }
+table.sample td.ind { padding-left: 1.6rem; }
+details { margin: 0.6rem 0 1rem; }
+summary { cursor: pointer; color: var(--link); font-size: 0.88rem; }
+
+/* digest */
+.digest { border-top: 1px solid var(--border); padding: 0.6rem 0 0.2rem; font-size: 0.88rem; }
+.digest:first-child { border-top: none; padding-top: 0; }
+.dday { color: #fff; font-weight: 700; font-size: 0.95rem; }
+.dcat { color: var(--text); font-weight: 600; margin-top: 0.3rem; }
+.digest ul { margin-bottom: 0.2rem; padding-left: 1.2rem; }
+.digest li { margin-bottom: 0.05rem; }
+.dpar { color: var(--text-muted); }
+.dnote { color: var(--text-muted); }
+
+/* game-style scenes */
+.parallax { background: linear-gradient(to bottom, #0b1220, #1b2a4a); border-radius: 6px; }
+.grove { background: #111c33; border-radius: 6px; }
+.world { position: relative; overflow: hidden; }
+.world .layer { position: absolute; top: 0; left: 0; will-change: transform; }
+.variants li { margin-bottom: 0.6rem; }
+.cmp td:first-child { white-space: nowrap; }
+
+</style>
+</head>
+<body>
+
+<nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+  <a href="index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
+</nav>
+
+<h1>Work Over Time: Simple Views for Tracked Work</h1>
+<p class="subtitle">Ways to see what moved between days in a set of tracked work items (spores): examples from existing tools, four small mockups, and one exploratory game-style direction.</p>
+<p class="meta">2026-12-11 · Research · All data on this page is invented sample data.</p>
+
+<div class="tldr">
+  <strong>TL;DR</strong>
+  <ul>
+    <li><strong>Build the daily digest first (option D).</strong> It answers "what went from yesterday to today" directly, it is a plain list, and it is one grouping pass over the event log.</li>
+    <li><strong>Then the day-diff board (option A).</strong> It is the same per-day diff drawn as Kanban tiles, so most of the logic is shared with the digest.</li>
+    <li><strong>Add the swimlane timeline (option B) only if duration and hierarchy turn out to matter.</strong> It is the "forest view" and the only option that shows how long things took. The cumulative flow chart (option C) says little at 15 to 50 items and can be skipped.</li>
+    <li>The side-scrolling game-style view at the end is a later, optional direction. It is the swimlane timeline with scenery, so it can reuse the same data.</li>
+  </ul>
+</div>
+
+<p>Assumed input: each spore has an id, title, state (backlog, todo, in progress, done), an optional parent, and an event log (created, state changed from one state to another, parent changed, each with a timestamp). Nothing else is needed for any view below.</p>
+
+<h2>Examples in the wild</h2>
+
+<p class="note">Each entry describes only what the linked official page states. No screenshots are reproduced; follow the links to see them.</p>
+
+<div class="card">
+  <div class="title">Linear: board layout and project timeline</div>
+  <div class="desc">The <a href="https://linear.app/docs/board-layout">board layout</a> shows issues as cards in columns grouped by status by default, with optional swimlanes as a second grouping (rows). The <a href="https://linear.app/docs/timeline">timeline</a> is for projects only; individual issues cannot be placed on it. It shows projects over time, can group them by initiative, and can show milestones and dependencies. Worth borrowing: status columns plus one row grouping (parent) covers hierarchy on a board. Note that Linear itself has no issue-level timeline.</div>
+</div>
+<div class="card">
+  <div class="title">Linear: cycle graph</div>
+  <div class="desc">Each <a href="https://linear.app/docs/use-cycles">cycle</a> has a graph with a gray line for total scope, a yellow line for issues started, a solid blue line for issues completed, and a dotted target line that flattens over weekends. Worth borrowing: three lines (scope, started, completed) are enough to show whether work is being added faster than it is finished.</div>
+</div>
+<div class="card">
+  <div class="title">Linear: Insights and time in status</div>
+  <div class="desc"><a href="https://linear.app/docs/insights">Insights</a> (Business and Enterprise plans) charts issue count and effort as bars and cycle time, lead time, triage time and issue age as scatterplots, and offers a burn-up (cumulative flow) chart built from historical issue data. A January 2026 <a href="https://linear.app/changelog/2026-01-29-time-in-status">changelog entry</a> adds time in status: hovering an issue's status shows cumulative time spent in each status, and lists and boards can show and sort by time in the current status. Worth borrowing: "time in current state" on each tile is a cheap way to surface stuck work.</div>
+</div>
+<div class="card">
+  <div class="title">Linear: Pulse</div>
+  <div class="desc"><a href="https://linear.app/docs/pulse">Pulse</a> is a feed of project and initiative updates, with optional daily or weekly summaries delivered to the inbox and an audio playback of those summaries. It covers written updates, not individual issue moves. Worth borrowing: the delivery format, a short dated summary that arrives on a schedule.</div>
+</div>
+<div class="card">
+  <div class="title">GitHub Projects: roadmap layout and Insights</div>
+  <div class="desc">A project view can use a table, board or <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/customizing-views-in-your-project/changing-the-layout-of-a-view">roadmap layout</a>; the roadmap positions items on a timeline using date and iteration fields, with vertical markers for iterations and milestones. <a href="https://docs.github.com/en/issues/planning-and-tracking-with-projects/viewing-insights-from-your-project/about-insights-for-projects">Insights</a> separates current charts from historical charts, which track changes to item state over time, and includes a default burn-up chart. Worth borrowing: items as bars on a timeline with vertical markers for day or iteration boundaries.</div>
+</div>
+<div class="card">
+  <div class="title">Jira: cumulative flow diagram and control chart</div>
+  <div class="desc">The <a href="https://support.atlassian.com/jira-software-cloud/docs/view-and-understand-the-cumulative-flow-diagram/">cumulative flow diagram</a> has time on the x-axis and work item count on the y-axis, with one colored band per workflow status; a band that keeps widening points at a bottleneck. The <a href="https://support.atlassian.com/jira-software-cloud/docs/view-and-understand-the-control-chart/">control chart</a> plots one dot per work item (or cluster) by cycle or lead time, with a rolling average line. Worth borrowing: the band chart as the standard "count per state per day" picture.</div>
+</div>
+<div class="card">
+  <div class="title">GitHub profile: contributions calendar</div>
+  <div class="desc">The <a href="https://docs.github.com/en/account-and-profile/setting-up-and-managing-your-github-profile/managing-contribution-settings-on-your-profile/viewing-contributions-on-your-profile">contributions calendar</a> shows one square per day for the last year; clicking a square lists that day's contributions in an activity timeline underneath. Worth borrowing: a small grid of days as the day selector, where each square shows how much changed and opens that day's detail.</div>
+</div>
+
+<h2>Sample data</h2>
+
+<p>All four mockups and the game-style scenes are generated from the same invented week: 15 spores, 25 events, Monday 2 March to Sunday 8 March. Three parents (DEMO-1, DEMO-2, DEMO-3) with children, two spores without a parent, and one spore (DEMO-6) that is created on Friday and moved under DEMO-3 on Saturday.</p>
+
+<div class="legend" aria-label="State colors"><span class="lg"><span class="sw sw-backlog"></span>backlog</span><span class="lg"><span class="sw sw-todo"></span>todo</span><span class="lg"><span class="sw sw-in_progress"></span>in progress</span><span class="lg"><span class="sw sw-done"></span>done</span></div>
+<p class="note">These four state colors are used in every mockup. State is never shown by color alone: tiles sit in labeled columns, timeline bars differ in shape, the chart has labels, and the scenes use a different shape per state.</p>
+
+<details>
+  <summary>Show the sample spores</summary>
+  <div class="scroll"><table class="mini sample"><thead><tr><th>Spore</th><th>Title</th><th>Start of week</th><th>End of week</th></tr></thead><tbody><tr><td class=""><span class="rid">DEMO-1</span></td><td>Onboarding flow redesign</td><td><span class="sw sw-in_progress"></span>in progress</td><td><span class="sw sw-in_progress"></span>in progress</td></tr><tr><td class="ind"><span class="rid">DEMO-1.1</span></td><td>Draft welcome screen copy</td><td><span class="sw sw-in_progress"></span>in progress</td><td><span class="sw sw-done"></span>done</td></tr><tr><td class="ind"><span class="rid">DEMO-1.2</span></td><td>Build sign-up form</td><td><span class="sw sw-todo"></span>todo</td><td><span class="sw sw-done"></span>done</td></tr><tr><td class="ind"><span class="rid">DEMO-1.3</span></td><td>Add email verification step</td><td><span class="sw sw-backlog"></span>backlog</td><td><span class="sw sw-in_progress"></span>in progress</td></tr><tr><td class="ind"><span class="rid">DEMO-1.4</span></td><td>Write onboarding checklist</td><td><span class="dnote">not created yet</span></td><td><span class="sw sw-in_progress"></span>in progress</td></tr><tr><td class=""><span class="rid">DEMO-2</span></td><td>Search improvements</td><td><span class="sw sw-todo"></span>todo</td><td><span class="sw sw-in_progress"></span>in progress</td></tr><tr><td class="ind"><span class="rid">DEMO-2.1</span></td><td>Index document titles</td><td><span class="sw sw-todo"></span>todo</td><td><span class="sw sw-done"></span>done</td></tr><tr><td class="ind"><span class="rid">DEMO-2.2</span></td><td>Add typo tolerance</td><td><span class="sw sw-backlog"></span>backlog</td><td><span class="sw sw-done"></span>done</td></tr><tr><td class="ind"><span class="rid">DEMO-2.3</span></td><td>Show recent searches</td><td><span class="dnote">not created yet</span></td><td><span class="sw sw-todo"></span>todo</td></tr><tr><td class=""><span class="rid">DEMO-3</span></td><td>Billing page cleanup</td><td><span class="sw sw-backlog"></span>backlog</td><td><span class="sw sw-todo"></span>todo</td></tr><tr><td class="ind"><span class="rid">DEMO-3.1</span></td><td>Fix invoice date format</td><td><span class="sw sw-backlog"></span>backlog</td><td><span class="sw sw-done"></span>done</td></tr><tr><td class="ind"><span class="rid">DEMO-3.2</span></td><td>Export invoices as CSV</td><td><span class="sw sw-backlog"></span>backlog</td><td><span class="sw sw-backlog"></span>backlog</td></tr><tr><td class="ind"><span class="rid">DEMO-6</span></td><td>Archive old dashboards</td><td><span class="dnote">not created yet</span></td><td><span class="sw sw-todo"></span>todo</td></tr><tr><td class=""><span class="rid">DEMO-4</span></td><td>Update dependency versions</td><td><span class="sw sw-todo"></span>todo</td><td><span class="sw sw-done"></span>done</td></tr><tr><td class=""><span class="rid">DEMO-5</span></td><td>Write release notes template</td><td><span class="dnote">not created yet</span></td><td><span class="sw sw-done"></span>done</td></tr></tbody></table></div>
+</details>
+
+<h2>Mockups</h2>
+
+<h3 id="a">A. Day-diff board</h3>
+<p>Kanban columns for one day. Tiles that changed since the previous day are raised and labeled with where they came from. Pick a day to switch.</p>
+<div class="mock">
+  <div class="daysel" role="group" aria-label="Day"><button type="button" data-day="0" aria-pressed="false">Mon</button><button type="button" data-day="1" aria-pressed="false">Tue</button><button type="button" data-day="2" aria-pressed="false">Wed</button><button type="button" data-day="3" aria-pressed="false">Thu</button><button type="button" data-day="4" aria-pressed="false">Fri</button><button type="button" data-day="5" aria-pressed="false">Sat</button><button type="button" data-day="6" aria-pressed="true">Sun</button></div>
+<div class="scroll"><div class="board" data-day="0" hidden>
+    <p class="boardnote">Mon 2 Mar, end of day. 3 of 11 spores changed since the start of the week.</p>
+    <div class="cols"><div class="col"><div class="colhead"><span class="sw sw-backlog"></span>backlog <span class="count">5</span></div><div class="tile t-backlog">
+        <div class="tid">DEMO-1.3<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Add email verification step</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-2.2<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Add typo tolerance</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3</div>
+        <div class="ttitle">Billing page cleanup</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.1<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Fix invoice date format</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.2<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Export invoices as CSV</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-todo"></span>todo <span class="count">2</span></div><div class="tile t-todo">
+        <div class="tid">DEMO-1.2<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Build sign-up form</div>
+        
+      </div><div class="tile t-todo">
+        <div class="tid">DEMO-4</div>
+        <div class="ttitle">Update dependency versions</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-in_progress"></span>in progress <span class="count">3</span></div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1</div>
+        <div class="ttitle">Onboarding flow redesign</div>
+        
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-2</div>
+        <div class="ttitle">Search improvements</div>
+        <span class="badge">from todo</span>
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-2.1<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Index document titles</div>
+        <span class="badge">from todo</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-done"></span>done <span class="count">1</span></div><div class="tile t-done changed">
+        <div class="tid">DEMO-1.1<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Draft welcome screen copy</div>
+        <span class="badge">from in progress</span>
+      </div></div></div></div><div class="board" data-day="1" hidden>
+    <p class="boardnote">Tue 3 Mar, end of day. 3 of 12 spores changed since Mon 2 Mar.</p>
+    <div class="cols"><div class="col"><div class="colhead"><span class="sw sw-backlog"></span>backlog <span class="count">5</span></div><div class="tile t-backlog">
+        <div class="tid">DEMO-1.3<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Add email verification step</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-2.2<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Add typo tolerance</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3</div>
+        <div class="ttitle">Billing page cleanup</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.1<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Fix invoice date format</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.2<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Export invoices as CSV</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-todo"></span>todo <span class="count">1</span></div><div class="tile t-todo changed">
+        <div class="tid">DEMO-5</div>
+        <div class="ttitle">Write release notes template</div>
+        <span class="badge">new</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-in_progress"></span>in progress <span class="count">5</span></div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1</div>
+        <div class="ttitle">Onboarding flow redesign</div>
+        
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-1.2<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Build sign-up form</div>
+        <span class="badge">from todo</span>
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2</div>
+        <div class="ttitle">Search improvements</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2.1<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Index document titles</div>
+        
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-4</div>
+        <div class="ttitle">Update dependency versions</div>
+        <span class="badge">from todo</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-done"></span>done <span class="count">1</span></div><div class="tile t-done">
+        <div class="tid">DEMO-1.1<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Draft welcome screen copy</div>
+        
+      </div></div></div></div><div class="board" data-day="2" hidden>
+    <p class="boardnote">Wed 4 Mar, end of day. 3 of 13 spores changed since Tue 3 Mar.</p>
+    <div class="cols"><div class="col"><div class="colhead"><span class="sw sw-backlog"></span>backlog <span class="count">6</span></div><div class="tile t-backlog">
+        <div class="tid">DEMO-1.3<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Add email verification step</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-2.2<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Add typo tolerance</div>
+        
+      </div><div class="tile t-backlog changed">
+        <div class="tid">DEMO-2.3<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Show recent searches</div>
+        <span class="badge">added under DEMO-2</span>
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3</div>
+        <div class="ttitle">Billing page cleanup</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.1<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Fix invoice date format</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.2<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Export invoices as CSV</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-todo"></span>todo <span class="count">1</span></div><div class="tile t-todo">
+        <div class="tid">DEMO-5</div>
+        <div class="ttitle">Write release notes template</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-in_progress"></span>in progress <span class="count">3</span></div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1</div>
+        <div class="ttitle">Onboarding flow redesign</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1.2<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Build sign-up form</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2</div>
+        <div class="ttitle">Search improvements</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-done"></span>done <span class="count">3</span></div><div class="tile t-done">
+        <div class="tid">DEMO-1.1<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Draft welcome screen copy</div>
+        
+      </div><div class="tile t-done changed">
+        <div class="tid">DEMO-2.1<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Index document titles</div>
+        <span class="badge">from in progress</span>
+      </div><div class="tile t-done changed">
+        <div class="tid">DEMO-4</div>
+        <div class="ttitle">Update dependency versions</div>
+        <span class="badge">from in progress</span>
+      </div></div></div></div><div class="board" data-day="3" hidden>
+    <p class="boardnote">Thu 5 Mar, end of day. 4 of 14 spores changed since Wed 4 Mar.</p>
+    <div class="cols"><div class="col"><div class="colhead"><span class="sw sw-backlog"></span>backlog <span class="count">4</span></div><div class="tile t-backlog">
+        <div class="tid">DEMO-2.3<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Show recent searches</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3</div>
+        <div class="ttitle">Billing page cleanup</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.1<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Fix invoice date format</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.2<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Export invoices as CSV</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-todo"></span>todo <span class="count">2</span></div><div class="tile t-todo changed">
+        <div class="tid">DEMO-1.3<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Add email verification step</div>
+        <span class="badge">from backlog</span>
+      </div><div class="tile t-todo changed">
+        <div class="tid">DEMO-1.4<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Write onboarding checklist</div>
+        <span class="badge">added under DEMO-1</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-in_progress"></span>in progress <span class="count">5</span></div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1</div>
+        <div class="ttitle">Onboarding flow redesign</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1.2<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Build sign-up form</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2</div>
+        <div class="ttitle">Search improvements</div>
+        
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-2.2<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Add typo tolerance</div>
+        <span class="badge">from backlog</span>
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-5</div>
+        <div class="ttitle">Write release notes template</div>
+        <span class="badge">from todo</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-done"></span>done <span class="count">3</span></div><div class="tile t-done">
+        <div class="tid">DEMO-1.1<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Draft welcome screen copy</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-2.1<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Index document titles</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-4</div>
+        <div class="ttitle">Update dependency versions</div>
+        
+      </div></div></div></div><div class="board" data-day="4" hidden>
+    <p class="boardnote">Fri 6 Mar, end of day. 5 of 15 spores changed since Thu 5 Mar.</p>
+    <div class="cols"><div class="col"><div class="colhead"><span class="sw sw-backlog"></span>backlog <span class="count">3</span></div><div class="tile t-backlog">
+        <div class="tid">DEMO-2.3<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Show recent searches</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.2<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Export invoices as CSV</div>
+        
+      </div><div class="tile t-backlog changed">
+        <div class="tid">DEMO-6</div>
+        <div class="ttitle">Archive old dashboards</div>
+        <span class="badge">new</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-todo"></span>todo <span class="count">3</span></div><div class="tile t-todo">
+        <div class="tid">DEMO-1.3<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Add email verification step</div>
+        
+      </div><div class="tile t-todo">
+        <div class="tid">DEMO-1.4<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Write onboarding checklist</div>
+        
+      </div><div class="tile t-todo changed">
+        <div class="tid">DEMO-3</div>
+        <div class="ttitle">Billing page cleanup</div>
+        <span class="badge">from backlog</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-in_progress"></span>in progress <span class="count">4</span></div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1</div>
+        <div class="ttitle">Onboarding flow redesign</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2</div>
+        <div class="ttitle">Search improvements</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2.2<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Add typo tolerance</div>
+        
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-3.1<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Fix invoice date format</div>
+        <span class="badge">from backlog</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-done"></span>done <span class="count">5</span></div><div class="tile t-done">
+        <div class="tid">DEMO-1.1<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Draft welcome screen copy</div>
+        
+      </div><div class="tile t-done changed">
+        <div class="tid">DEMO-1.2<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Build sign-up form</div>
+        <span class="badge">from in progress</span>
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-2.1<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Index document titles</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-4</div>
+        <div class="ttitle">Update dependency versions</div>
+        
+      </div><div class="tile t-done changed">
+        <div class="tid">DEMO-5</div>
+        <div class="ttitle">Write release notes template</div>
+        <span class="badge">from in progress</span>
+      </div></div></div></div><div class="board" data-day="5" hidden>
+    <p class="boardnote">Sat 7 Mar, end of day. 3 of 15 spores changed since Fri 6 Mar.</p>
+    <div class="cols"><div class="col"><div class="colhead"><span class="sw sw-backlog"></span>backlog <span class="count">2</span></div><div class="tile t-backlog">
+        <div class="tid">DEMO-2.3<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Show recent searches</div>
+        
+      </div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.2<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Export invoices as CSV</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-todo"></span>todo <span class="count">3</span></div><div class="tile t-todo">
+        <div class="tid">DEMO-1.4<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Write onboarding checklist</div>
+        
+      </div><div class="tile t-todo">
+        <div class="tid">DEMO-3</div>
+        <div class="ttitle">Billing page cleanup</div>
+        
+      </div><div class="tile t-todo changed">
+        <div class="tid">DEMO-6<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Archive old dashboards</div>
+        <span class="badge">moved under DEMO-3</span><span class="badge">from backlog</span>
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-in_progress"></span>in progress <span class="count">4</span></div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1</div>
+        <div class="ttitle">Onboarding flow redesign</div>
+        
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-1.3<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Add email verification step</div>
+        <span class="badge">from todo</span>
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2</div>
+        <div class="ttitle">Search improvements</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2.2<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Add typo tolerance</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-done"></span>done <span class="count">6</span></div><div class="tile t-done">
+        <div class="tid">DEMO-1.1<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Draft welcome screen copy</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-1.2<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Build sign-up form</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-2.1<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Index document titles</div>
+        
+      </div><div class="tile t-done changed">
+        <div class="tid">DEMO-3.1<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Fix invoice date format</div>
+        <span class="badge">from in progress</span>
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-4</div>
+        <div class="ttitle">Update dependency versions</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-5</div>
+        <div class="ttitle">Write release notes template</div>
+        
+      </div></div></div></div><div class="board" data-day="6">
+    <p class="boardnote">Sun 8 Mar, end of day. 3 of 15 spores changed since Sat 7 Mar.</p>
+    <div class="cols"><div class="col"><div class="colhead"><span class="sw sw-backlog"></span>backlog <span class="count">1</span></div><div class="tile t-backlog">
+        <div class="tid">DEMO-3.2<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Export invoices as CSV</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-todo"></span>todo <span class="count">3</span></div><div class="tile t-todo changed">
+        <div class="tid">DEMO-2.3<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Show recent searches</div>
+        <span class="badge">from backlog</span>
+      </div><div class="tile t-todo">
+        <div class="tid">DEMO-3</div>
+        <div class="ttitle">Billing page cleanup</div>
+        
+      </div><div class="tile t-todo">
+        <div class="tid">DEMO-6<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Archive old dashboards</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-in_progress"></span>in progress <span class="count">4</span></div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1</div>
+        <div class="ttitle">Onboarding flow redesign</div>
+        
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-1.3<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Add email verification step</div>
+        
+      </div><div class="tile t-in_progress changed">
+        <div class="tid">DEMO-1.4<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Write onboarding checklist</div>
+        <span class="badge">from todo</span>
+      </div><div class="tile t-in_progress">
+        <div class="tid">DEMO-2</div>
+        <div class="ttitle">Search improvements</div>
+        
+      </div></div><div class="col"><div class="colhead"><span class="sw sw-done"></span>done <span class="count">7</span></div><div class="tile t-done">
+        <div class="tid">DEMO-1.1<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Draft welcome screen copy</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-1.2<span class="tpar">under DEMO-1</span></div>
+        <div class="ttitle">Build sign-up form</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-2.1<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Index document titles</div>
+        
+      </div><div class="tile t-done changed">
+        <div class="tid">DEMO-2.2<span class="tpar">under DEMO-2</span></div>
+        <div class="ttitle">Add typo tolerance</div>
+        <span class="badge">from in progress</span>
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-3.1<span class="tpar">under DEMO-3</span></div>
+        <div class="ttitle">Fix invoice date format</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-4</div>
+        <div class="ttitle">Update dependency versions</div>
+        
+      </div><div class="tile t-done">
+        <div class="tid">DEMO-5</div>
+        <div class="ttitle">Write release notes template</div>
+        
+      </div></div></div></div></div>
+</div>
+<ul class="assess">
+  <li><strong>Answers well:</strong> what moved since yesterday, and what the board looks like now, in one place.</li>
+  <li><strong>Does not answer:</strong> how long anything took, or what happened two days ago without clicking back. A tile that changed twice in one day shows only the net result.</li>
+  <li><strong>Effort: small to medium.</strong> Replay the event log to the end of two consecutive days and compare. The board itself is four lists.</li>
+</ul>
+
+<h3 id="b">B. Swimlane timeline ("forest view")</h3>
+<p>One row per spore, children indented under their parent, time on the x-axis. Outlined bar is backlog, filled bar is todo or in progress, thin line is done.</p>
+<div class="mock">
+  <div class="legend" aria-label="State colors"><span class="lg"><span class="sw sw-backlog"></span>backlog</span><span class="lg"><span class="sw sw-todo"></span>todo</span><span class="lg"><span class="sw sw-in_progress"></span>in progress</span><span class="lg"><span class="sw sw-done"></span>done</span><span class="lg"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="#00a888"/><path d="M5 8l2.2 2.4 4-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg>completed</span><span class="lg"><svg width="16" height="16" viewBox="0 0 16 16"><circle cx="8" cy="8" r="6" fill="none" stroke="#e2e8f0" stroke-width="1.5"/><path d="M4.5 8h7M8 4.5v7" stroke="#e2e8f0" stroke-width="1.6"/></svg>added</span><span class="lg"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M8 1l6 7-6 7-6-7z" fill="none" stroke="#e2e8f0" stroke-width="1.5"/></svg>moved under a parent</span></div>
+  <div class="scroll"><svg viewBox="0 0 764 428" width="764" height="428" role="img" aria-label="Swimlane timeline of the sample spores, one row per spore, Monday to Sunday"><line x1="246" y1="24" x2="246" y2="424" stroke="#334155" stroke-width="1"/><line x1="318" y1="24" x2="318" y2="424" stroke="#334155" stroke-width="1"/><line x1="390" y1="24" x2="390" y2="424" stroke="#334155" stroke-width="1"/><line x1="462" y1="24" x2="462" y2="424" stroke="#334155" stroke-width="1"/><line x1="534" y1="24" x2="534" y2="424" stroke="#334155" stroke-width="1"/><line x1="606" y1="24" x2="606" y2="424" stroke="#334155" stroke-width="1"/><line x1="678" y1="24" x2="678" y2="424" stroke="#334155" stroke-width="1"/><line x1="750" y1="24" x2="750" y2="424" stroke="#334155" stroke-width="1"/><text x="282" y="16" text-anchor="middle" class="ax">Mon</text><text x="354" y="16" text-anchor="middle" class="ax">Tue</text><text x="426" y="16" text-anchor="middle" class="ax">Wed</text><text x="498" y="16" text-anchor="middle" class="ax">Thu</text><text x="570" y="16" text-anchor="middle" class="ax">Fri</text><text x="642" y="16" text-anchor="middle" class="ax">Sat</text><text x="714" y="16" text-anchor="middle" class="ax">Sun</text><line x1="11" y1="51" x2="11" y2="147" stroke="#475569" stroke-width="1"/><line x1="11" y1="69" x2="19" y2="69" stroke="#475569" stroke-width="1"/><line x1="11" y1="95" x2="19" y2="95" stroke="#475569" stroke-width="1"/><line x1="11" y1="121" x2="19" y2="121" stroke="#475569" stroke-width="1"/><line x1="11" y1="147" x2="19" y2="147" stroke="#475569" stroke-width="1"/><line x1="11" y1="181" x2="11" y2="251" stroke="#475569" stroke-width="1"/><line x1="11" y1="199" x2="19" y2="199" stroke="#475569" stroke-width="1"/><line x1="11" y1="225" x2="19" y2="225" stroke="#475569" stroke-width="1"/><line x1="11" y1="251" x2="19" y2="251" stroke="#475569" stroke-width="1"/><line x1="11" y1="285" x2="11" y2="355" stroke="#475569" stroke-width="1"/><line x1="11" y1="303" x2="19" y2="303" stroke="#475569" stroke-width="1"/><line x1="11" y1="329" x2="19" y2="329" stroke="#475569" stroke-width="1"/><line x1="11" y1="355" x2="19" y2="355" stroke="#475569" stroke-width="1"/><text x="6" y="47" class="rl"><tspan class="rid">DEMO-1</tspan> Onboarding flow redesign</text><rect x="246" y="37" width="502" height="12" rx="3" fill="#d28e05"><title>DEMO-1: in progress</title></rect><text x="24" y="73" class="rl"><tspan class="rid">DEMO-1.1</tspan> Draft welcome screen copy</text><rect x="246" y="63" width="34" height="12" rx="3" fill="#d28e05"><title>DEMO-1.1: in progress</title></rect><rect x="282" y="67" width="466" height="4" rx="2" fill="#00a888"><title>DEMO-1.1: done</title></rect><g><title>DEMO-1.1 completed Mon</title><circle cx="282" cy="69" r="7" fill="#00a888" stroke="#1e293b" stroke-width="2"/><path d="M279 69l2.2 2.4 4-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="24" y="99" class="rl"><tspan class="rid">DEMO-1.2</tspan> Build sign-up form</text><rect x="246" y="89" width="106" height="12" rx="3" fill="#338ced"><title>DEMO-1.2: todo</title></rect><rect x="354" y="89" width="214" height="12" rx="3" fill="#d28e05"><title>DEMO-1.2: in progress</title></rect><rect x="570" y="93" width="178" height="4" rx="2" fill="#00a888"><title>DEMO-1.2: done</title></rect><g><title>DEMO-1.2 completed Fri</title><circle cx="570" cy="95" r="7" fill="#00a888" stroke="#1e293b" stroke-width="2"/><path d="M567 95l2.2 2.4 4-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="24" y="125" class="rl"><tspan class="rid">DEMO-1.3</tspan> Add email verification step</text><rect x="247" y="116" width="248" height="10" rx="3" fill="none" stroke="#e24d8b" stroke-width="2"><title>DEMO-1.3: backlog</title></rect><rect x="498" y="115" width="142" height="12" rx="3" fill="#338ced"><title>DEMO-1.3: todo</title></rect><rect x="642" y="115" width="106" height="12" rx="3" fill="#d28e05"><title>DEMO-1.3: in progress</title></rect><text x="24" y="151" class="rl"><tspan class="rid">DEMO-1.4</tspan> Write onboarding checklist</text><rect x="498" y="141" width="214" height="12" rx="3" fill="#338ced"><title>DEMO-1.4: todo</title></rect><rect x="714" y="141" width="34" height="12" rx="3" fill="#d28e05"><title>DEMO-1.4: in progress</title></rect><g><title>DEMO-1.4 added Thu under DEMO-1</title><circle cx="498" cy="147" r="7" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/><path d="M494.5 147h7M498 143.5v7" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/></g><text x="6" y="177" class="rl"><tspan class="rid">DEMO-2</tspan> Search improvements</text><rect x="246" y="167" width="34" height="12" rx="3" fill="#338ced"><title>DEMO-2: todo</title></rect><rect x="282" y="167" width="466" height="12" rx="3" fill="#d28e05"><title>DEMO-2: in progress</title></rect><text x="24" y="203" class="rl"><tspan class="rid">DEMO-2.1</tspan> Index document titles</text><rect x="246" y="193" width="34" height="12" rx="3" fill="#338ced"><title>DEMO-2.1: todo</title></rect><rect x="282" y="193" width="142" height="12" rx="3" fill="#d28e05"><title>DEMO-2.1: in progress</title></rect><rect x="426" y="197" width="322" height="4" rx="2" fill="#00a888"><title>DEMO-2.1: done</title></rect><g><title>DEMO-2.1 completed Wed</title><circle cx="426" cy="199" r="7" fill="#00a888" stroke="#1e293b" stroke-width="2"/><path d="M423 199l2.2 2.4 4-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="24" y="229" class="rl"><tspan class="rid">DEMO-2.2</tspan> Add typo tolerance</text><rect x="247" y="220" width="248" height="10" rx="3" fill="none" stroke="#e24d8b" stroke-width="2"><title>DEMO-2.2: backlog</title></rect><rect x="498" y="219" width="214" height="12" rx="3" fill="#d28e05"><title>DEMO-2.2: in progress</title></rect><rect x="714" y="223" width="34" height="4" rx="2" fill="#00a888"><title>DEMO-2.2: done</title></rect><g><title>DEMO-2.2 completed Sun</title><circle cx="714" cy="225" r="7" fill="#00a888" stroke="#1e293b" stroke-width="2"/><path d="M711 225l2.2 2.4 4-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="24" y="255" class="rl"><tspan class="rid">DEMO-2.3</tspan> Show recent searches</text><rect x="427" y="246" width="284" height="10" rx="3" fill="none" stroke="#e24d8b" stroke-width="2"><title>DEMO-2.3: backlog</title></rect><rect x="714" y="245" width="34" height="12" rx="3" fill="#338ced"><title>DEMO-2.3: todo</title></rect><g><title>DEMO-2.3 added Wed under DEMO-2</title><circle cx="426" cy="251" r="7" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/><path d="M422.5 251h7M426 247.5v7" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/></g><text x="6" y="281" class="rl"><tspan class="rid">DEMO-3</tspan> Billing page cleanup</text><rect x="247" y="272" width="320" height="10" rx="3" fill="none" stroke="#e24d8b" stroke-width="2"><title>DEMO-3: backlog</title></rect><rect x="570" y="271" width="178" height="12" rx="3" fill="#338ced"><title>DEMO-3: todo</title></rect><text x="24" y="307" class="rl"><tspan class="rid">DEMO-3.1</tspan> Fix invoice date format</text><rect x="247" y="298" width="320" height="10" rx="3" fill="none" stroke="#e24d8b" stroke-width="2"><title>DEMO-3.1: backlog</title></rect><rect x="570" y="297" width="70" height="12" rx="3" fill="#d28e05"><title>DEMO-3.1: in progress</title></rect><rect x="642" y="301" width="106" height="4" rx="2" fill="#00a888"><title>DEMO-3.1: done</title></rect><g><title>DEMO-3.1 completed Sat</title><circle cx="642" cy="303" r="7" fill="#00a888" stroke="#1e293b" stroke-width="2"/><path d="M639 303l2.2 2.4 4-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="24" y="333" class="rl"><tspan class="rid">DEMO-3.2</tspan> Export invoices as CSV</text><rect x="247" y="324" width="500" height="10" rx="3" fill="none" stroke="#e24d8b" stroke-width="2"><title>DEMO-3.2: backlog</title></rect><text x="24" y="359" class="rl"><tspan class="rid">DEMO-6</tspan> Archive old dashboards</text><rect x="571" y="350" width="68" height="10" rx="3" fill="none" stroke="#e24d8b" stroke-width="2"><title>DEMO-6: backlog</title></rect><rect x="642" y="349" width="106" height="12" rx="3" fill="#338ced"><title>DEMO-6: todo</title></rect><g><title>DEMO-6 added Fri</title><circle cx="570" cy="355" r="7" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/><path d="M566.5 355h7M570 351.5v7" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/></g><g><title>DEMO-6 moved under DEMO-3 Sat</title><path d="M642 347l7 8-7 8-7-8z" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/></g><text x="6" y="385" class="rl"><tspan class="rid">DEMO-4</tspan> Update dependency versions</text><rect x="246" y="375" width="106" height="12" rx="3" fill="#338ced"><title>DEMO-4: todo</title></rect><rect x="354" y="375" width="70" height="12" rx="3" fill="#d28e05"><title>DEMO-4: in progress</title></rect><rect x="426" y="379" width="322" height="4" rx="2" fill="#00a888"><title>DEMO-4: done</title></rect><g><title>DEMO-4 completed Wed</title><circle cx="426" cy="381" r="7" fill="#00a888" stroke="#1e293b" stroke-width="2"/><path d="M423 381l2.2 2.4 4-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g><text x="6" y="411" class="rl"><tspan class="rid">DEMO-5</tspan> Write release notes template</text><rect x="354" y="401" width="142" height="12" rx="3" fill="#338ced"><title>DEMO-5: todo</title></rect><rect x="498" y="401" width="70" height="12" rx="3" fill="#d28e05"><title>DEMO-5: in progress</title></rect><rect x="570" y="405" width="178" height="4" rx="2" fill="#00a888"><title>DEMO-5: done</title></rect><g><title>DEMO-5 added Tue</title><circle cx="354" cy="407" r="7" fill="#1e293b" stroke="#e2e8f0" stroke-width="1.5"/><path d="M350.5 407h7M354 403.5v7" stroke="#e2e8f0" stroke-width="1.6" stroke-linecap="round"/></g><g><title>DEMO-5 completed Fri</title><circle cx="570" cy="407" r="7" fill="#00a888" stroke="#1e293b" stroke-width="2"/><path d="M567 407l2.2 2.4 4-4.6" fill="none" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g></svg></div>
+</div>
+<ul class="assess">
+  <li><strong>Answers well:</strong> how long each spore spent in each state, which parents are active, when children were added, and what finished when.</li>
+  <li><strong>Does not answer:</strong> "what moved since yesterday" at a glance; that requires reading the last column of every row. It also gets tall quickly: one row per spore means collapsing parents or hiding old done rows beyond about 40 rows.</li>
+  <li><strong>Effort: medium.</strong> The segments come straight from the event log. The work is in layout: row order, collapsing, a sensible time window, and horizontal scroll.</li>
+</ul>
+
+<h3 id="c">C. Stacked area (cumulative flow)</h3>
+<p>Number of spores in each state at the end of each day. The total rises when spores are added.</p>
+<div class="mock">
+  <div class="legend" aria-label="State colors"><span class="lg"><span class="sw sw-backlog"></span>backlog</span><span class="lg"><span class="sw sw-todo"></span>todo</span><span class="lg"><span class="sw sw-in_progress"></span>in progress</span><span class="lg"><span class="sw sw-done"></span>done</span></div>
+  <div class="scroll"><svg viewBox="0 0 660 290" width="660" height="290" role="img" aria-label="Stacked area chart: number of sample spores in each state at the end of each day"><line x1="34" y1="260" x2="532" y2="260" stroke="#334155" stroke-width="1"/><text x="26" y="264" text-anchor="end" class="ax">0</text><line x1="34" y1="178.00000000000003" x2="532" y2="178.00000000000003" stroke="#334155" stroke-width="1"/><text x="26" y="182.00000000000003" text-anchor="end" class="ax">5</text><line x1="34" y1="96.00000000000001" x2="532" y2="96.00000000000001" stroke="#334155" stroke-width="1"/><text x="26" y="100.00000000000001" text-anchor="end" class="ax">10</text><line x1="34" y1="14" x2="532" y2="14" stroke="#334155" stroke-width="1"/><text x="26" y="18" text-anchor="end" class="ax">15</text><text x="34" y="282" text-anchor="middle" class="ax">start</text><text x="105.14285714285714" y="282" text-anchor="middle" class="ax">Mon</text><text x="176.28571428571428" y="282" text-anchor="middle" class="ax">Tue</text><text x="247.42857142857142" y="282" text-anchor="middle" class="ax">Wed</text><text x="318.57142857142856" y="282" text-anchor="middle" class="ax">Thu</text><text x="389.7142857142857" y="282" text-anchor="middle" class="ax">Fri</text><text x="460.85714285714283" y="282" text-anchor="middle" class="ax">Sat</text><text x="532" y="282" text-anchor="middle" class="ax">Sun</text><path d="M34,260 L105.14285714285714,243.6 L176.28571428571428,243.6 L247.42857142857142,210.8 L318.57142857142856,210.8 L389.7142857142857,178.00000000000003 L460.85714285714283,161.6 L532,145.2 L532,260 L460.85714285714283,260 L389.7142857142857,260 L318.57142857142856,260 L247.42857142857142,260 L176.28571428571428,260 L105.14285714285714,260 L34,260 Z" fill="#00a888" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"><title>done: 0, 1, 1, 3, 3, 5, 6, 7</title></path><path d="M34,227.20000000000002 L105.14285714285714,194.4 L176.28571428571428,161.6 L247.42857142857142,161.6 L318.57142857142856,128.8 L389.7142857142857,112.4 L460.85714285714283,96.00000000000001 L532,79.60000000000001 L532,145.2 L460.85714285714283,161.6 L389.7142857142857,178.00000000000003 L318.57142857142856,210.8 L247.42857142857142,210.8 L176.28571428571428,243.6 L105.14285714285714,243.6 L34,260 Z" fill="#d28e05" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"><title>in progress: 2, 3, 5, 3, 5, 4, 4, 4</title></path><path d="M34,161.6 L105.14285714285714,161.6 L176.28571428571428,145.2 L247.42857142857142,145.2 L318.57142857142856,96.00000000000001 L389.7142857142857,63.19999999999999 L460.85714285714283,46.79999999999999 L532,30.399999999999995 L532,79.60000000000001 L460.85714285714283,96.00000000000001 L389.7142857142857,112.4 L318.57142857142856,128.8 L247.42857142857142,161.6 L176.28571428571428,161.6 L105.14285714285714,194.4 L34,227.20000000000002 Z" fill="#338ced" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"><title>todo: 4, 2, 1, 1, 2, 3, 3, 3</title></path><path d="M34,79.60000000000001 L105.14285714285714,79.60000000000001 L176.28571428571428,63.19999999999999 L247.42857142857142,46.79999999999999 L318.57142857142856,30.399999999999995 L389.7142857142857,14 L460.85714285714283,14 L532,14 L532,30.399999999999995 L460.85714285714283,46.79999999999999 L389.7142857142857,63.19999999999999 L318.57142857142856,96.00000000000001 L247.42857142857142,145.2 L176.28571428571428,145.2 L105.14285714285714,161.6 L34,161.6 Z" fill="#e24d8b" stroke="#1e293b" stroke-width="2" stroke-linejoin="round"><title>backlog: 5, 5, 5, 6, 4, 3, 2, 1</title></path><rect x="542" y="17.199999999999996" width="10" height="10" rx="2" fill="#e24d8b"/><text x="558" y="26.199999999999996" class="dl">backlog 1</text><rect x="542" y="49.99999999999999" width="10" height="10" rx="2" fill="#338ced"/><text x="558" y="58.99999999999999" class="dl">todo 3</text><rect x="542" y="107.4" width="10" height="10" rx="2" fill="#d28e05"/><text x="558" y="116.4" class="dl">in progress 4</text><rect x="542" y="197.6" width="10" height="10" rx="2" fill="#00a888"/><text x="558" y="206.6" class="dl">done 7</text></svg></div>
+  <details>
+    <summary>Show the numbers</summary>
+    <div class="scroll"><table class="mini"><thead><tr><th>End of</th><th>backlog</th><th>todo</th><th>in progress</th><th>done</th><th>total</th></tr></thead><tbody><tr><td>start</td><td>5</td><td>4</td><td>2</td><td>0</td><td>11</td></tr><tr><td>Mon</td><td>5</td><td>2</td><td>3</td><td>1</td><td>11</td></tr><tr><td>Tue</td><td>5</td><td>1</td><td>5</td><td>1</td><td>12</td></tr><tr><td>Wed</td><td>6</td><td>1</td><td>3</td><td>3</td><td>13</td></tr><tr><td>Thu</td><td>4</td><td>2</td><td>5</td><td>3</td><td>14</td></tr><tr><td>Fri</td><td>3</td><td>3</td><td>4</td><td>5</td><td>15</td></tr><tr><td>Sat</td><td>2</td><td>3</td><td>4</td><td>6</td><td>15</td></tr><tr><td>Sun</td><td>1</td><td>3</td><td>4</td><td>7</td><td>15</td></tr></tbody></table></div>
+  </details>
+</div>
+<ul class="assess">
+  <li><strong>Answers well:</strong> whether done is growing, whether in-progress work is piling up, and whether scope is being added faster than it is completed.</li>
+  <li><strong>Does not answer:</strong> which spores moved. It has no identity and no hierarchy, and with a few dozen items the bands are too coarse to be informative day to day.</li>
+  <li><strong>Effort: small.</strong> One count per state per day, drawn as four stacked areas.</li>
+</ul>
+
+<h3 id="d">D. Daily digest</h3>
+<p>A plain dated list, newest day first, grouped by parent. The last three days of the sample week are shown.</p>
+<div class="mock">
+  <div class="digest"><div class="dday">Sun 8 Mar</div><div class="dcat">Completed <span class="count">1</span></div><ul><li><span class="dpar">DEMO-2 Search improvements</span><ul><li><span class="rid">DEMO-2.2</span> Add typo tolerance</li></ul></li></ul><div class="dcat">Started <span class="count">1</span></div><ul><li><span class="dpar">DEMO-1 Onboarding flow redesign</span><ul><li><span class="rid">DEMO-1.4</span> Write onboarding checklist</li></ul></li></ul><div class="dcat">Other moves <span class="count">1</span></div><ul><li><span class="dpar">DEMO-2 Search improvements</span><ul><li><span class="rid">DEMO-2.3</span> Show recent searches <span class="dnote">(backlog to todo)</span></li></ul></li></ul></div><div class="digest"><div class="dday">Sat 7 Mar</div><div class="dcat">Completed <span class="count">1</span></div><ul><li><span class="dpar">DEMO-3 Billing page cleanup</span><ul><li><span class="rid">DEMO-3.1</span> Fix invoice date format</li></ul></li></ul><div class="dcat">Started <span class="count">1</span></div><ul><li><span class="dpar">DEMO-1 Onboarding flow redesign</span><ul><li><span class="rid">DEMO-1.3</span> Add email verification step</li></ul></li></ul><div class="dcat">Other moves <span class="count">2</span></div><ul><li><span class="dpar">DEMO-3 Billing page cleanup</span><ul><li><span class="rid">DEMO-6</span> Archive old dashboards <span class="dnote">(moved under DEMO-3)</span></li><li><span class="rid">DEMO-6</span> Archive old dashboards <span class="dnote">(backlog to todo)</span></li></ul></li></ul></div><div class="digest"><div class="dday">Fri 6 Mar</div><div class="dcat">Completed <span class="count">2</span></div><ul><li><span class="dpar">DEMO-1 Onboarding flow redesign</span><ul><li><span class="rid">DEMO-1.2</span> Build sign-up form</li></ul></li><li><span class="dpar">Top level</span><ul><li><span class="rid">DEMO-5</span> Write release notes template</li></ul></li></ul><div class="dcat">Started <span class="count">1</span></div><ul><li><span class="dpar">DEMO-3 Billing page cleanup</span><ul><li><span class="rid">DEMO-3.1</span> Fix invoice date format</li></ul></li></ul><div class="dcat">Added <span class="count">1</span></div><ul><li><span class="dpar">Top level</span><ul><li><span class="rid">DEMO-6</span> Archive old dashboards <span class="dnote">(backlog)</span></li></ul></li></ul><div class="dcat">Other moves <span class="count">1</span></div><ul><li><span class="dpar">Top level</span><ul><li><span class="rid">DEMO-3</span> Billing page cleanup <span class="dnote">(backlog to todo)</span></li></ul></li></ul></div>
+</div>
+<ul class="assess">
+  <li><strong>Answers well:</strong> exactly what was completed, started and added on each day. It also works as text, so it can be read aloud or sent as a message.</li>
+  <li><strong>Does not answer:</strong> the overall picture. There is no sense of how much is left or how long anything has been in progress.</li>
+  <li><strong>Effort: small.</strong> Group the event log by day, then by event type, then by parent.</li>
+</ul>
+
+<h2 id="comparison">Comparison</h2>
+<div class="scroll">
+<table class="cmp">
+  <thead><tr><th>Option</th><th>What moved since yesterday?</th><th>Shows duration</th><th>Shows hierarchy</th><th>Effort</th></tr></thead>
+  <tbody>
+    <tr><td>A. Day-diff board</td><td>Yes, highlighted</td><td>No</td><td>Partly (parent label on tile)</td><td>Small to medium</td></tr>
+    <tr><td>B. Swimlane timeline</td><td>Partly (read the last column)</td><td>Yes</td><td>Yes</td><td>Medium</td></tr>
+    <tr><td>C. Cumulative flow</td><td>Only as counts</td><td>No</td><td>No</td><td>Small</td></tr>
+    <tr><td>D. Daily digest</td><td>Yes, as a list</td><td>No</td><td>Yes (grouped by parent)</td><td>Small</td></tr>
+    <tr><td>Game-style scene (exploratory)</td><td>Yes, per day stretch</td><td>Partly</td><td>Yes (clusters)</td><td>Large, mostly art</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Open questions</h2>
+<ol>
+  <li><strong>What is "yesterday"?</strong> A calendar-day boundary, or "since I last looked"? The second needs a stored last-seen time but handles weekends and gaps better.</li>
+  <li><strong>How long do done spores stay visible?</strong> On the board and the timeline, done items accumulate. Options: hide after N days, or collapse them into a count.</li>
+  <li><strong>Does a parent have its own state, or is it derived from its children?</strong> The mockups give parents their own state. A derived state (in progress if any child is) would remove some rows of noise from the digest.</li>
+</ol>
+
+<h2 id="world">Exploratory: a side-scrolling world</h2>
+
+<div class="explore"><strong>Exploratory.</strong> This section is visual inspiration, not a proposal, and is much less defined than the options above. The shapes are flat placeholders drawn in inline SVG; no attempt is made at real art, which would come from a separate art pipeline.</div>
+
+<p>The idea is the forest view taken literally: a world that scrolls left to right through time, where each spore is a thing in the scene. It is planted when created, grows while in progress, and is fully grown or harvested when done. Children cluster around their parent. Days are stretches of ground with markers.</p>
+
+<p>Placeholder shapes used below, one per state, in the same state colors as the other mockups:</p>
+<div class="mock"><div class="scroll"><svg width="430" height="84" viewBox="0 0 430 84" role="img" aria-label="Placeholder shapes: seed for backlog, sprout for todo, growing mushroom for in progress, grown mushroom for done, tree for a parent">
+<rect x="0" y="56" width="430" height="28" fill="#1c3028"/>
+<ellipse cx="40" cy="56" rx="9" ry="3.5" fill="#3b2f2a"/><circle cx="40" cy="52" r="4.5" fill="#e24d8b" stroke="#0b1220" stroke-width="1.5"/><text x="40" y="74" text-anchor="middle" class="plab">backlog</text>
+<rect x="118" y="45" width="4" height="11" fill="#d9d2c0"/><circle cx="120" cy="43" r="6.5" fill="#338ced" stroke="#0b1220" stroke-width="1.5"/><text x="120" y="74" text-anchor="middle" class="plab">todo</text>
+<rect x="202" y="34" width="6" height="22" fill="#d9d2c0"/><path d="M192 36a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="205" y="74" text-anchor="middle" class="plab">in progress</text>
+<rect x="291" y="22" width="8" height="34" fill="#d9d2c0"/><path d="M274 24a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="286" cy="18" r="2.5" fill="#d7fff4"/><circle cx="301" cy="15" r="2" fill="#d7fff4"/><circle cx="306" cy="21" r="1.8" fill="#d7fff4"/><text x="295" y="74" text-anchor="middle" class="plab">done</text>
+<rect x="376" y="32.599999999999994" width="8" height="23.400000000000002" fill="#5b4636"/><path d="M380 4l17 32.24h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="380" y="74" text-anchor="middle" class="plab">parent</text></svg></div></div>
+
+<h3 id="scene1">Scene 1: a walk through the week</h3>
+<p>Each day is a stretch of ground with a signpost. Only spores that changed that day appear, drawn in their new state, next to their parent's tree. Scroll sideways; the hills move slower than the ground.</p>
+<div class="mock">
+  <div class="scroll parallax"><div class="world" style="width:2930px;height:250px">
+    <svg class="layer" data-speed="0.25" width="2930" height="250" viewBox="0 0 2930 250" aria-hidden="true"><path d="M0 150 q130 -42 260 0 q130 -66.5 260 0 q130 -56 260 0 q130 -45.5 260 0 q130 -70 260 0 q130 -59.5 260 0 q130 -49 260 0 q130 -73.5 260 0 q130 -62.99999999999999 260 0 q130 -52.5 260 0 q130 -42 260 0 q130 -66.5 260 0 V400 H0 Z" fill="#16223b"/><circle cx="150" cy="46" r="16" fill="#cbd5e1" opacity="0.5"/></svg>
+    <svg class="layer" data-speed="0.55" width="2930" height="250" viewBox="0 0 2930 250" aria-hidden="true"><path d="M0 178 q75 -22.8 150 0 q75 -36.1 150 0 q75 -30.400000000000002 150 0 q75 -24.7 150 0 q75 -38 150 0 q75 -32.3 150 0 q75 -26.599999999999998 150 0 q75 -39.9 150 0 q75 -34.199999999999996 150 0 q75 -28.5 150 0 q75 -22.8 150 0 q75 -36.1 150 0 q75 -30.400000000000002 150 0 q75 -24.7 150 0 q75 -38 150 0 q75 -32.3 150 0 q75 -26.599999999999998 150 0 q75 -39.9 150 0 q75 -34.199999999999996 150 0 q75 -28.5 150 0 V400 H0 Z" fill="#182c2e"/></svg>
+    <svg class="layer" data-speed="1" width="2930" height="250" viewBox="0 0 2930 250" role="img" aria-label="Side-scrolling scene: each day is a stretch of ground with that day's changed spores drawn as plants around their parent tree"><rect x="30" y="196" width="410" height="54" fill="#1c3028"/><rect x="34" y="140" width="3" height="56" fill="#8b7355"/><rect x="34" y="136" width="70" height="18" rx="2" fill="#8b7355"/><text x="40" y="149" class="sign">Mon 2 Mar</text><rect x="122" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M126 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="126" y="210" text-anchor="middle" class="plab par">DEMO-1</text><g><title>DEMO-1.1 Draft welcome screen copy: from in progress</title><rect x="160" y="162" width="8" height="34" fill="#d9d2c0"/><path d="M143 164a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="155" cy="158" r="2.5" fill="#d7fff4"/><circle cx="170" cy="155" r="2" fill="#d7fff4"/><circle cx="175" cy="161" r="1.8" fill="#d7fff4"/><text x="164" y="224" text-anchor="middle" class="plab">DEMO-1.1</text></g><rect x="220" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M224 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="224" y="210" text-anchor="middle" class="plab par">DEMO-2</text><g><title>DEMO-2 Search improvements: from todo</title><rect x="216" y="186" width="16" height="6" fill="#d28e05" stroke="#0b1220" stroke-width="1"/><text x="224" y="130" text-anchor="middle" class="plab new">in progress</text></g><g><title>DEMO-2.1 Index document titles: from todo</title><rect x="259" y="174" width="6" height="22" fill="#d9d2c0"/><path d="M249 176a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="262" y="224" text-anchor="middle" class="plab">DEMO-2.1</text></g><rect x="440" y="196" width="410" height="54" fill="#22382f"/><rect x="444" y="140" width="3" height="56" fill="#8b7355"/><rect x="444" y="136" width="70" height="18" rx="2" fill="#8b7355"/><text x="450" y="149" class="sign">Tue 3 Mar</text><rect x="532" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M536 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="536" y="210" text-anchor="middle" class="plab par">DEMO-1</text><g><title>DEMO-1.2 Build sign-up form: from todo</title><rect x="571" y="174" width="6" height="22" fill="#d9d2c0"/><path d="M561 176a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="574" y="224" text-anchor="middle" class="plab">DEMO-1.2</text></g><g><title>DEMO-4 Update dependency versions: from todo</title><rect x="631" y="174" width="6" height="22" fill="#d9d2c0"/><path d="M621 176a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="634" y="210" text-anchor="middle" class="plab">DEMO-4</text></g><g><title>DEMO-5 Write release notes template: new</title><rect x="678" y="185" width="4" height="11" fill="#d9d2c0"/><circle cx="680" cy="183" r="6.5" fill="#338ced" stroke="#0b1220" stroke-width="1.5"/><text x="680" y="166" text-anchor="middle" class="plab new">+ new</text><text x="680" y="224" text-anchor="middle" class="plab">DEMO-5</text></g><rect x="850" y="196" width="410" height="54" fill="#1c3028"/><rect x="854" y="140" width="3" height="56" fill="#8b7355"/><rect x="854" y="136" width="70" height="18" rx="2" fill="#8b7355"/><text x="860" y="149" class="sign">Wed 4 Mar</text><rect x="942" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M946 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="946" y="210" text-anchor="middle" class="plab par">DEMO-2</text><g><title>DEMO-2.1 Index document titles: from in progress</title><rect x="980" y="162" width="8" height="34" fill="#d9d2c0"/><path d="M963 164a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="975" cy="158" r="2.5" fill="#d7fff4"/><circle cx="990" cy="155" r="2" fill="#d7fff4"/><circle cx="995" cy="161" r="1.8" fill="#d7fff4"/><text x="984" y="224" text-anchor="middle" class="plab">DEMO-2.1</text></g><g><title>DEMO-2.3 Show recent searches: added under DEMO-2</title><ellipse cx="1030" cy="196" rx="9" ry="3.5" fill="#3b2f2a"/><circle cx="1030" cy="192" r="4.5" fill="#e24d8b" stroke="#0b1220" stroke-width="1.5"/><text x="1030" y="166" text-anchor="middle" class="plab new">+ new</text><text x="1030" y="210" text-anchor="middle" class="plab">DEMO-2.3</text></g><g><title>DEMO-4 Update dependency versions: from in progress</title><rect x="1086" y="162" width="8" height="34" fill="#d9d2c0"/><path d="M1069 164a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="1081" cy="158" r="2.5" fill="#d7fff4"/><circle cx="1096" cy="155" r="2" fill="#d7fff4"/><circle cx="1101" cy="161" r="1.8" fill="#d7fff4"/><text x="1090" y="224" text-anchor="middle" class="plab">DEMO-4</text></g><rect x="1260" y="196" width="410" height="54" fill="#22382f"/><rect x="1264" y="140" width="3" height="56" fill="#8b7355"/><rect x="1264" y="136" width="70" height="18" rx="2" fill="#8b7355"/><text x="1270" y="149" class="sign">Thu 5 Mar</text><rect x="1352" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M1356 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="1356" y="210" text-anchor="middle" class="plab par">DEMO-1</text><g><title>DEMO-1.3 Add email verification step: from backlog</title><rect x="1392" y="185" width="4" height="11" fill="#d9d2c0"/><circle cx="1394" cy="183" r="6.5" fill="#338ced" stroke="#0b1220" stroke-width="1.5"/><text x="1394" y="224" text-anchor="middle" class="plab">DEMO-1.3</text></g><g><title>DEMO-1.4 Write onboarding checklist: added under DEMO-1</title><rect x="1438" y="185" width="4" height="11" fill="#d9d2c0"/><circle cx="1440" cy="183" r="6.5" fill="#338ced" stroke="#0b1220" stroke-width="1.5"/><text x="1440" y="166" text-anchor="middle" class="plab new">+ new</text><text x="1440" y="210" text-anchor="middle" class="plab">DEMO-1.4</text></g><rect x="1496" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M1500 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="1500" y="210" text-anchor="middle" class="plab par">DEMO-2</text><g><title>DEMO-2.2 Add typo tolerance: from backlog</title><rect x="1535" y="174" width="6" height="22" fill="#d9d2c0"/><path d="M1525 176a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="1538" y="224" text-anchor="middle" class="plab">DEMO-2.2</text></g><g><title>DEMO-5 Write release notes template: from todo</title><rect x="1595" y="174" width="6" height="22" fill="#d9d2c0"/><path d="M1585 176a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="1598" y="210" text-anchor="middle" class="plab">DEMO-5</text></g><rect x="1670" y="196" width="410" height="54" fill="#1c3028"/><rect x="1674" y="140" width="3" height="56" fill="#8b7355"/><rect x="1674" y="136" width="70" height="18" rx="2" fill="#8b7355"/><text x="1680" y="149" class="sign">Fri 6 Mar</text><rect x="1762" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M1766 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="1766" y="210" text-anchor="middle" class="plab par">DEMO-1</text><g><title>DEMO-1.2 Build sign-up form: from in progress</title><rect x="1800" y="162" width="8" height="34" fill="#d9d2c0"/><path d="M1783 164a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="1795" cy="158" r="2.5" fill="#d7fff4"/><circle cx="1810" cy="155" r="2" fill="#d7fff4"/><circle cx="1815" cy="161" r="1.8" fill="#d7fff4"/><text x="1804" y="224" text-anchor="middle" class="plab">DEMO-1.2</text></g><rect x="1860" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M1864 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="1864" y="210" text-anchor="middle" class="plab par">DEMO-3</text><g><title>DEMO-3 Billing page cleanup: from backlog</title><rect x="1856" y="186" width="16" height="6" fill="#338ced" stroke="#0b1220" stroke-width="1"/><text x="1864" y="130" text-anchor="middle" class="plab new">todo</text></g><g><title>DEMO-3.1 Fix invoice date format: from backlog</title><rect x="1899" y="174" width="6" height="22" fill="#d9d2c0"/><path d="M1889 176a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="1902" y="224" text-anchor="middle" class="plab">DEMO-3.1</text></g><g><title>DEMO-5 Write release notes template: from in progress</title><rect x="1958" y="162" width="8" height="34" fill="#d9d2c0"/><path d="M1941 164a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="1953" cy="158" r="2.5" fill="#d7fff4"/><circle cx="1968" cy="155" r="2" fill="#d7fff4"/><circle cx="1973" cy="161" r="1.8" fill="#d7fff4"/><text x="1962" y="210" text-anchor="middle" class="plab">DEMO-5</text></g><g><title>DEMO-6 Archive old dashboards: new</title><ellipse cx="2008" cy="196" rx="9" ry="3.5" fill="#3b2f2a"/><circle cx="2008" cy="192" r="4.5" fill="#e24d8b" stroke="#0b1220" stroke-width="1.5"/><text x="2008" y="166" text-anchor="middle" class="plab new">+ new</text><text x="2008" y="224" text-anchor="middle" class="plab">DEMO-6</text></g><rect x="2080" y="196" width="410" height="54" fill="#22382f"/><rect x="2084" y="140" width="3" height="56" fill="#8b7355"/><rect x="2084" y="136" width="70" height="18" rx="2" fill="#8b7355"/><text x="2090" y="149" class="sign">Sat 7 Mar</text><rect x="2172" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M2176 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="2176" y="210" text-anchor="middle" class="plab par">DEMO-1</text><g><title>DEMO-1.3 Add email verification step: from todo</title><rect x="2211" y="174" width="6" height="22" fill="#d9d2c0"/><path d="M2201 176a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="2214" y="224" text-anchor="middle" class="plab">DEMO-1.3</text></g><rect x="2270" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M2274 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="2274" y="210" text-anchor="middle" class="plab par">DEMO-3</text><g><title>DEMO-3.1 Fix invoice date format: from in progress</title><rect x="2308" y="162" width="8" height="34" fill="#d9d2c0"/><path d="M2291 164a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="2303" cy="158" r="2.5" fill="#d7fff4"/><circle cx="2318" cy="155" r="2" fill="#d7fff4"/><circle cx="2323" cy="161" r="1.8" fill="#d7fff4"/><text x="2312" y="224" text-anchor="middle" class="plab">DEMO-3.1</text></g><g><title>DEMO-6 Archive old dashboards: moved under DEMO-3, from backlog</title><rect x="2356" y="185" width="4" height="11" fill="#d9d2c0"/><circle cx="2358" cy="183" r="6.5" fill="#338ced" stroke="#0b1220" stroke-width="1.5"/><text x="2358" y="166" text-anchor="middle" class="plab new">moved in</text><text x="2358" y="210" text-anchor="middle" class="plab">DEMO-6</text></g><rect x="2490" y="196" width="410" height="54" fill="#1c3028"/><rect x="2494" y="140" width="3" height="56" fill="#8b7355"/><rect x="2494" y="136" width="70" height="18" rx="2" fill="#8b7355"/><text x="2500" y="149" class="sign">Sun 8 Mar</text><rect x="2582" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M2586 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="2586" y="210" text-anchor="middle" class="plab par">DEMO-1</text><g><title>DEMO-1.4 Write onboarding checklist: from todo</title><rect x="2621" y="174" width="6" height="22" fill="#d9d2c0"/><path d="M2611 176a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="2624" y="224" text-anchor="middle" class="plab">DEMO-1.4</text></g><rect x="2680" y="168.1" width="8" height="27.900000000000002" fill="#5b4636"/><path d="M2684 134l17 38.44h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><text x="2684" y="210" text-anchor="middle" class="plab par">DEMO-2</text><g><title>DEMO-2.2 Add typo tolerance: from in progress</title><rect x="2718" y="162" width="8" height="34" fill="#d9d2c0"/><path d="M2701 164a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="2713" cy="158" r="2.5" fill="#d7fff4"/><circle cx="2728" cy="155" r="2" fill="#d7fff4"/><circle cx="2733" cy="161" r="1.8" fill="#d7fff4"/><text x="2722" y="224" text-anchor="middle" class="plab">DEMO-2.2</text></g><g><title>DEMO-2.3 Show recent searches: from backlog</title><rect x="2766" y="185" width="4" height="11" fill="#d9d2c0"/><circle cx="2768" cy="183" r="6.5" fill="#338ced" stroke="#0b1220" stroke-width="1.5"/><text x="2768" y="210" text-anchor="middle" class="plab">DEMO-2.3</text></g><rect x="0" y="196" width="30" height="54" fill="#1c3028"/><rect x="2900" y="196" width="30" height="54" fill="#22382f"/></svg>
+  </div></div>
+</div>
+<p class="note">This is the daily digest (option D) laid out as scenery. A spore appears once per day it changed, so the same spore can show up in several stretches at different sizes.</p>
+
+<h3 id="scene2">Scene 2: one plant per spore</h3>
+<p>Each parent has its own terrace. A spore is planted where it was created and drawn in its state at the end of the week. A labeled basket marks the day it was completed.</p>
+<div class="mock">
+  <div class="scroll grove"><svg width="1174" height="384" viewBox="0 0 1174 384" role="img" aria-label="Grove scene: one plant per spore on a terrace per parent, planted where it was created, sized by its state at the end of the week"><rect x="0" y="96" width="1174" height="288" fill="#1a2c2b"/><rect x="0" y="180" width="1174" height="204" fill="#1d322c"/><rect x="0" y="264" width="1174" height="120" fill="#21382d"/><rect x="0" y="348" width="1174" height="36" fill="#263f2f"/><text x="131" y="16" text-anchor="middle" class="sign2">before Monday</text><line x1="262" y1="6" x2="262" y2="384" stroke="#475569" stroke-width="1" stroke-dasharray="3 4"/><text x="325" y="16" text-anchor="middle" class="sign2">Mon</text><line x1="388" y1="6" x2="388" y2="384" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/><text x="451" y="16" text-anchor="middle" class="sign2">Tue</text><line x1="514" y1="6" x2="514" y2="384" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/><text x="577" y="16" text-anchor="middle" class="sign2">Wed</text><line x1="640" y1="6" x2="640" y2="384" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/><text x="703" y="16" text-anchor="middle" class="sign2">Thu</text><line x1="766" y1="6" x2="766" y2="384" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/><text x="829" y="16" text-anchor="middle" class="sign2">Fri</text><line x1="892" y1="6" x2="892" y2="384" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/><text x="955" y="16" text-anchor="middle" class="sign2">Sat</text><line x1="1018" y1="6" x2="1018" y2="384" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/><text x="1081" y="16" text-anchor="middle" class="sign2">Sun</text><line x1="1144" y1="6" x2="1144" y2="384" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/><g><title>DEMO-1 Onboarding flow redesign: in progress</title><rect x="20" y="69.9" width="8" height="26.1" fill="#5b4636"/><path d="M24 38l17 35.96h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><rect x="16" y="86" width="16" height="6" fill="#d28e05" stroke="#0b1220" stroke-width="1"/></g><text x="6" y="109" class="plab par">DEMO-1 Onboarding flow redesign (in progress)</text><g><title>DEMO-1.1 harvested Mon</title><path d="M351.28 84h18l-3 12h-12z" fill="#b08d57" stroke="#0b1220" stroke-width="1.5"/><path d="M354.28 84a6 6 0 0 1 12 0" fill="none" stroke="#b08d57" stroke-width="2"/><text x="360.28" y="72" text-anchor="middle" class="plab">DEMO-1.1</text></g><g><title>DEMO-1.1 Draft welcome screen copy: done</title><rect x="74" y="62" width="8" height="34" fill="#d9d2c0"/><path d="M57 64a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="69" cy="58" r="2.5" fill="#d7fff4"/><circle cx="84" cy="55" r="2" fill="#d7fff4"/><circle cx="89" cy="61" r="1.8" fill="#d7fff4"/><text x="78" y="122" text-anchor="middle" class="plab">DEMO-1.1</text></g><g><title>DEMO-1.2 harvested Fri</title><path d="M855.2800000000001 84h18l-3 12h-12z" fill="#b08d57" stroke="#0b1220" stroke-width="1.5"/><path d="M858.2800000000001 84a6 6 0 0 1 12 0" fill="none" stroke="#b08d57" stroke-width="2"/><text x="864.2800000000001" y="72" text-anchor="middle" class="plab">DEMO-1.2</text></g><g><title>DEMO-1.2 Build sign-up form: done</title><rect x="134" y="62" width="8" height="34" fill="#d9d2c0"/><path d="M117 64a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="129" cy="58" r="2.5" fill="#d7fff4"/><circle cx="144" cy="55" r="2" fill="#d7fff4"/><circle cx="149" cy="61" r="1.8" fill="#d7fff4"/><text x="138" y="122" text-anchor="middle" class="plab">DEMO-1.2</text></g><g><title>DEMO-1.3 Add email verification step: in progress</title><rect x="195" y="74" width="6" height="22" fill="#d9d2c0"/><path d="M185 76a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="198" y="122" text-anchor="middle" class="plab">DEMO-1.3</text></g><g><title>DEMO-1.4 Write onboarding checklist: in progress</title><rect x="674.8" y="74" width="6" height="22" fill="#d9d2c0"/><path d="M664.8 76a13 11 0 0 1 26 0z" fill="#d28e05" stroke="#0b1220" stroke-width="1.5"/><text x="677.8" y="122" text-anchor="middle" class="plab">DEMO-1.4</text></g><g><title>DEMO-2 Search improvements: in progress</title><rect x="20" y="153.9" width="8" height="26.1" fill="#5b4636"/><path d="M24 122l17 35.96h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><rect x="16" y="170" width="16" height="6" fill="#d28e05" stroke="#0b1220" stroke-width="1"/></g><text x="6" y="193" class="plab par">DEMO-2 Search improvements (in progress)</text><g><title>DEMO-2.1 harvested Wed</title><path d="M603.28 168h18l-3 12h-12z" fill="#b08d57" stroke="#0b1220" stroke-width="1.5"/><path d="M606.28 168a6 6 0 0 1 12 0" fill="none" stroke="#b08d57" stroke-width="2"/><text x="612.28" y="156" text-anchor="middle" class="plab">DEMO-2.1</text></g><g><title>DEMO-2.1 Index document titles: done</title><rect x="74" y="146" width="8" height="34" fill="#d9d2c0"/><path d="M57 148a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="69" cy="142" r="2.5" fill="#d7fff4"/><circle cx="84" cy="139" r="2" fill="#d7fff4"/><circle cx="89" cy="145" r="1.8" fill="#d7fff4"/><text x="78" y="206" text-anchor="middle" class="plab">DEMO-2.1</text></g><g><title>DEMO-2.2 harvested Sun</title><path d="M1107.2800000000002 168h18l-3 12h-12z" fill="#b08d57" stroke="#0b1220" stroke-width="1.5"/><path d="M1110.2800000000002 168a6 6 0 0 1 12 0" fill="none" stroke="#b08d57" stroke-width="2"/><text x="1116.2800000000002" y="156" text-anchor="middle" class="plab">DEMO-2.2</text></g><g><title>DEMO-2.2 Add typo tolerance: done</title><rect x="134" y="146" width="8" height="34" fill="#d9d2c0"/><path d="M117 148a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="129" cy="142" r="2.5" fill="#d7fff4"/><circle cx="144" cy="139" r="2" fill="#d7fff4"/><circle cx="149" cy="145" r="1.8" fill="#d7fff4"/><text x="138" y="206" text-anchor="middle" class="plab">DEMO-2.2</text></g><g><title>DEMO-2.3 Show recent searches: todo</title><rect x="549.8" y="169" width="4" height="11" fill="#d9d2c0"/><circle cx="551.8" cy="167" r="6.5" fill="#338ced" stroke="#0b1220" stroke-width="1.5"/><text x="551.8" y="206" text-anchor="middle" class="plab">DEMO-2.3</text></g><g><title>DEMO-3 Billing page cleanup: todo</title><rect x="20" y="237.9" width="8" height="26.1" fill="#5b4636"/><path d="M24 206l17 35.96h-34z" fill="#2f5d50" stroke="#0b1220" stroke-width="1.5"/><rect x="16" y="254" width="16" height="6" fill="#338ced" stroke="#0b1220" stroke-width="1"/></g><text x="6" y="277" class="plab par">DEMO-3 Billing page cleanup (todo)</text><g><title>DEMO-3.1 harvested Sat</title><path d="M981.2800000000001 252h18l-3 12h-12z" fill="#b08d57" stroke="#0b1220" stroke-width="1.5"/><path d="M984.2800000000001 252a6 6 0 0 1 12 0" fill="none" stroke="#b08d57" stroke-width="2"/><text x="990.2800000000001" y="240" text-anchor="middle" class="plab">DEMO-3.1</text></g><g><title>DEMO-3.1 Fix invoice date format: done</title><rect x="74" y="230" width="8" height="34" fill="#d9d2c0"/><path d="M57 232a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="69" cy="226" r="2.5" fill="#d7fff4"/><circle cx="84" cy="223" r="2" fill="#d7fff4"/><circle cx="89" cy="229" r="1.8" fill="#d7fff4"/><text x="78" y="290" text-anchor="middle" class="plab">DEMO-3.1</text></g><g><title>DEMO-3.2 Export invoices as CSV: backlog</title><ellipse cx="138" cy="264" rx="9" ry="3.5" fill="#3b2f2a"/><circle cx="138" cy="260" r="4.5" fill="#e24d8b" stroke="#0b1220" stroke-width="1.5"/><text x="138" y="290" text-anchor="middle" class="plab">DEMO-3.2</text></g><g><title>DEMO-6 Archive old dashboards: todo</title><rect x="801.8" y="253" width="4" height="11" fill="#d9d2c0"/><circle cx="803.8" cy="251" r="6.5" fill="#338ced" stroke="#0b1220" stroke-width="1.5"/><text x="803.8" y="290" text-anchor="middle" class="plab">DEMO-6</text></g><text x="6" y="361" class="plab par">no parent</text><g><title>DEMO-4 harvested Wed</title><path d="M603.28 336h18l-3 12h-12z" fill="#b08d57" stroke="#0b1220" stroke-width="1.5"/><path d="M606.28 336a6 6 0 0 1 12 0" fill="none" stroke="#b08d57" stroke-width="2"/><text x="612.28" y="324" text-anchor="middle" class="plab">DEMO-4</text></g><g><title>DEMO-4 Update dependency versions: done</title><rect x="30" y="314" width="8" height="34" fill="#d9d2c0"/><path d="M13 316a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="25" cy="310" r="2.5" fill="#d7fff4"/><circle cx="40" cy="307" r="2" fill="#d7fff4"/><circle cx="45" cy="313" r="1.8" fill="#d7fff4"/><text x="34" y="374" text-anchor="middle" class="plab">DEMO-4</text></g><g><title>DEMO-5 harvested Fri</title><path d="M855.2800000000001 336h18l-3 12h-12z" fill="#b08d57" stroke="#0b1220" stroke-width="1.5"/><path d="M858.2800000000001 336a6 6 0 0 1 12 0" fill="none" stroke="#b08d57" stroke-width="2"/><text x="864.2800000000001" y="324" text-anchor="middle" class="plab">DEMO-5</text></g><g><title>DEMO-5 Write release notes template: done</title><rect x="421.8" y="314" width="8" height="34" fill="#d9d2c0"/><path d="M404.8 316a21 15 0 0 1 42 0z" fill="#00a888" stroke="#0b1220" stroke-width="1.5"/><circle cx="416.8" cy="310" r="2.5" fill="#d7fff4"/><circle cx="431.8" cy="307" r="2" fill="#d7fff4"/><circle cx="436.8" cy="313" r="1.8" fill="#d7fff4"/><text x="425.8" y="374" text-anchor="middle" class="plab">DEMO-5</text></g></svg></div>
+</div>
+<p class="note">This is the swimlane timeline (option B) with one lane per parent instead of one row per spore. It is more compact, but intermediate state changes are lost.</p>
+
+<h3>Concept variations</h3>
+<ul class="variants">
+  <li><strong>Growth stages (used above).</strong> Seed for backlog, sprout for todo, growing mushroom for in progress, grown mushroom for done; a parent is a tree. Time is distance along the ground. Hierarchy is proximity to the tree.</li>
+  <li><strong>Mycelium underground.</strong> The surface shows only the plants. Below the ground line, threads connect each child to its parent, so hierarchy is visible without labels and the surface stays uncluttered. A new child appears as a thread growing out before the sprout breaks the surface.</li>
+  <li><strong>Lighthouse coast.</strong> Reuses the coastal night scene from the earlier game experiments. Each day is a headland; a spore is a lamp that is unlit in backlog, dim in todo, lit while in progress, and a boat pulled ashore when done. The lighthouse stands at today and its beam sweeps back across the last day, which is the "since yesterday" highlight.</li>
+  <li><strong>Harvest cart.</strong> A cart travels left to right with the scroll position. Completed spores are loaded onto it on the day they finish, so the cart's load at any point is the cumulative done count: option C as an object in the scene.</li>
+  <li><strong>Day and night.</strong> The sky cycles once per day stretch, which marks day boundaries without signposts. Today is where the sun currently is; everything to the right is unlit ground.</li>
+</ul>
+
+<h3>Earlier game docs this draws on</h3>
+<ul>
+  <li><a href="game/playground.html">Scene Playground</a>: a parallax layer editor where each layer has a depth and a scroll speed. Scene 1 uses the same model with three layers.</li>
+  <li><a href="game/lighthouse.html">Sprite Experiments</a> and <a href="game/scene.html">Scene Iteration</a>: the coastal scene, its three planned depth layers (foreground, midground, background), and the sweeping lighthouse beam, which the "lighthouse coast" variation borrows.</li>
+  <li><a href="game/intro.html">Game Project: Introduction</a>: the restricted palette and the note that a tight palette keeps separately produced assets coherent. The same applies here, with the four state colors as fixed accents.</li>
+</ul>
+
+<h3>Inspiration in the wild</h3>
+<ul>
+  <li><a href="https://www.forestapp.cc/">Forest</a>: a focus timer where each session grows a tree, a failed session leaves a dead tree, and finished trees accumulate into a forest that serves as a record of time spent.</li>
+  <li><a href="https://github.com/HabitRPG/habitica">Habitica</a>: an open-source habit tracker that, in its own description, "treats your life like a role-playing game", with levels, hit points and gold tied to completing tasks.</li>
+  <li><a href="https://github.com/github/gh-skyline">GitHub Skyline</a>: a GitHub CLI extension that turns a contribution graph into a 3D model, one column per day, so activity over time becomes a physical skyline.</li>
+</ul>
+
+<script>
+(function () {
+  // Day selector for the day-diff board: one delegated click handler.
+  var sel = document.querySelector('.daysel');
+  var boards = document.querySelectorAll('.board');
+  if (sel) {
+    sel.addEventListener('click', function (ev) {
+      var btn = ev.target.closest('button[data-day]');
+      if (!btn) return;
+      var day = btn.getAttribute('data-day');
+      sel.querySelectorAll('button').forEach(function (b) {
+        b.setAttribute('aria-pressed', String(b === btn));
+      });
+      boards.forEach(function (b) {
+        b.hidden = b.getAttribute('data-day') !== day;
+      });
+    });
+  }
+  // Parallax for the side-scrolling scene: slower layers are pushed along with the scroll.
+  var scroller = document.querySelector('.parallax');
+  if (scroller) {
+    var layers = scroller.querySelectorAll('.layer');
+    var apply = function () {
+      var x = scroller.scrollLeft;
+      layers.forEach(function (l) {
+        var speed = parseFloat(l.getAttribute('data-speed'));
+        l.style.transform = 'translateX(' + (x * (1 - speed)) + 'px)';
+      });
+    };
+    scroller.addEventListener('scroll', apply, { passive: true });
+    apply();
+  }
+})();
+
+</script>
+<!-- published: pending @ pending -->
+</body>
+</html>
