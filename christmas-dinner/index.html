@@ -13,6 +13,9 @@
   table.buy td:nth-child(1) { width: 36%; font-weight: 600; }
   table.buy td:nth-child(2) { width: 24%; }
   table.buy tr.sub td { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.7rem; opacity: 0.75; }
+  table.buy.all td:nth-child(1) { width: 30%; }
+  table.buy.all td:nth-child(2) { width: 20%; }
+  table.buy.all td:nth-child(4) { width: 22%; font-size: 0.85rem; }
   section.recipe { margin-bottom: 1.4rem; break-inside: avoid; }
   section.recipe h3 { margin-bottom: 0.2rem; }
   .metric-only { display: none; }
@@ -26,7 +29,8 @@
     body * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
     nav, .screen-only { display: none !important; }
     a { text-decoration: none; }
-    #menu-start { break-before: page; }
+    #menu-start, #book { break-before: page; }
+    table.buy.all a { color: #000 !important; }
     .card { border: 1px solid #999 !important; break-inside: avoid; }
     h2, h3 { break-after: avoid; }
     .lead, table.buy th, .dish dt { opacity: 1; }
@@ -65,20 +69,63 @@
 <h1>Christmas Dinner, 2026-12-24</h1>
 <p class="subtitle">7 people (6 adults, one 4-year-old)</p>
 <p class="screen-only">Units: <span class="us-only">American</span><span class="metric-only">metric</span> · <a id="units-toggle" href="?units=metric">Switch to metric</a></p>
-<p class="screen-only"><a href="#shopping">Buy list</a> · <a href="#menu-start">Menu</a></p>
+<p class="screen-only"><a href="#shopping">Buy list</a> · <a href="#book">Recipe book</a> · <a href="#menu-start">Menu</a></p>
 
-<h2 id="shopping">Buy list, by recipe</h2>
-<section class="recipe"><h3>Bring from Sweden or New York (Erik and Lisa)</h3>
-<table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Pickled herring</td><td>1-2 jars</td><td>Cream-sauce kinds contain dairy; other kinds work for Lisa</td></tr>
-<tr><td>Lingonberry preserve</td><td>1-2 jars</td><td></td></tr>
-<tr><td>Glögg (mulled wine)</td><td>2 bottles</td><td></td></tr>
-<tr><td>Swedish sweets</td><td>a selection</td><td></td></tr>
-<tr><td>Coarse-grain Swedish mustard</td><td>1 jar</td><td>For the salmon glaze. Optional: Dijon alone also works</td></tr>
+<h2 id="shopping">Buy list</h2>
+<table class="buy all"><thead><tr><th>Item</th><th>Amount</th><th>Note</th><th>For</th></tr></thead><tbody>
+<tr class="sub"><td colspan="4">Fish and meat</td></tr>
+<tr><td>Fresh salmon, one whole side, skin-on</td><td>about <span class="us-only">3 lb</span><span class="metric-only">1.4 kg</span></td><td>In one piece, pin-boned</td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a></td></tr>
+<tr><td>Smoked salmon</td><td><span class="us-only">8-12 oz</span><span class="metric-only">200-300 g</span></td><td></td><td><a href="#dish-cold-fish-plate">Fish plate</a></td></tr>
+<tr><td>Ground meat</td><td>about <span class="us-only">2 lb</span><span class="metric-only">1 kg</span></td><td>Which meat is still to decide. No pork</td><td><a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr class="sub"><td colspan="4">Dairy and eggs</td></tr>
+<tr><td>Eggs</td><td>1 dozen</td><td></td><td><a href="#dish-egg-halves-with-mayo">Egg halves</a>, <a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr><td>Cream</td><td><span class="us-only">1 pint</span><span class="metric-only">5 dl</span></td><td>Regular dairy cream</td><td><a href="#dish-jansson-s-temptation">Jansson's</a>, <a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr><td>Butter</td><td><span class="us-only">2 sticks</span><span class="metric-only">250 g</span></td><td>Regular or non-dairy still to decide for the mash</td><td><a href="#dish-mashed-potatoes">Mash</a>, <a href="#dish-jansson-s-temptation">Jansson's</a></td></tr>
+<tr><td>Milk</td><td>1 small carton</td><td>Regular or non-dairy still to decide</td><td><a href="#dish-mashed-potatoes">Mash</a>, <a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr><td>Jarlsberg or similar cheese</td><td>about <span class="us-only">8 oz</span><span class="metric-only">250 g</span></td><td></td><td><a href="#dish-toasted-bread-and-cheese">Bread and cheese</a></td></tr>
+<tr class="sub"><td colspan="4">Vegetables and fruit</td></tr>
+<tr><td>Potatoes</td><td>about <span class="us-only">5.5 lb</span><span class="metric-only">2.5 kg</span></td><td>For mashing and baking</td><td><a href="#dish-jansson-s-temptation">Jansson's</a>, <a href="#dish-mashed-potatoes">Mash</a></td></tr>
+<tr><td>Yellow onions</td><td>4</td><td></td><td><a href="#dish-jansson-s-temptation">Jansson's</a>, <a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr><td>White cabbage</td><td>1 medium head, about <span class="us-only">3 lb</span><span class="metric-only">1.5 kg</span></td><td></td><td><a href="#dish-brown-cabbage">Brown cabbage</a></td></tr>
+<tr><td>Brussels sprouts</td><td>about <span class="us-only">2 lb</span><span class="metric-only">900 g</span></td><td></td><td><a href="#dish-roasted-brussels-sprouts">Roasted sprouts</a>, <a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr><td>Curly kale</td><td>1 large bunch, about <span class="us-only">9 oz</span><span class="metric-only">250 g</span></td><td></td><td><a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr><td>Fresh dill</td><td>2 bunches</td><td>Chives also work for the garnish, but the salmon needs dill</td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a>, <a href="#dish-cold-fish-plate">Fish plate</a>, <a href="#dish-egg-halves-with-mayo">Egg halves</a></td></tr>
+<tr><td>Fresh ginger</td><td>1 small piece</td><td></td><td><a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr><td>Oranges</td><td>7</td><td>Blood oranges if available</td><td><a href="#dish-cut-fruit-bowl">Fruit bowl</a>, <a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr><td>Lemons</td><td>2</td><td></td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a></td></tr>
+<tr><td>Pears</td><td>3</td><td>Ripe but firm</td><td><a href="#dish-cut-fruit-bowl">Fruit bowl</a></td></tr>
+<tr><td>Bananas</td><td>2</td><td></td><td><a href="#dish-cut-fruit-bowl">Fruit bowl</a></td></tr>
+<tr><td>Pomegranate seeds, ready-to-eat</td><td>1 tub, about <span class="us-only">5 oz</span><span class="metric-only">150 g</span></td><td>Already removed, not a whole pomegranate</td><td><a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr class="sub"><td colspan="4">Shelf items</td></tr>
+<tr><td>Good bread for toasting</td><td>1 loaf</td><td></td><td><a href="#dish-toasted-bread-and-cheese">Bread and cheese</a></td></tr>
+<tr><td>Breadcrumbs, plain</td><td>1 small pack</td><td></td><td><a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a>, <a href="#dish-jansson-s-temptation">Jansson's</a></td></tr>
+<tr><td>Stock, chicken or beef</td><td><span class="us-only">1 quart</span><span class="metric-only">1 liter</span></td><td></td><td><a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a>, <a href="#dish-brown-cabbage">Brown cabbage</a></td></tr>
+<tr><td>Tinned sardines</td><td>2 tins</td><td></td><td><a href="#dish-jansson-s-temptation">Jansson's</a></td></tr>
+<tr><td>Mayonnaise</td><td>1 jar</td><td></td><td><a href="#dish-egg-halves-with-mayo">Egg halves</a></td></tr>
+<tr><td>Dijon mustard</td><td>1 jar</td><td></td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a></td></tr>
+<tr><td>Honey, runny</td><td>1 small jar</td><td>Clover or acacia</td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a>, <a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr><td>Capers</td><td>1 small jar</td><td></td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a></td></tr>
+<tr><td>Hazelnuts</td><td>a small handful, about <span class="us-only">2 oz</span><span class="metric-only">50 g</span></td><td>Almonds or pecans also work</td><td><a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr class="sub"><td colspan="4">Check the kitchen first (small amounts)</td></tr>
+<tr><td>Olive oil and a neutral cooking oil</td><td></td><td></td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a>, <a href="#dish-christmas-kale-salad">Kale salad</a>, <a href="#dish-roasted-brussels-sprouts">Roasted sprouts</a>, <a href="#dish-brown-cabbage">Brown cabbage</a>, <a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr><td>Apple cider vinegar or other vinegar</td><td></td><td></td><td><a href="#dish-christmas-kale-salad">Kale salad</a>, <a href="#dish-brown-cabbage">Brown cabbage</a></td></tr>
+<tr><td>Salt, white pepper, black pepper</td><td></td><td>Flaky sea salt for the salmon if there is some</td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a>, <a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a>, <a href="#dish-jansson-s-temptation">Jansson's</a>, <a href="#dish-mashed-potatoes">Mash</a>, <a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr><td>Allspice</td><td></td><td></td><td><a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr><td>Ground cinnamon</td><td></td><td></td><td><a href="#dish-christmas-kale-salad">Kale salad</a></td></tr>
+<tr><td>Sugar, and brown sugar or molasses</td><td></td><td></td><td><a href="#dish-brown-cabbage">Brown cabbage</a>, <a href="#dish-cut-fruit-bowl">Fruit bowl</a></td></tr>
+<tr><td>Cornstarch or flour</td><td></td><td>For the gravy</td><td><a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr><td>Foil</td><td></td><td></td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a></td></tr>
+<tr class="sub"><td colspan="4">Brought from Sweden or New York (not bought locally)</td></tr>
+<tr><td>Pickled herring</td><td>1-2 jars</td><td>Cream-sauce kinds contain dairy; other kinds work for Lisa</td><td><a href="#dish-cold-fish-plate">Fish plate</a></td></tr>
+<tr><td>Lingonberry preserve</td><td>1-2 jars</td><td></td><td><a href="#dish-meatballs-with-gravy-and-lingonberry">Meatballs</a></td></tr>
+<tr><td>Coarse-grain Swedish mustard</td><td>1 jar</td><td>Optional: Dijon alone also works</td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a></td></tr>
+<tr><td>Glögg (mulled wine)</td><td>2 bottles</td><td></td><td></td></tr>
+<tr><td>Swedish sweets</td><td>a selection</td><td></td><td></td></tr>
 </tbody></table>
-</section>
-<p>Everything below is bought locally. An item needed by two recipes is listed under both.</p>
-<section class="recipe"><h3>Cold fish plate</h3>
+
+<h2 id="book">Recipe book: ingredients by dish</h2>
+<p>What each dish needs. An item used by two dishes is listed under both, so these amounts add up to the buy list above.</p>
+<section class="recipe" id="dish-cold-fish-plate"><h3>Cold fish plate</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=pickled+herring+smoked+salmon+julbord+plate">Pictures</a></p>
 <p class="lead">Bought, no cooking. The herring is brought from Sweden or New York.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
@@ -86,7 +133,7 @@
 <tr><td>Fresh dill or chives</td><td>1 small bunch</td><td>Garnish</td></tr>
 </tbody></table>
 </section>
-<section class="recipe"><h3>Egg halves with mayo</h3>
+<section class="recipe" id="dish-egg-halves-with-mayo"><h3>Egg halves with mayo</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=%C3%A4gghalvor+julbord">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Eggs</td><td>8</td><td>Half a dozen plus two; a dozen covers these and the meatballs</td></tr>
@@ -94,14 +141,14 @@
 <tr><td>Fresh dill or chives</td><td>a few sprigs</td><td>Garnish; same bunch as the fish plate</td></tr>
 </tbody></table>
 </section>
-<section class="recipe"><h3>Toasted bread and cheese</h3>
+<section class="recipe" id="dish-toasted-bread-and-cheese"><h3>Toasted bread and cheese</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=Jarlsberg+cheese+toasted+bread">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Good bread for toasting</td><td>1 loaf</td><td></td></tr>
 <tr><td>Jarlsberg or similar cheese</td><td>about <span class="us-only">8 oz</span><span class="metric-only">250 g</span></td><td></td></tr>
 </tbody></table>
 </section>
-<section class="recipe"><h3>Meatballs, with gravy and lingonberry</h3>
+<section class="recipe" id="dish-meatballs-with-gravy-and-lingonberry"><h3>Meatballs, with gravy and lingonberry</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=svenska+k%C3%B6ttbullar+gr%C3%A4dds%C3%A5s+lingon">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
@@ -116,9 +163,9 @@
 <tr class="sub"><td colspan="3">Served with</td></tr>
 <tr><td>Lingonberry preserve</td><td>1-2 jars</td><td>Brought from Sweden or New York, not bought locally</td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Allspice, white pepper, salt, cooking oil, cornstarch or flour</p>
+<p class="pantry"><strong>From the kitchen:</strong> Allspice, white pepper, salt, cooking oil, cornstarch or flour</p>
 </section>
-<section class="recipe"><h3>Baked salmon with mustard-honey glaze</h3>
+<section class="recipe" id="dish-baked-salmon-with-mustard-honey-glaze"><h3>Baked salmon with mustard-honey glaze</h3>
 <p class="links"><a data-keep-units href="salmon.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=baked+salmon+side+mustard+honey+dill+glaze">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Fresh salmon, one whole side, skin-on</td><td>about <span class="us-only">3 lb</span><span class="metric-only">1.4 kg</span></td><td>In one piece. Ask for it pin-boned</td></tr>
@@ -128,9 +175,9 @@
 <tr><td>Capers</td><td>1 small jar</td><td>2 tbsp. Optional but recommended</td></tr>
 <tr><td>Fresh dill</td><td>1 large bunch</td><td><span class="us-only">1/2 cup</span><span class="metric-only">1 dl</span>, loosely packed. Dried dill does not work here</td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Olive oil, neutral oil, kosher salt, white pepper, flaky sea salt, foil</p>
+<p class="pantry"><strong>From the kitchen:</strong> Olive oil, neutral oil, kosher salt, white pepper, flaky sea salt, foil</p>
 </section>
-<section class="recipe"><h3>Jansson's Temptation</h3>
+<section class="recipe" id="dish-jansson-s-temptation"><h3>Jansson's Temptation</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=Janssons+frestelse">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
@@ -141,9 +188,9 @@
 <tr><td>Breadcrumbs, plain</td><td>a few tablespoons</td><td>Same pack as the meatballs</td></tr>
 <tr><td>Butter</td><td><span class="us-only">2 tbsp</span><span class="metric-only">30 g</span></td><td></td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Salt, white pepper</p>
+<p class="pantry"><strong>From the kitchen:</strong> Salt, white pepper</p>
 </section>
-<section class="recipe"><h3>Mashed potatoes</h3>
+<section class="recipe" id="dish-mashed-potatoes"><h3>Mashed potatoes</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=potatismos+k%C3%B6ttbullar">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
@@ -151,26 +198,26 @@
 <tr><td>Butter</td><td><span class="us-only">1 stick</span><span class="metric-only">about 115 g</span></td><td>Regular or non-dairy still to decide</td></tr>
 <tr><td>Milk</td><td>1 small carton</td><td>Regular or non-dairy still to decide</td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Salt, white pepper</p>
+<p class="pantry"><strong>From the kitchen:</strong> Salt, white pepper</p>
 </section>
-<section class="recipe"><h3>Brown cabbage</h3>
+<section class="recipe" id="dish-brown-cabbage"><h3>Brown cabbage</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=brunk%C3%A5l+jul">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>White cabbage</td><td>1 medium head, about <span class="us-only">3 lb</span><span class="metric-only">1.5 kg</span></td><td></td></tr>
 <tr><td>Stock</td><td><span class="us-only">2 cups</span><span class="metric-only">5 dl</span></td><td>Same carton as the gravy</td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Brown sugar or molasses, vinegar, cooking oil, salt</p>
+<p class="pantry"><strong>From the kitchen:</strong> Brown sugar or molasses, vinegar, cooking oil, salt</p>
 </section>
-<section class="recipe"><h3>Roasted Brussels sprouts</h3>
+<section class="recipe" id="dish-roasted-brussels-sprouts"><h3>Roasted Brussels sprouts</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=roasted+brussels+sprouts">Pictures</a></p>
 <p class="lead">Estimate.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Brussels sprouts</td><td>about <span class="us-only">1.5 lb</span><span class="metric-only">700 g</span></td><td>On top of the <span class="us-only">1/2 lb</span><span class="metric-only">200 g</span> for the kale salad</td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Olive oil, salt</p>
+<p class="pantry"><strong>From the kitchen:</strong> Olive oil, salt</p>
 </section>
-<section class="recipe"><h3>Christmas kale salad</h3>
+<section class="recipe" id="dish-christmas-kale-salad"><h3>Christmas kale salad</h3>
 <p class="links"><a data-keep-units href="kale-salad.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=gr%C3%B6nk%C3%A5lssallad+apelsin+granat%C3%A4pple+jul">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Curly kale</td><td>1 large bunch, about <span class="us-only">9 oz</span><span class="metric-only">250 g</span></td><td></td></tr>
@@ -180,16 +227,16 @@
 <tr><td>Hazelnuts</td><td>a small handful, about <span class="us-only">2 oz</span><span class="metric-only">50 g</span></td><td>Almonds or pecans also work</td></tr>
 <tr><td>Fresh ginger</td><td>1 small piece</td><td></td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Olive oil, apple cider vinegar or lemon, honey or maple syrup, ground cinnamon, salt, black pepper</p>
+<p class="pantry"><strong>From the kitchen:</strong> Olive oil, apple cider vinegar or lemon, honey or maple syrup, ground cinnamon, salt, black pepper</p>
 </section>
-<section class="recipe"><h3>Cut fruit bowl</h3>
+<section class="recipe" id="dish-cut-fruit-bowl"><h3>Cut fruit bowl</h3>
 <p class="links"><a data-keep-units href="fruit-bowl.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=fruktsallad+apelsin+p%C3%A4ron+banan">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Oranges</td><td>4</td><td></td></tr>
 <tr><td>Pears</td><td>3</td><td>Ripe but firm</td></tr>
 <tr><td>Bananas</td><td>2</td><td></td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Sugar (optional)</p>
+<p class="pantry"><strong>From the kitchen:</strong> Sugar (optional)</p>
 </section>
 
 <div id="menu-start"></div>
@@ -453,6 +500,6 @@
 <li><strong>Bowl of rice:</strong> Good with the salmon.</li>
 </ul>
 
-<!-- published: v6 @ 2026-12-13T15:16:50Z -->
+<!-- published: v7 @ 2026-12-13T15:17:58Z -->
 </body>
 </html>

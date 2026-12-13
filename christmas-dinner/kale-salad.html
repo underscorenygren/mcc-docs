@@ -13,6 +13,9 @@
   table.buy td:nth-child(1) { width: 36%; font-weight: 600; }
   table.buy td:nth-child(2) { width: 24%; }
   table.buy tr.sub td { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.7rem; opacity: 0.75; }
+  table.buy.all td:nth-child(1) { width: 30%; }
+  table.buy.all td:nth-child(2) { width: 20%; }
+  table.buy.all td:nth-child(4) { width: 22%; font-size: 0.85rem; }
   section.recipe { margin-bottom: 1.4rem; break-inside: avoid; }
   section.recipe h3 { margin-bottom: 0.2rem; }
   .metric-only { display: none; }
@@ -26,7 +29,8 @@
     body * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
     nav, .screen-only { display: none !important; }
     a { text-decoration: none; }
-    #menu-start { break-before: page; }
+    #menu-start, #book { break-before: page; }
+    table.buy.all a { color: #000 !important; }
     .card { border: 1px solid #999 !important; break-inside: avoid; }
     h2, h3 { break-after: avoid; }
     .lead, table.buy th, .dish dt { opacity: 1; }
