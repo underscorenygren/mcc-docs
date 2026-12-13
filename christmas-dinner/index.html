@@ -12,6 +12,7 @@
   table.buy th { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; opacity: 0.6; }
   table.buy td:nth-child(1) { width: 36%; font-weight: 600; }
   table.buy td:nth-child(2) { width: 24%; }
+  table.buy tr.sub td { font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; padding-top: 0.7rem; opacity: 0.75; }
   section.recipe { margin-bottom: 1.4rem; break-inside: avoid; }
   section.recipe h3 { margin-bottom: 0.2rem; }
   .metric-only { display: none; }
@@ -32,6 +33,8 @@
   }
   .dish dl { margin: 0.5rem 0 0; display: grid; grid-template-columns: max-content 1fr; gap: 0.25rem 0.9rem; font-size: 0.9rem; }
   .dish dt { opacity: 0.6; }
+  .nested { margin: 0.8rem 0 0 1rem; padding-left: 0.8rem; border-left: 2px solid rgba(128,128,128,0.5); }
+  .nested .title { font-size: 0.95rem; }
   .dish dd { margin: 0; }
   @media (max-width: 520px) { .dish dl { grid-template-columns: 1fr; } .dish dd { margin-bottom: 0.3rem; } }
 </style>
@@ -74,7 +77,7 @@
 <tr><td>Coarse-grain Swedish mustard</td><td>1 jar</td><td>For the salmon glaze. Optional: Dijon alone also works</td></tr>
 </tbody></table>
 </section>
-<p>Everything below is local shopping in Texas, any store. An item needed by two recipes is listed under both.</p>
+<p>Everything below is bought locally. An item needed by two recipes is listed under both.</p>
 <section class="recipe"><h3>Cold fish plate</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=pickled+herring+smoked+salmon+julbord+plate">Pictures</a></p>
 <p class="lead">Bought, no cooking. The herring is brought from Sweden or New York.</p>
@@ -98,8 +101,8 @@
 <tr><td>Jarlsberg or similar cheese</td><td>about <span class="us-only">8 oz</span><span class="metric-only">250 g</span></td><td></td></tr>
 </tbody></table>
 </section>
-<section class="recipe"><h3>Meatballs</h3>
-<p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=svenska+k%C3%B6ttbullar+lingon">Pictures</a></p>
+<section class="recipe"><h3>Meatballs, with gravy and lingonberry</h3>
+<p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=svenska+k%C3%B6ttbullar+gr%C3%A4dds%C3%A5s+lingon">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Ground meat</td><td>about <span class="us-only">2 lb</span><span class="metric-only">1 kg</span></td><td>Which meat is still to decide. No pork</td></tr>
@@ -107,17 +110,13 @@
 <tr><td>Eggs</td><td>2</td><td></td></tr>
 <tr><td>Breadcrumbs, plain</td><td>1 small pack</td><td></td></tr>
 <tr><td>Milk or cream</td><td>about <span class="us-only">1/2 cup</span><span class="metric-only">1 dl</span></td><td>Regular or non-dairy still to decide</td></tr>
-</tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Allspice, white pepper, salt, cooking oil</p>
-</section>
-<section class="recipe"><h3>Pan sauce gravy</h3>
-<p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=Swedish+meatballs+cream+sauce+gr%C3%A4dds%C3%A5s">Pictures</a></p>
-<p class="lead">Amounts are estimates until the family recipe arrives.</p>
-<table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
+<tr class="sub"><td colspan="3">For the pan sauce gravy</td></tr>
 <tr><td>Stock, chicken or beef</td><td><span class="us-only">2 cups</span><span class="metric-only">5 dl</span></td><td>A <span class="us-only">1-quart</span><span class="metric-only">1-liter</span> carton covers the gravy and the cabbage</td></tr>
 <tr><td>Cream</td><td>about <span class="us-only">1/2 cup</span><span class="metric-only">1 dl</span></td><td>A <span class="us-only">1-pint</span><span class="metric-only">5 dl</span> carton covers the gravy and Jansson's</td></tr>
+<tr class="sub"><td colspan="3">Served with</td></tr>
+<tr><td>Lingonberry preserve</td><td>1-2 jars</td><td>Brought from Sweden or New York, not bought locally</td></tr>
 </tbody></table>
-<p class="pantry"><strong>Check the kitchen first:</strong> Cornstarch or flour, salt, white pepper</p>
+<p class="pantry"><strong>Check the kitchen first:</strong> Allspice, white pepper, salt, cooking oil, cornstarch or flour</p>
 </section>
 <section class="recipe"><h3>Baked salmon with mustard-honey glaze</h3>
 <p class="links"><a data-keep-units href="salmon.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=baked+salmon+side+mustard+honey+dill+glaze">Pictures</a></p>
@@ -204,7 +203,8 @@
 <dt>Make or buy</dt><dd>buy</dd>
 <dt>When</dt><dd>Open the jar</dd>
 <dt>For Lisa</dt><dd>Plain, onion, dill or wine-sauce styles are fine. Skip the creamy ones (sour cream). Check mustard herring for cream and flour.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Smoked salmon (standing in for gravlax)</div>
 <dl>
@@ -212,7 +212,8 @@
 <dt>Make or buy</dt><dd>buy</dd>
 <dt>When</dt><dd>Open the pack</dd>
 <dt>For Lisa</dt><dd>Safe. If adding a mustard-dill sauce, check the label.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Cold egg halves with mayo (no shrimp)</div>
 <dl>
@@ -220,7 +221,8 @@
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>Boil eggs the day before; 5 minutes on the 24th</dd>
 <dt>For Lisa</dt><dd>Safe with ordinary mayo.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Toasted bread and cheese (Jarlsberg or similar)</div>
 <dl>
@@ -228,7 +230,8 @@
 <dt>Make or buy</dt><dd>buy</dd>
 <dt>When</dt><dd>Toast the bread on the 24th, in a toaster oven</dd>
 <dt>For Lisa</dt><dd>Not for Lisa (dairy, gluten). She has the herring, salmon and eggs.</dd>
-</dl></div>
+</dl>
+</div>
 <ul class="notes">
 <li><strong>Pickled herring, 1-2 kinds:</strong> Served on one cold fish plate together with the smoked salmon.</li>
 <li><strong>Smoked salmon (standing in for gravlax):</strong> Served on one cold fish plate together with the herring.</li>
@@ -244,35 +247,33 @@
 <dt>For Lisa</dt><dd>Traditional recipe has beef and pork, breadcrumbs, milk or cream. No pork for anyone. For Lisa: chicken or turkey, gluten-free breadcrumbs, non-dairy milk.</dd>
 <dt>Open question</dt><dd>Which meat is still open: chicken or turkey for everyone, or beef with a separate option for Lisa.</dd>
 <dt>Recipe</dt><dd>from Erik's family</dd>
-</dl></div>
-<div class="card dish">
-<div class="title">Lingonberry preserve</div>
-<dl>
+</dl>
+<div class="nested"><div class="title">With the meatballs: Lingonberry preserve</div><dl>
 <dt>Status</dt><dd>decided</dd>
 <dt>Make or buy</dt><dd>buy</dd>
 <dt>For Lisa</dt><dd>Normally just berries and sugar. Check the label.</dd>
+<dt>Note</dt><dd>Goes with the meatballs. Buy in Sweden or New York.</dd>
 </dl></div>
-<div class="card dish">
-<div class="title">Pan sauce gravy for the meatballs</div>
-<dl>
+<div class="nested"><div class="title">With the meatballs: Pan sauce gravy for the meatballs</div><dl>
 <dt>Status</dt><dd>decided</dd>
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>24th, in the pan the meatballs were browned in</dd>
 <dt>For Lisa</dt><dd>Thicken with cornstarch instead of flour; non-dairy cream or just stock instead of cream. Check the stock is gluten-free.</dd>
+<dt>Note</dt><dd>A pan sauce needs the browned bits from frying. If the meatballs are baked on sheet trays instead, brown a first small batch in a pan, or deglaze the trays, to get the flavor.</dd>
 </dl></div>
+</div>
 <div class="card dish">
 <div class="title">Baked salmon with Swedish mustard-honey glaze</div>
 <dl>
-<dt>Status</dt><dd>decided</dd>
+<dt>Status</dt><dd>planned</dd>
 <dt>Make or buy</dt><dd>make</dd>
-<dt>When</dt><dd>Glaze the day before; bake 20-25 minutes at <span class="us-only">400°F</span><span class="metric-only">200°C</span> on the 24th</dd>
+<dt>When</dt><dd>Glaze the day before; bake 20-25 minutes at <span class="us-only">400°F</span><span class="metric-only">200°C</span> on the 24th. Fine warm or at room temperature.</dd>
 <dt>For Lisa</dt><dd>Dairy-free and gluten-free as written. Check the mustard label.</dd>
 <dt>Recipe</dt><dd><a data-keep-units href="salmon.html">Recipe page</a></dd>
-</dl></div>
+</dl>
+</div>
 <ul class="notes">
-<li><strong>Lingonberry preserve:</strong> Goes with the meatballs. Buy in Sweden or New York.</li>
-<li><strong>Pan sauce gravy for the meatballs:</strong> A pan sauce needs the browned bits from frying. If the meatballs are baked on sheet trays instead, brown a first small batch in a pan, or deglaze the trays, to get the flavor.</li>
-<li><strong>Baked salmon, non-traditional:</strong> Takes the place of the Christmas ham as the second main.</li>
+<li><strong>Baked salmon with Swedish mustard-honey glaze:</strong> Takes the place of the Christmas ham as the second main.</li>
 </ul>
 <h3>Sides</h3>
 <div class="card dish">
@@ -283,7 +284,8 @@
 <dt>When</dt><dd>Assemble the day before, bake on the 24th</dd>
 <dt>For Lisa</dt><dd>Made with real cream and butter, so not for Lisa.</dd>
 <dt>Recipe</dt><dd>from Erik's family</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Mashed potatoes</div>
 <dl>
@@ -291,7 +293,8 @@
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>24th; can be held warm</dd>
 <dt>For Lisa</dt><dd>Non-dairy milk and olive oil or dairy-free margarine instead of butter and milk.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Brown cabbage (brunkål)</div>
 <dl>
@@ -300,7 +303,8 @@
 <dt>When</dt><dd>1-2 days before, reheat on the 24th</dd>
 <dt>For Lisa</dt><dd>Traditionally browned in butter and often braised in ham stock. Use oil and vegetable stock. If the recipe adds soy sauce, use gluten-free.</dd>
 <dt>Recipe</dt><dd>from Erik's family</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Roasted Brussels sprouts</div>
 <dl>
@@ -308,7 +312,8 @@
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>Trim the day before; air fryer or toaster oven on the 24th</dd>
 <dt>For Lisa</dt><dd>Safe with olive oil.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Christmas kale salad with orange, pomegranate and hazelnuts</div>
 <dl>
@@ -317,7 +322,8 @@
 <dt>When</dt><dd>Dress 30 minutes to 4 hours ahead; nuts toasted the day before</dd>
 <dt>For Lisa</dt><dd>Safe as written.</dd>
 <dt>Recipe</dt><dd><a data-keep-units href="kale-salad.html">Recipe page</a></dd>
-</dl></div>
+</dl>
+</div>
 <ul class="notes">
 <li><strong>Jansson's Temptation:</strong> Traditional recipe with cream, but American tinned sardines instead of Swedish ansjovis.</li>
 <li><strong>Mashed potatoes:</strong> The safe option for anyone who doesn't take to Jansson's, and for the 4-year-old.</li>
@@ -335,14 +341,16 @@
 <dt>For Lisa</dt><dd>Safe.</dd>
 <dt>Open question</dt><dd>Add anything else? Suggestions: red grapes, apple, Texas grapefruit or mandarins, pomegranate seeds.</dd>
 <dt>Recipe</dt><dd><a data-keep-units href="fruit-bowl.html">Recipe page</a></dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Swedish sweets</div>
 <dl>
 <dt>Status</dt><dd>decided</dd>
 <dt>Make or buy</dt><dd>buy</dd>
 <dt>For Lisa</dt><dd>Check each one: many chocolates and toffees contain milk, and licorice and some gummies contain wheat flour.</dd>
-</dl></div>
+</dl>
+</div>
 <ul class="notes">
 <li><strong>Cut fruit bowl: orange, pear, banana:</strong> Swedish style: fruit cut into orange juice, with a little sugar if wanted (optional). <a href="https://arlafoods.co.uk/recipes/fruit-salad">https://arlafoods.co.uk/recipes/fruit-salad</a></li>
 <li><strong>Swedish sweets:</strong> Brought from Sweden.</li>
@@ -354,7 +362,8 @@
 <dt>Status</dt><dd>decided</dd>
 <dt>Make or buy</dt><dd>buy</dd>
 <dt>For Lisa</dt><dd>Safe.</dd>
-</dl></div>
+</dl>
+</div>
 <h2>Still deciding</h2>
 <h3>Appetizers (the cold table)</h3>
 <div class="card dish">
@@ -363,7 +372,8 @@
 <dt>Status</dt><dd>suggested</dd>
 <dt>Make or buy</dt><dd>buy</dd>
 <dt>For Lisa</dt><dd>Regular crispbread is rye, not safe.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Pressed cucumber (pressgurka)</div>
 <dl>
@@ -371,17 +381,31 @@
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>10 minutes, the day before</dd>
 <dt>For Lisa</dt><dd>Safe.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Nuts and clementines</div>
 <dl>
 <dt>Status</dt><dd>suggested</dd>
 <dt>Make or buy</dt><dd>buy</dd>
 <dt>For Lisa</dt><dd>Safe.</dd>
-</dl></div>
+</dl>
+</div>
+<div class="card dish">
+<div class="title">Home-cured salmon: gravad lax or rimmad lax</div>
+<dl>
+<dt>Status</dt><dd>considering</dd>
+<dt>Make or buy</dt><dd>make</dd>
+<dt>When</dt><dd>Start 2 days before; slice on the 24th</dd>
+<dt>For Lisa</dt><dd>Safe: salmon, salt, sugar, dill.</dd>
+<dt>Open question</dt><dd>Make one of these, or keep the bought smoked salmon?</dd>
+<dt>Recipe</dt><dd>see the links</dd>
+</dl>
+</div>
 <ul class="notes">
 <li><strong>Gluten-free crispbread:</strong> Goes with the cold fish plate.</li>
 <li><strong>Pressed cucumber (pressgurka):</strong> Quick-pickled cucumber, the classic partner to meatballs. Fresh and crisp.</li>
+<li><strong>Home-cured salmon: gravad lax or rimmad lax:</strong> Raw salmon cured in the fridge with salt and sugar. Gravad lax adds dill and white pepper; rimmad lax is the plain salt-and-sugar cure. Would replace the bought smoked salmon. Use salmon that has been frozen, or freeze it for 2 days first. <a href="https://visitsweden.com/what-to-do/food-drink/recipes/cured-salmon-aka-gravad-lax-recipe/">Gravad lax recipe (Visit Sweden, in English)</a> <a href="https://www.ica.se/recept/rimmad-lax-358265/">Rimmad lax recipe (ICA, in Swedish)</a></li>
 </ul>
 <h3>Sides</h3>
 <div class="card dish">
@@ -393,7 +417,8 @@
 <dt>For Lisa</dt><dd>Clarified butter is still dairy. Swap for olive oil, or chicken or duck fat. Check the stock is gluten-free.</dd>
 <dt>Open question</dt><dd>Not decided yet.</dd>
 <dt>Recipe</dt><dd>see the links below</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Sesame spinach (sigeumchi namul)</div>
 <dl>
@@ -401,7 +426,8 @@
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>10 minutes, the day before; served at room temperature</dd>
 <dt>For Lisa</dt><dd>Use gluten-free tamari instead of soy sauce.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Green peas</div>
 <dl>
@@ -409,7 +435,8 @@
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>24th, 5 minutes</dd>
 <dt>For Lisa</dt><dd>Safe without butter.</dd>
-</dl></div>
+</dl>
+</div>
 <div class="card dish">
 <div class="title">Bowl of rice</div>
 <dl>
@@ -417,7 +444,8 @@
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>24th</dd>
 <dt>For Lisa</dt><dd>Safe.</dd>
-</dl></div>
+</dl>
+</div>
 <ul class="notes">
 <li><strong>Hasselback potatoes (Fallow's version):</strong> Would replace one of the other potato dishes. <a href="https://www.youtube.com/watch?v=dckL2BCDYmQ">https://www.youtube.com/watch?v=dckL2BCDYmQ</a> <a href="https://fallowchefs.substack.com/p/ultimate-hasselback-potato">https://fallowchefs.substack.com/p/ultimate-hasselback-potato</a></li>
 <li><strong>Sesame spinach (sigeumchi namul):</strong> A Korean side dish that sits well among the small plates.</li>
@@ -425,6 +453,6 @@
 <li><strong>Bowl of rice:</strong> Good with the salmon.</li>
 </ul>
 
-<!-- published: v5 @ 2026-12-13T15:13:52Z -->
+<!-- published: v6 @ 2026-12-13T15:16:50Z -->
 </body>
 </html>
