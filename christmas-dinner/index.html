@@ -14,6 +14,9 @@
   table.buy td:nth-child(2) { width: 24%; }
   section.recipe { margin-bottom: 1.4rem; break-inside: avoid; }
   section.recipe h3 { margin-bottom: 0.2rem; }
+  .metric-only { display: none; }
+  html.metric .metric-only { display: inline; }
+  html.metric .us-only { display: none; }
   .links { font-size: 0.88rem; margin: 0.1rem 0; }
   .lead, .pantry { font-size: 0.88rem; margin: 0.2rem 0; }
   .lead { opacity: 0.7; }
@@ -32,6 +35,22 @@
   .dish dd { margin: 0; }
   @media (max-width: 520px) { .dish dl { grid-template-columns: 1fr; } .dish dd { margin-bottom: 0.3rem; } }
 </style>
+<script>
+(function () {
+  var metric = new URLSearchParams(location.search).get("units") === "metric";
+  if (metric) document.documentElement.classList.add("metric");
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("a[data-keep-units]").forEach(function (a) {
+      if (metric) a.href = a.getAttribute("href") + "?units=metric";
+    });
+    var t = document.getElementById("units-toggle");
+    if (t) {
+      t.href = metric ? location.pathname : location.pathname + "?units=metric";
+      t.textContent = metric ? "Switch to American" : "Switch to metric";
+    }
+  });
+})();
+</script>
 </head>
 <body>
 
@@ -42,6 +61,7 @@
 
 <h1>Christmas Dinner, 2026-12-24</h1>
 <p class="subtitle">7 people (6 adults, one 4-year-old)</p>
+<p class="screen-only">Units: <span class="us-only">American</span><span class="metric-only">metric</span> · <a id="units-toggle" href="?units=metric">Switch to metric</a></p>
 <p class="screen-only"><a href="#shopping">Buy list</a> · <a href="#menu-start">Menu</a></p>
 
 <h2 id="shopping">Buy list, by recipe</h2>
@@ -59,7 +79,7 @@
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=pickled+herring+smoked+salmon+julbord+plate">Pictures</a></p>
 <p class="lead">Bought, no cooking. The herring is brought from Sweden or New York.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Smoked salmon</td><td>8-12 oz</td><td></td></tr>
+<tr><td>Smoked salmon</td><td><span class="us-only">8-12 oz</span><span class="metric-only">200-300 g</span></td><td></td></tr>
 <tr><td>Fresh dill or chives</td><td>1 small bunch</td><td>Garnish</td></tr>
 </tbody></table>
 </section>
@@ -75,18 +95,18 @@
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=Jarlsberg+cheese+toasted+bread">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Good bread for toasting</td><td>1 loaf</td><td></td></tr>
-<tr><td>Jarlsberg or similar cheese</td><td>about 8 oz</td><td></td></tr>
+<tr><td>Jarlsberg or similar cheese</td><td>about <span class="us-only">8 oz</span><span class="metric-only">250 g</span></td><td></td></tr>
 </tbody></table>
 </section>
 <section class="recipe"><h3>Meatballs</h3>
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=svenska+k%C3%B6ttbullar+lingon">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Ground meat</td><td>about 2 lb</td><td>Which meat is still to decide. No pork</td></tr>
+<tr><td>Ground meat</td><td>about <span class="us-only">2 lb</span><span class="metric-only">1 kg</span></td><td>Which meat is still to decide. No pork</td></tr>
 <tr><td>Yellow onion</td><td>1</td><td></td></tr>
 <tr><td>Eggs</td><td>2</td><td></td></tr>
 <tr><td>Breadcrumbs, plain</td><td>1 small pack</td><td></td></tr>
-<tr><td>Milk or cream</td><td>about 1/2 cup</td><td>Regular or non-dairy still to decide</td></tr>
+<tr><td>Milk or cream</td><td>about <span class="us-only">1/2 cup</span><span class="metric-only">1 dl</span></td><td>Regular or non-dairy still to decide</td></tr>
 </tbody></table>
 <p class="pantry"><strong>Check the kitchen first:</strong> Allspice, white pepper, salt, cooking oil</p>
 </section>
@@ -94,20 +114,20 @@
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=Swedish+meatballs+cream+sauce+gr%C3%A4dds%C3%A5s">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Stock, chicken or beef</td><td>2 cups</td><td>A 1-quart carton covers the gravy and the cabbage</td></tr>
-<tr><td>Cream</td><td>about 1/2 cup</td><td>A 1-pint carton covers the gravy and Jansson's</td></tr>
+<tr><td>Stock, chicken or beef</td><td><span class="us-only">2 cups</span><span class="metric-only">5 dl</span></td><td>A <span class="us-only">1-quart</span><span class="metric-only">1-liter</span> carton covers the gravy and the cabbage</td></tr>
+<tr><td>Cream</td><td>about <span class="us-only">1/2 cup</span><span class="metric-only">1 dl</span></td><td>A <span class="us-only">1-pint</span><span class="metric-only">5 dl</span> carton covers the gravy and Jansson's</td></tr>
 </tbody></table>
 <p class="pantry"><strong>Check the kitchen first:</strong> Cornstarch or flour, salt, white pepper</p>
 </section>
 <section class="recipe"><h3>Baked salmon with mustard-honey glaze</h3>
-<p class="links"><a href="salmon.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=baked+salmon+side+mustard+honey+dill+glaze">Pictures</a></p>
+<p class="links"><a data-keep-units href="salmon.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=baked+salmon+side+mustard+honey+dill+glaze">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Fresh salmon, one whole side, skin-on</td><td>about 3 lb</td><td>In one piece. Ask for it pin-boned</td></tr>
+<tr><td>Fresh salmon, one whole side, skin-on</td><td>about <span class="us-only">3 lb</span><span class="metric-only">1.4 kg</span></td><td>In one piece. Ask for it pin-boned</td></tr>
 <tr><td>Dijon mustard</td><td>1 jar</td><td>2 tbsp with Swedish mustard, 5 tbsp without</td></tr>
 <tr><td>Honey, runny</td><td>3 tbsp</td><td>Clover or acacia</td></tr>
 <tr><td>Lemons</td><td>2</td><td>One for juice and zest, one sliced on top</td></tr>
 <tr><td>Capers</td><td>1 small jar</td><td>2 tbsp. Optional but recommended</td></tr>
-<tr><td>Fresh dill</td><td>1 large bunch</td><td>1/2 cup, loosely packed. Dried dill does not work here</td></tr>
+<tr><td>Fresh dill</td><td>1 large bunch</td><td><span class="us-only">1/2 cup</span><span class="metric-only">1 dl</span>, loosely packed. Dried dill does not work here</td></tr>
 </tbody></table>
 <p class="pantry"><strong>Check the kitchen first:</strong> Olive oil, neutral oil, kosher salt, white pepper, flaky sea salt, foil</p>
 </section>
@@ -115,12 +135,12 @@
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=Janssons+frestelse">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Potatoes</td><td>about 2.5 lb</td><td></td></tr>
+<tr><td>Potatoes</td><td>about <span class="us-only">2.5 lb</span><span class="metric-only">1.1 kg</span></td><td></td></tr>
 <tr><td>Yellow onions</td><td>3</td><td></td></tr>
 <tr><td>Tinned sardines</td><td>2 tins</td><td>Standing in for Swedish ansjovis</td></tr>
-<tr><td>Cream</td><td>about 1 1/2 cups</td><td>Regular dairy cream. A 1-pint carton covers this and the gravy</td></tr>
+<tr><td>Cream</td><td>about <span class="us-only">1 1/2 cups</span><span class="metric-only">3.5 dl</span></td><td>Regular dairy cream. A <span class="us-only">1-pint</span><span class="metric-only">5 dl</span> carton covers this and the gravy</td></tr>
 <tr><td>Breadcrumbs, plain</td><td>a few tablespoons</td><td>Same pack as the meatballs</td></tr>
-<tr><td>Butter</td><td>2 tbsp</td><td></td></tr>
+<tr><td>Butter</td><td><span class="us-only">2 tbsp</span><span class="metric-only">30 g</span></td><td></td></tr>
 </tbody></table>
 <p class="pantry"><strong>Check the kitchen first:</strong> Salt, white pepper</p>
 </section>
@@ -128,8 +148,8 @@
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=potatismos+k%C3%B6ttbullar">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Potatoes</td><td>about 3 lb</td><td></td></tr>
-<tr><td>Butter</td><td>1 stick</td><td>Regular or non-dairy still to decide</td></tr>
+<tr><td>Potatoes</td><td>about <span class="us-only">3 lb</span><span class="metric-only">1.4 kg</span></td><td></td></tr>
+<tr><td>Butter</td><td><span class="us-only">1 stick</span><span class="metric-only">about 115 g</span></td><td>Regular or non-dairy still to decide</td></tr>
 <tr><td>Milk</td><td>1 small carton</td><td>Regular or non-dairy still to decide</td></tr>
 </tbody></table>
 <p class="pantry"><strong>Check the kitchen first:</strong> Salt, white pepper</p>
@@ -138,8 +158,8 @@
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=brunk%C3%A5l+jul">Pictures</a></p>
 <p class="lead">Amounts are estimates until the family recipe arrives.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>White cabbage</td><td>1 medium head, about 3 lb</td><td></td></tr>
-<tr><td>Stock</td><td>2 cups</td><td>Same carton as the gravy</td></tr>
+<tr><td>White cabbage</td><td>1 medium head, about <span class="us-only">3 lb</span><span class="metric-only">1.5 kg</span></td><td></td></tr>
+<tr><td>Stock</td><td><span class="us-only">2 cups</span><span class="metric-only">5 dl</span></td><td>Same carton as the gravy</td></tr>
 </tbody></table>
 <p class="pantry"><strong>Check the kitchen first:</strong> Brown sugar or molasses, vinegar, cooking oil, salt</p>
 </section>
@@ -147,24 +167,24 @@
 <p class="links">No written recipe yet · <a href="https://www.google.com/search?tbm=isch&amp;q=roasted+brussels+sprouts">Pictures</a></p>
 <p class="lead">Estimate. This was missing from the earlier list.</p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Brussels sprouts</td><td>about 1.5 lb</td><td>On top of the 1/2 lb for the kale salad</td></tr>
+<tr><td>Brussels sprouts</td><td>about <span class="us-only">1.5 lb</span><span class="metric-only">700 g</span></td><td>On top of the <span class="us-only">1/2 lb</span><span class="metric-only">200 g</span> for the kale salad</td></tr>
 </tbody></table>
 <p class="pantry"><strong>Check the kitchen first:</strong> Olive oil, salt</p>
 </section>
 <section class="recipe"><h3>Christmas kale salad</h3>
-<p class="links"><a href="kale-salad.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=gr%C3%B6nk%C3%A5lssallad+apelsin+granat%C3%A4pple+jul">Pictures</a></p>
+<p class="links"><a data-keep-units href="kale-salad.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=gr%C3%B6nk%C3%A5lssallad+apelsin+granat%C3%A4pple+jul">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
-<tr><td>Curly kale</td><td>1 large bunch, about 9 oz</td><td></td></tr>
-<tr><td>Brussels sprouts</td><td>about 1/2 lb</td><td>Shaved raw</td></tr>
+<tr><td>Curly kale</td><td>1 large bunch, about <span class="us-only">9 oz</span><span class="metric-only">250 g</span></td><td></td></tr>
+<tr><td>Brussels sprouts</td><td>about <span class="us-only">1/2 lb</span><span class="metric-only">200 g</span></td><td>Shaved raw</td></tr>
 <tr><td>Oranges</td><td>3</td><td>Blood oranges if available</td></tr>
-<tr><td>Pomegranate seeds, ready-to-eat</td><td>1 tub, about 5 oz</td><td>Already removed, not a whole pomegranate</td></tr>
-<tr><td>Hazelnuts</td><td>a small handful, about 2 oz</td><td>Almonds or pecans also work</td></tr>
+<tr><td>Pomegranate seeds, ready-to-eat</td><td>1 tub, about <span class="us-only">5 oz</span><span class="metric-only">150 g</span></td><td>Already removed, not a whole pomegranate</td></tr>
+<tr><td>Hazelnuts</td><td>a small handful, about <span class="us-only">2 oz</span><span class="metric-only">50 g</span></td><td>Almonds or pecans also work</td></tr>
 <tr><td>Fresh ginger</td><td>1 small piece</td><td></td></tr>
 </tbody></table>
 <p class="pantry"><strong>Check the kitchen first:</strong> Olive oil, apple cider vinegar or lemon, honey or maple syrup, ground cinnamon, salt, black pepper</p>
 </section>
 <section class="recipe"><h3>Cut fruit bowl</h3>
-<p class="links"><a href="fruit-bowl.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=fruktsallad+apelsin+p%C3%A4ron+banan">Pictures</a></p>
+<p class="links"><a data-keep-units href="fruit-bowl.html">Recipe</a> · <a href="https://www.google.com/search?tbm=isch&amp;q=fruktsallad+apelsin+p%C3%A4ron+banan">Pictures</a></p>
 <table class="buy"><thead><tr><th>Item</th><th>Amount</th><th>Note</th></tr></thead><tbody>
 <tr><td>Oranges</td><td>4</td><td></td></tr>
 <tr><td>Pears</td><td>3</td><td>Ripe but firm</td></tr>
@@ -251,9 +271,9 @@
 <dl>
 <dt>Status</dt><dd>decided</dd>
 <dt>Make or buy</dt><dd>make</dd>
-<dt>When</dt><dd>Glaze the day before; bake 20-25 minutes at 400°F on the 24th</dd>
+<dt>When</dt><dd>Glaze the day before; bake 20-25 minutes at <span class="us-only">400°F</span><span class="metric-only">200°C</span> on the 24th</dd>
 <dt>For Lisa</dt><dd>Dairy-free and gluten-free as written. Check the mustard label.</dd>
-<dt>Recipe</dt><dd><a href="salmon.html">Recipe page</a></dd>
+<dt>Recipe</dt><dd><a data-keep-units href="salmon.html">Recipe page</a></dd>
 </dl></div>
 <ul class="notes">
 <li><strong>Lingonberry preserve:</strong> Goes with the meatballs. Buy in Sweden or New York.</li>
@@ -304,7 +324,7 @@
 <dt>Make or buy</dt><dd>make</dd>
 <dt>When</dt><dd>Dress 30 minutes to 4 hours ahead; nuts toasted the day before</dd>
 <dt>For Lisa</dt><dd>Safe as written.</dd>
-<dt>Recipe</dt><dd><a href="kale-salad.html">Recipe page</a></dd>
+<dt>Recipe</dt><dd><a data-keep-units href="kale-salad.html">Recipe page</a></dd>
 </dl></div>
 <ul class="notes">
 <li><strong>Jansson's Temptation:</strong> Traditional recipe with cream, but American tinned sardines instead of Swedish ansjovis.</li>
@@ -322,7 +342,7 @@
 <dt>When</dt><dd>24th, 15 minutes; up to 3 hours ahead, banana added last</dd>
 <dt>For Lisa</dt><dd>Safe.</dd>
 <dt>Open question</dt><dd>Add anything else? Suggestions: red grapes, apple, Texas grapefruit or mandarins, pomegranate seeds.</dd>
-<dt>Recipe</dt><dd><a href="fruit-bowl.html">Recipe page</a></dd>
+<dt>Recipe</dt><dd><a data-keep-units href="fruit-bowl.html">Recipe page</a></dd>
 </dl></div>
 <div class="card dish">
 <div class="title">Swedish sweets</div>
@@ -432,6 +452,6 @@
 <li>Flourless chocolate cake, baked apples, gingerbread cookies (dropped). First-draft ideas. Sweets and fruit are enough with Christmas Day the next day.</li>
 </ul>
 
-<!-- published: v3 @ 2026-12-13T15:11:05Z -->
+<!-- published: v4 @ 2026-12-13T15:12:33Z -->
 </body>
 </html>

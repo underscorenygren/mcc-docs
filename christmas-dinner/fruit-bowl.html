@@ -14,6 +14,9 @@
   table.buy td:nth-child(2) { width: 24%; }
   section.recipe { margin-bottom: 1.4rem; break-inside: avoid; }
   section.recipe h3 { margin-bottom: 0.2rem; }
+  .metric-only { display: none; }
+  html.metric .metric-only { display: inline; }
+  html.metric .us-only { display: none; }
   .links { font-size: 0.88rem; margin: 0.1rem 0; }
   .lead, .pantry { font-size: 0.88rem; margin: 0.2rem 0; }
   .lead { opacity: 0.7; }
@@ -32,16 +35,33 @@
   .dish dd { margin: 0; }
   @media (max-width: 520px) { .dish dl { grid-template-columns: 1fr; } .dish dd { margin-bottom: 0.3rem; } }
 </style>
+<script>
+(function () {
+  var metric = new URLSearchParams(location.search).get("units") === "metric";
+  if (metric) document.documentElement.classList.add("metric");
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("a[data-keep-units]").forEach(function (a) {
+      if (metric) a.href = a.getAttribute("href") + "?units=metric";
+    });
+    var t = document.getElementById("units-toggle");
+    if (t) {
+      t.href = metric ? location.pathname : location.pathname + "?units=metric";
+      t.textContent = metric ? "Switch to American" : "Switch to metric";
+    }
+  });
+})();
+</script>
 </head>
 <body>
 
 <nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
   <a href="../index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
-  / <a href="index.html" style="color: #5dade2; text-decoration: none;">Christmas Dinner</a>
+  / <a data-keep-units href="index.html" style="color: #5dade2; text-decoration: none;">Christmas Dinner</a>
 </nav>
 
 <h1>Cut fruit bowl (fruktsallad)</h1>
-<p class="subtitle">Christmas Dinner, 2026-12-24 · <a class="screen-only" href="index.html">Back to the buy list and menu</a></p>
+<p class="subtitle">Christmas Dinner, 2026-12-24 · <a class="screen-only" data-keep-units href="index.html">Back to the buy list and menu</a></p>
+<p class="screen-only">Units: <span class="us-only">American</span><span class="metric-only">metric</span> · <a id="units-toggle" href="?units=metric">Switch to metric</a></p>
 
 <ul>
 <li><strong>Source:</strong> Erik's memory of the Swedish home version (fruit cut into orange juice, a little sugar), with <a href="https://arlafoods.co.uk/recipes/fruit-salad">Arla's fruit salad</a> as the written reference. Arla's recipe has no orange juice; the juice comes from Erik. Amounts for 7 are by Claude and not test-made.</li>

@@ -14,6 +14,9 @@
   table.buy td:nth-child(2) { width: 24%; }
   section.recipe { margin-bottom: 1.4rem; break-inside: avoid; }
   section.recipe h3 { margin-bottom: 0.2rem; }
+  .metric-only { display: none; }
+  html.metric .metric-only { display: inline; }
+  html.metric .us-only { display: none; }
   .links { font-size: 0.88rem; margin: 0.1rem 0; }
   .lead, .pantry { font-size: 0.88rem; margin: 0.2rem 0; }
   .lead { opacity: 0.7; }
@@ -32,30 +35,47 @@
   .dish dd { margin: 0; }
   @media (max-width: 520px) { .dish dl { grid-template-columns: 1fr; } .dish dd { margin-bottom: 0.3rem; } }
 </style>
+<script>
+(function () {
+  var metric = new URLSearchParams(location.search).get("units") === "metric";
+  if (metric) document.documentElement.classList.add("metric");
+  document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll("a[data-keep-units]").forEach(function (a) {
+      if (metric) a.href = a.getAttribute("href") + "?units=metric";
+    });
+    var t = document.getElementById("units-toggle");
+    if (t) {
+      t.href = metric ? location.pathname : location.pathname + "?units=metric";
+      t.textContent = metric ? "Switch to American" : "Switch to metric";
+    }
+  });
+})();
+</script>
 </head>
 <body>
 
 <nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
   <a href="../index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a>
-  / <a href="index.html" style="color: #5dade2; text-decoration: none;">Christmas Dinner</a>
+  / <a data-keep-units href="index.html" style="color: #5dade2; text-decoration: none;">Christmas Dinner</a>
 </nav>
 
 <h1>Swedish mustard-honey glazed baked salmon</h1>
-<p class="subtitle">Christmas Dinner, 2026-12-24 · <a class="screen-only" href="index.html">Back to the buy list and menu</a></p>
+<p class="subtitle">Christmas Dinner, 2026-12-24 · <a class="screen-only" data-keep-units href="index.html">Back to the buy list and menu</a></p>
+<p class="screen-only">Units: <span class="us-only">American</span><span class="metric-only">metric</span> · <a id="units-toggle" href="?units=metric">Switch to metric</a></p>
 
 <p><strong>Status: locked in.</strong></p>
 <ul>
 <li><strong>Source:</strong> Original recipe by Claude, developed for this menu. Not test-cooked — see notes below.</li>
 <li><strong>Serves:</strong> 7 (6 adults, 1 small child) as a second main alongside the meatballs</li>
 <li><strong>Make ahead:</strong> Glaze the day before and refrigerate. Bring fish to room temp 30 min before cooking. The salmon bakes in 20-25 minutes and is best served right out of the oven.</li>
-<li><strong>Oven:</strong> 400°F (convection: 375°F), 20-25 minutes</li>
+<li><strong>Oven:</strong> <span class="us-only">400°F (convection: 375°F)</span><span class="metric-only">200°C (convection: 190°C)</span>, 20-25 minutes</li>
 <li><strong>For Lisa:</strong> Dairy-free and gluten-free as written — but read the labels. Swedish mustard (Slottssennep, Skånsk senap) is typically gluten-free, but check; some brands use wheat-based vinegar. Dijon mustard (Maille, Grey Poupon) is reliably GF. Honey, lemon, fresh dill, olive oil, and capers are all naturally safe.</li>
 </ul>
 <h2>Why this works with the rest of the spread</h2>
 <p>The Swedish Christmas table is built around mustard. It goes with the herring, it goes on the crispbread, it coats the ham — mustard is the flavor of julbord. A mustard-honey glaze on the salmon puts the fish squarely inside that tradition while still being a baked fillet rather than a traditional preparation. The honey rounds the sharpness; the lemon and fresh dill keep it bright against the richer dishes (Jansson's, mashed potato, braised cabbage). The dill also echoes the smoked salmon and herring on the cold table, so the whole meal holds together as a coherent Christmas spread. The result is non-traditional in format — a whole baked side rather than gravlax — but entirely Swedish in flavor.</p>
 <h2>Ingredients</h2>
 <table class="buy"><thead><tr><th>Amount</th><th>Ingredient</th><th>Notes</th></tr></thead><tbody>
-<tr><td>~3 lbs</td><td>Salmon side, skin-on</td><td>Pin-boned. One piece is easier to glaze and serve than individual portions</td></tr>
+<tr><td><span class="us-only">~3 lbs</span><span class="metric-only">about 1.4 kg</span></td><td>Salmon side, skin-on</td><td>Pin-boned. One piece is easier to glaze and serve than individual portions</td></tr>
 <tr><td>3 tablespoons</td><td>Coarse-grain Swedish mustard</td><td><strong>Check label for GF</strong> — Slottssennep or Skånsk senap. Dijon (Maille or Grey Poupon) works if Swedish mustard is unavailable and is reliably GF</td></tr>
 <tr><td>2 tablespoons</td><td>Dijon mustard</td><td>Smooth base to bind the glaze; reliably GF</td></tr>
 <tr><td>3 tablespoons</td><td>Honey</td><td>Runny honey — acacia or clover. Heavier honey (buckwheat) makes it too intense</td></tr>
@@ -66,22 +86,22 @@
 <tr><td>2 tablespoons</td><td>Capers, roughly chopped</td><td>Adds brine and pop. Drain well. Optional but recommended</td></tr>
 <tr><td>1 teaspoon</td><td>Kosher salt</td><td>In the glaze</td></tr>
 <tr><td>½ teaspoon</td><td>White pepper</td><td>Freshly ground if possible</td></tr>
-<tr><td>½ cup</td><td>Fresh dill, loosely packed</td><td>Half goes in the glaze; half for garnish. Stems fine for the glaze, pick leaves for garnish</td></tr>
+<tr><td><span class="us-only">½ cup</span><span class="metric-only">1 dl</span></td><td>Fresh dill, loosely packed</td><td>Half goes in the glaze; half for garnish. Stems fine for the glaze, pick leaves for garnish</td></tr>
 <tr><td></td><td>Flaky sea salt</td><td>Finish only</td></tr>
 <tr><td>1</td><td>Lemon, sliced into thin rounds</td><td>Lay on top before baking — optional but looks right</td></tr>
 </tbody></table>
 <h2>Steps</h2>
 <h3>Day before</h3>
 <ol>
-<li><strong>Make the glaze:</strong> Whisk together the coarse-grain mustard, Dijon, honey, lemon juice, lemon zest, olive oil, salt, and white pepper in a small bowl. Chop half the dill (about ¼ cup) and fold it in along with the capers. Taste: it should be sharp, sweet, herby, and slightly briny. If it tastes flat, add a small squeeze more of lemon juice. If it tastes too sharp, add another teaspoon of honey.</li>
+<li><strong>Make the glaze:</strong> Whisk together the coarse-grain mustard, Dijon, honey, lemon juice, lemon zest, olive oil, salt, and white pepper in a small bowl. Chop half the dill (about <span class="us-only">¼ cup</span><span class="metric-only">½ dl</span>) and fold it in along with the capers. Taste: it should be sharp, sweet, herby, and slightly briny. If it tastes flat, add a small squeeze more of lemon juice. If it tastes too sharp, add another teaspoon of honey.</li>
 <li><strong>Glaze the salmon:</strong> Line a large baking tray with foil and brush lightly with neutral oil. Place the salmon skin-side down. Spoon and spread about two-thirds of the glaze over the flesh, covering it evenly to the edges. Reserve the remaining third in a small covered bowl. Lay lemon slices across the top of the fish if using. Cover the tray loosely with plastic wrap and refrigerate overnight (up to 24 hours). The glaze will soak in and the fish will deepen in color.</li>
 </ol>
 <h3>Day of</h3>
 <ol>
 <li><strong>Temper:</strong> Remove the salmon from the fridge 30 minutes before cooking. Remove the plastic wrap.</li>
-<li><strong>Preheat:</strong> Heat the oven to 400°F (convection: 375°F).</li>
+<li><strong>Preheat:</strong> Heat the oven to <span class="us-only">400°F (convection: 375°F)</span><span class="metric-only">200°C (convection: 190°C)</span>.</li>
 <li><strong>Top with reserved glaze:</strong> Spoon the reserved glaze over the salmon just before it goes in. This gives a fresh sticky layer on top that caramelizes as it bakes.</li>
-<li><strong>Bake:</strong> Roast uncovered for 20-25 minutes. The glaze should be golden and lightly caramelized at the edges; the thickest part of the fillet should flake when pressed gently. For a 3 lb fillet at about 1½ inches thick, 22 minutes is usually right. Do not overcook — salmon continues cooking off the heat.</li>
+<li><strong>Bake:</strong> Roast uncovered for 20-25 minutes. The glaze should be golden and lightly caramelized at the edges; the thickest part of the fillet should flake when pressed gently. For a <span class="us-only">3 lb fillet at about 1½ inches</span><span class="metric-only">1.4 kg fillet at about 4 cm</span> thick, 22 minutes is usually right. Do not overcook — salmon continues cooking off the heat.</li>
 <li><strong>Rest:</strong> Let it sit on the tray for 5 minutes before serving. It will firm up slightly and be easier to portion.</li>
 <li><strong>Garnish and serve:</strong> Scatter the remaining fresh dill leaves over the top. Finish with a pinch of flaky salt. Serve directly from the tray or slide onto a platter.</li>
 </ol>
@@ -93,7 +113,7 @@
 <tr><td>Day of, when done</td><td>Rest 5 min, garnish with fresh dill, serve</td></tr>
 </tbody></table>
 <h2>Portioning note</h2>
-<p>A 3 lb side feeds 7 comfortably as a second main (the meatballs are the headliner). Serve it in large flaked pieces — no need to slice it like a roast. The 4-year-old may prefer a small piece with the glaze scraped off or diluted with mashed potato; the mustard-honey is mild and sweet, but some kids are sensitive to mustard.</p>
+<p>A <span class="us-only">3 lb</span><span class="metric-only">1.4 kg</span> side feeds 7 comfortably as a second main (the meatballs are the headliner). Serve it in large flaked pieces — no need to slice it like a roast. The 4-year-old may prefer a small piece with the glaze scraped off or diluted with mashed potato; the mustard-honey is mild and sweet, but some kids are sensitive to mustard.</p>
 <h2>Ingredient sourcing notes</h2>
 <ul>
 <li><strong>Swedish mustard:</strong> Slottssennep and Skånsk senap are both sold at IKEA food halls in the US, and at Scandinavian specialty stores. Check the label for wheat-based additives. If unavailable, Dijon works fine — increase to 5 tablespoons total.</li>
