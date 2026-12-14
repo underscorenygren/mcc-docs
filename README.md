@@ -26,7 +26,7 @@ Top-level files (`state-fundamentals.html`, `agent-task-management.html`, etc.) 
 
 ## For agents
 
-This repo is self-contained for doc authoring. Clone it, read `CLAUDE.md` for conventions, and create or update HTML docs. All docs use a shared dark-theme stylesheet (`style.css`) — no build step needed.
+This repo is self-contained for doc authoring. Clone it, read `CLAUDE.md` for conventions, and create or update HTML docs. All docs use a shared dark-theme stylesheet (`style.css`). The only build step is `bin/build-all-pages.py`, which the deploy workflow runs to generate the "All pages" index at `/all/`.
 
 ```bash
 git clone https://github.com/underscorenygren/mcc-docs.git

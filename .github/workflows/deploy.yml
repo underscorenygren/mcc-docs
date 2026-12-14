@@ -19,6 +19,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the "All pages" index dates each page from git history
+      - name: Generate the "All pages" index (all/index.html)
+        run: python3 bin/build-all-pages.py --root . --out all/index.html --name "MCC Docs" --skip-noindex
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v4
         with:
