@@ -1,9 +1,5 @@
 [
-,
-  {"path":"reports/render.html?src=sowing-2026-12-06.json","title":"Sowing Report 2026-12-06","type":"sowing","date":"2026-12-06","datetime":"2026-12-06T22:23:42Z"},
-  {"path":"reports/render.html?src=status-2026-12-04.json","title":"Status Report 2026-12-04","type":"status","date":"2026-12-04","datetime":"2026-12-04T23:50:00Z"}  {"path":"reports/render.html?src=harvest-2026-12-04.json","title":"Harvest Report 2026-12-04","type":"harvest","date":"2026-12-04","datetime":"2026-12-05T00:16:00Z"},
-  {"path":"reports/render.html?src=thursday-instructions-2026-12-04.json","title":"Thursday Dec 4 Instructions — Collated","type":"instructions","date":"2026-12-04","datetime":"2026-12-06T00:22:28+00:00"},
-  {"path":"reports/render.html?src=traceability-2026-12-02.json","title":"Traceability Report 2026-12-02","type":"traceability","date":"2026-12-02","datetime":"2026-12-07T08:27:54Z"},
+  {"path":"reports/render.html?src=harvest-2026-12-04.json","title":"Harvest Report 2026-12-04","type":"harvest","date":"2026-12-04","datetime":"2026-12-05T00:16:00Z"},
   {"path":"reports/render.html?src=harvest-2026-12-05.json","title":"Harvest Report 2026-12-05","type":"harvest","date":"2026-12-05","datetime":"2026-12-05T16:27:11Z"},
   {"path":"reports/render.html?src=harvest-2026-12-06.json","title":"Harvest Report 2026-12-06","type":"harvest","date":"2026-12-06","datetime":"2026-12-06T22:27:24Z"},
   {"path":"reports/render.html?src=harvest-2026-12-12.json","title":"Harvest Report 2026-12-12","type":"harvest","date":"2026-12-12","datetime":"2026-12-13T17:52:23Z"},
