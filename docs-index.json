@@ -1,236 +1,236 @@
 [
   {
-    "path": "work-over-time-views.html",
-    "title": "Work Over Time: Simple Views for Tracked Work",
-    "date": "2026-12-13",
-    "topic": ""
-  },
-  {
-    "path": "expo-testing-evaluation.html",
-    "title": "Expo testing features vs. recent broken mobile builds \u2014 evaluation (2026-12-07)",
-    "date": "2026-12-08",
-    "topic": ""
-  },
-  {
-    "path": "claude-print-audit.html",
-    "title": "claude --print Audit",
-    "date": "2026-12-05",
-    "topic": ""
-  },
-  {
-    "path": "report-cycle-conventions.html",
-    "title": "Report Cycle Conventions \u2014 Sowing, Reaping, Harvest",
-    "date": "2026-12-04",
-    "topic": ""
-  },
-  {
-    "path": "cloudflare-access-service-token.html",
-    "title": "Cloudflare Access Service Token Setup",
-    "date": "2026-12-03",
-    "topic": ""
-  },
-  {
-    "path": "code-convention-linter.html",
-    "title": "Code Convention Linter \u2014 Node/TS Tooling Deep Dive",
-    "date": "2026-12-03",
-    "topic": ""
-  },
-  {
-    "path": "gpt-live-prompting.html",
-    "title": "GPT-Live Prompting Guidelines",
-    "date": "2026-12-03",
-    "topic": ""
-  },
-  {
-    "path": "low-cholesterol-eating.html",
-    "title": "Low Cholesterol Eating Guide",
-    "date": "2026-12-03",
-    "topic": ""
-  },
-  {
-    "path": "session-reports.html",
-    "title": "Session Reports \u2014 2026-12-03/04",
-    "date": "2026-12-03",
-    "topic": ""
-  },
-  {
-    "path": "spore-restructure.html",
-    "title": "Spore Data Restructure",
-    "date": "2026-12-03",
-    "topic": ""
-  },
-  {
-    "path": "mobile-auth-proxy.html",
-    "title": "Mobile Auth & Proxy Architecture",
-    "date": "2026-11-25",
-    "topic": "mobile"
-  },
-  {
-    "path": "pm-report-2026-11-22.html",
-    "title": "November 22 \u2014 Audio Fixes, Mobile Polish, Architecture Doc",
-    "date": "2026-11-22",
-    "topic": "pm-report"
-  },
-  {
-    "path": "message-classifier-design.html",
-    "title": "Message-to-Spore Classifier \u2014 Design Doc",
-    "date": "2026-11-18",
-    "topic": ""
-  },
-  {
-    "path": "taskmaster-sidecar-research.html",
-    "title": "Taskmaster Sidecar \u2014 Design Research",
-    "date": "2026-11-18",
-    "topic": "task"
-  },
-  {
-    "path": "collab-decisions.html",
-    "title": "Collaboration Design Decisions",
-    "date": "2026-11-17",
-    "topic": ""
-  },
-  {
-    "path": "jsonl-message-types.html",
-    "title": "JSONL Message Types \u2014 Claude Code Session Transcripts",
-    "date": "2026-11-17",
-    "topic": ""
-  },
-  {
     "path": "agent-modes-and-state.html",
     "title": "Agent Behavioral Modes & State Machines",
-    "date": "2026-11-15",
+    "date": "2026-12-14",
+    "topic": "agent"
+  },
+  {
+    "path": "agent-task-management.html",
+    "title": "Agent Task Management",
+    "date": "2026-12-14",
     "topic": "agent"
   },
   {
     "path": "agent-task-orchestration.html",
     "title": "Task Orchestration Research",
-    "date": "2026-11-15",
-    "topic": "agent"
-  },
-  {
-    "path": "terminology.html",
-    "title": "MCC Terminology",
-    "date": "2026-11-15",
-    "topic": ""
-  },
-  {
-    "path": "task-schema-research.html",
-    "title": "Task Schema Research",
-    "date": "2026-11-14",
-    "topic": "task"
-  },
-  {
-    "path": "taskmaster-design.html",
-    "title": "Taskmaster Design",
-    "date": "2026-11-12",
-    "topic": "task"
-  },
-  {
-    "path": "http-vs-websocket-pubsub.html",
-    "title": "HTTP vs WebSocket Pub/Sub \u2014 Architecture Analysis",
-    "date": "2026-11-10",
-    "topic": ""
-  },
-  {
-    "path": "nats-migration-analysis.html",
-    "title": "NATS Migration Analysis \u2014 Full Replacement Mapping",
-    "date": "2026-11-10",
-    "topic": ""
-  },
-  {
-    "path": "redis-streams-migration.html",
-    "title": "Redis Streams Migration \u2014 Chatbus Replacement Analysis",
-    "date": "2026-11-10",
-    "topic": ""
-  },
-  {
-    "path": "mtg-trk-prerelease.html",
-    "title": "MTG Star Trek (TRK) \u2014 Sealed Prerelease Guide",
-    "date": "2026-11-06",
-    "topic": ""
-  },
-  {
-    "path": "session-review-2026-11-06.html",
-    "title": "Session Review \u2014 2026-11-06",
-    "date": "2026-11-06",
-    "topic": "session-review"
-  },
-  {
-    "path": "agent-task-management.html",
-    "title": "Agent Task Management",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": "agent"
   },
   {
     "path": "blog-conventions.html",
     "title": "Blog & Doc Conventions",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": ""
   },
   {
     "path": "browser-testing-research.html",
     "title": "Browser Testing Without a Browser",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "claude-print-audit.html",
+    "title": "claude --print Audit",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "cloudflare-access-service-token.html",
+    "title": "Cloudflare Access Service Token Setup",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "code-convention-linter.html",
+    "title": "Code Convention Linter \u2014 Node/TS Tooling Deep Dive",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "collab-decisions.html",
+    "title": "Collaboration Design Decisions",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "expo-testing-evaluation.html",
+    "title": "Expo testing features vs. recent broken mobile builds \u2014 evaluation (2026-12-07)",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "gpt-live-prompting.html",
+    "title": "GPT-Live Prompting Guidelines",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "http-vs-websocket-pubsub.html",
+    "title": "HTTP vs WebSocket Pub/Sub \u2014 Architecture Analysis",
+    "date": "2026-12-14",
     "topic": ""
   },
   {
     "path": "ios-backgrounding.html",
     "title": "iOS Backgrounding & App Lifecycle",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "jsonl-message-types.html",
+    "title": "JSONL Message Types \u2014 Claude Code Session Transcripts",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "low-cholesterol-eating.html",
+    "title": "Low Cholesterol Eating Guide",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "message-classifier-design.html",
+    "title": "Message-to-Spore Classifier \u2014 Design Doc",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "mobile-auth-proxy.html",
+    "title": "Mobile Auth & Proxy Architecture",
+    "date": "2026-12-14",
+    "topic": "mobile"
+  },
+  {
+    "path": "mtg-trk-prerelease.html",
+    "title": "MTG Star Trek (TRK) \u2014 Sealed Prerelease Guide",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "nats-migration-analysis.html",
+    "title": "NATS Migration Analysis \u2014 Full Replacement Mapping",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "pm-report-2026-11-22.html",
+    "title": "November 22 \u2014 Audio Fixes, Mobile Polish, Architecture Doc",
+    "date": "2026-12-14",
+    "topic": "pm-report"
+  },
+  {
+    "path": "redis-streams-migration.html",
+    "title": "Redis Streams Migration \u2014 Chatbus Replacement Analysis",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "report-cycle-conventions.html",
+    "title": "Report Cycle Conventions \u2014 Sowing, Reaping, Harvest",
+    "date": "2026-12-14",
     "topic": ""
   },
   {
     "path": "rust-in-browser-research.html",
     "title": "Rust in the Browser \u2014 Research",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "session-reports.html",
+    "title": "Session Reports \u2014 2026-12-03/04",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "session-review-2026-11-06.html",
+    "title": "Session Review \u2014 2026-11-06",
+    "date": "2026-12-14",
+    "topic": "session-review"
+  },
+  {
+    "path": "spore-restructure.html",
+    "title": "Spore Data Restructure",
+    "date": "2026-12-14",
     "topic": ""
   },
   {
     "path": "state-fundamentals.html",
     "title": "State: Fundamentals",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "task-schema-research.html",
+    "title": "Task Schema Research",
+    "date": "2026-12-14",
+    "topic": "task"
+  },
+  {
+    "path": "taskmaster-design.html",
+    "title": "Taskmaster Design",
+    "date": "2026-12-14",
+    "topic": "task"
+  },
+  {
+    "path": "taskmaster-sidecar-research.html",
+    "title": "Taskmaster Sidecar \u2014 Design Research",
+    "date": "2026-12-14",
+    "topic": "task"
+  },
+  {
+    "path": "terminology.html",
+    "title": "MCC Terminology",
+    "date": "2026-12-14",
+    "topic": ""
+  },
+  {
+    "path": "work-over-time-views.html",
+    "title": "Work Over Time: Simple Views for Tracked Work",
+    "date": "2026-12-14",
     "topic": ""
   },
   {
     "path": "message/message-flow-visual.html",
     "title": "Message Flow: Scenarios",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": "message"
   },
   {
     "path": "message/message-mechanics-decisions.html",
     "title": "Message Mechanics: Reactions & Decisions",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": "message"
   },
   {
     "path": "message/message-mechanics.html",
     "title": "Message Mechanics",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": "message"
   },
   {
     "path": "game/intro.html",
     "title": "Game Project: Introduction",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": "game"
   },
   {
     "path": "game/lighthouse.html",
     "title": "Lighthouse Scene \u2014 SpriteLab Experiments",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": "game"
   },
   {
     "path": "game/playground.html",
     "title": "Scene Playground \u2014 Parallax Editor",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": "game"
   },
   {
     "path": "game/scene.html",
     "title": "Scene Iteration \u2014 DALL-E Backgrounds",
-    "date": "2026-11-05",
+    "date": "2026-12-14",
     "topic": "game"
   }
 ]
