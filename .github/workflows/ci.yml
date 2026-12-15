@@ -1,0 +1,20 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  all-pages-index:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Generate the "All pages" index
+        run: python3 bin/build-all-pages.py --root . --out all/index.html --name "MCC Docs" --skip-noindex
+      - name: Check the index was written
+        run: test -s all/index.html

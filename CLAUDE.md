@@ -4,12 +4,14 @@ Public documentation site. Static HTML hosted on GitHub Pages.
 
 ## Writing docs
 
-All docs are standalone HTML files that link to `style.css` for consistent styling. No build step, no framework.
+All docs are standalone HTML files that link to `style.css` for consistent styling. No framework. The only build step is the generated "All pages" index (see below).
 
 ### File structure
 
 ```
-index.html          # Landing page with card links to all docs
+index.html          # Curated landing page with card links
+all/index.html      # Generated on deploy, not committed: every page, by folder
+bin/build-all-pages.py  # The generator
 style.css           # Shared dark-theme stylesheet
 message/            # Message mechanics series
 stream/             # Stream library series
@@ -70,6 +72,14 @@ For docs in subdirectories, adjust the stylesheet path: `href="../../style.css"`
 </div>
 ```
 
+### The generated "All pages" index
+
+The deploy workflow runs `bin/build-all-pages.py` before uploading the site. It writes `all/index.html` (served at `/all/`), listing every HTML page with its title, path and last git change, grouped by folder. A new page appears there without any hand edit; the card on `index.html` is for curation only.
+
+- A page with `<meta name="robots" content="noindex">` is left out. Use that for pages published unlisted on purpose.
+- `all/` is gitignored. Preview locally: `python3 bin/build-all-pages.py --root . --out all/index.html --name "MCC Docs" --skip-noindex`
+- If the script fails, the deploy fails.
+
 ### Tag types
 
 - `<span class="tag series">Series</span>` — Part of a multi-doc series
@@ -101,4 +111,4 @@ for f in $(find . -name '*.html' -not -path './.git/*'); do python3 -c "from htm
 
 ## Deploy
 
-Push to `main`. GitHub Pages serves from the root of the `main` branch automatically.
+Push to `main`. `.github/workflows/deploy.yml` generates `all/index.html` and publishes the repo root to GitHub Pages.
