@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Ranking a padel group: options compared</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+  .scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .chart { display: block; width: 100%; max-width: 520px; height: auto; margin: 0.5rem 0 1rem; }
+  .chart text { font-family: inherit; }
+  .note { color: var(--text-muted); font-size: 0.85rem; }
+  .btn { background: var(--surface2); color: #fff; border: 1px solid var(--border); border-radius: 6px; padding: 0.55rem 0.9rem; font-size: 0.9rem; cursor: pointer; margin: 0 0.4rem 0.4rem 0; }
+  .btn.on { background: var(--link); color: #0f172a; border-color: var(--link); font-weight: 600; }
+  .chips .btn { padding: 0.3rem 0.6rem; font-size: 0.8rem; }
+  .round { font-size: 0.82rem; border-bottom: 1px solid var(--border); padding: 0.45rem 0; line-height: 1.5; }
+  .round .rn { color: var(--text-muted); font-weight: 600; margin-right: 0.3rem; }
+  .round .out { color: var(--text-muted); }
+  .round b { color: #fff; }
+  .cmp { font-size: 0.8rem; }
+  .cmp th, .cmp td { padding: 0.35rem 0.3rem; text-align: center; white-space: nowrap; }
+  .cmp th:first-child, .cmp td:first-child { text-align: left; }
+  .cmp th { font-size: 0.68rem; letter-spacing: 0; }
+  .cmp td.d0 { background: rgba(82,183,136,0.45); color: #fff; }
+  .cmp td.d1 { background: rgba(82,183,136,0.18); }
+  .cmp td.d3 { background: rgba(224,159,62,0.25); }
+  .cmp td.d4 { background: rgba(220,80,80,0.40); color: #fff; }
+  .cmp tr.rho td { font-weight: 700; color: #fff; border-top: 2px solid var(--border); }
+  .mini { font-size: 0.82rem; }
+  .mini th, .mini td { padding: 0.3rem 0.5rem; }
+  .sys { background: var(--surface); border-radius: 8px; padding: 1rem 1rem 0.6rem; margin: 1rem 0; }
+  .sys h3 { margin-top: 0; }
+  .sys summary { cursor: pointer; color: var(--link); font-size: 0.88rem; margin-bottom: 0.6rem; }
+  .pc { font-size: 0.88rem; padding-left: 1.2rem; }
+  .formula { background: var(--code-bg); border-radius: 6px; padding: 0.7rem 0.8rem; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; overflow-x: auto; white-space: pre-wrap; margin-bottom: 1rem; }
+  .stats { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 1rem 0; }
+  .stat { background: var(--surface); border-radius: 8px; padding: 0.7rem 0.8rem; }
+  .stat .k { color: var(--text-muted); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  .stat .v { color: #fff; font-weight: 700; font-size: 1rem; line-height: 1.3; }
+  .stat .s { color: var(--text-muted); font-size: 0.78rem; line-height: 1.35; }
+  @media (max-width: 480px) {
+    body { padding: 1.2rem 1rem 3rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+
+<nav style="margin-bottom: 1.5rem; font-size: 0.85rem;">
+  <a href="../index.html" style="color: #5dade2; text-decoration: none;">MCC Docs</a> / <span>Padel</span>
+</nav>
+
+<h1>Ranking a padel group: options compared</h1>
+<p class="subtitle">Five ways to rank individuals from doubles results, run on the same made-up season of ten players.</p>
+
+<h2>The problem</h2>
+<p>Padel is played two against two, but the group wants a ranking of <strong>individuals</strong>. Partners change every match, so a win may say more about who you were paired with than about you. And with ten people and limited court time, <strong>not everybody plays with or against everybody</strong>, so results have to be compared across people who never met.</p>
+
+<h2>A generated season</h2>
+<p>Ten invented players, each with a hidden "true skill" number the ranking systems never see. Eight rounds on two courts: eight play, two sit out, partners are reshuffled each round. Each match is one set to six games. All data on this page is simulated.</p>
+<p>
+  <button class="btn" id="newSeason">New season</button>
+  <button class="btn" id="resetSeason">Back to season 1</button>
+  <span class="note" id="seedLabel"></span>
+</p>
+<div id="matches"></div>
+<p class="note" id="coverage"></p>
+
+<h2>Which system finds the real order?</h2>
+<p>Rows are the players in their true order, best first. Each cell is the rank that system gave the player. Green means it is right or one place off; red means four or more places off. The bottom row is the rank correlation with true skill: 1.00 is a perfect match, 0 is random.</p>
+<div class="scroll"><table class="cmp" id="cmp"></table></div>
+<p class="note">One season of sixteen sets is a small sample, so luck moves things around. Press "New season" a few times to see how much.</p>
+
+<h3>Averaged over 300 seasons</h3>
+<p>The same comparison repeated on 300 different random seasons, so luck averages out. Longer bar means the system recovers the true order more reliably after only eight rounds.</p>
+<svg class="chart" id="avgChart" role="img" aria-label="Average rank correlation per system"></svg>
+<p class="note" id="avgNote"></p>
+
+<h2>The systems</h2>
+
+<div class="sys">
+  <h3>1. Win percentage</h3>
+  <p>Count your wins and divide by the matches you played. It is the baseline everyone understands.</p>
+  <p><strong>How you gain:</strong> win the match. The score does not matter.</p>
+  <ul class="pc">
+    <li><strong>For:</strong> nothing to explain, no arithmetic.</li>
+    <li><strong>Against:</strong> a 7–6 and a 6–0 count the same, so it wastes information. It ignores who your partner and opponents were: a few lucky pairings decide the table. Many ties in a short season.</li>
+  </ul>
+  <details><summary>This season's table</summary><div class="scroll" id="t-win"></div></details>
+</div>
+
+<div class="sys">
+  <h3>2. Americano points</h3>
+  <p>Every game (or point) your pair wins is added to your personal total, whoever your partner was. This is the usual format for social padel evenings: partners rotate, matches are short, and the individual total decides the winner. "Mexicano" scores the same way but pairs people by the current standings each round so matches stay even.</p>
+  <p><strong>How you gain:</strong> each game won is one point for you. For a season with absences, rank by points per match played instead of the total.</p>
+  <ul class="pc">
+    <li><strong>For:</strong> one column in a spreadsheet. Every game matters, including in a lost set. Many players already know it.</li>
+    <li><strong>Against:</strong> still blind to partners and opponents, so it only becomes fair when partners rotate evenly. A raw total rewards attendance, not skill.</li>
+  </ul>
+  <details><summary>This season's table</summary><div class="scroll" id="t-amer"></div></details>
+</div>
+
+<div class="sys">
+  <h3>3. Elo for doubles</h3>
+  <p>Everyone has a rating number. A pair's strength is the average of its two ratings; the rating difference between the pairs gives an expected result, and ratings move by how much the actual result beat or missed that expectation. Both partners move by the same amount.</p>
+  <div class="formula">team      = (rating A + rating B) / 2
+expected  = 1 / (1 + 10^((opp team - own team) / 400))
+change    = K x (result - expected)     result: 1 win, 0 loss</div>
+  <p><strong>How you gain:</strong> win. You gain more for beating a stronger pair and little for beating a weaker one; losing as the underdog costs little.</p>
+  <p><strong>Worked example (K = 32).</strong> A strong player (1150) with a weak one (850) meets two medium players (1000 and 1000). Both pairs average 1000, so expected is 0.5. The strong-plus-weak pair wins: change = 32 x (1 - 0.5) = 16. Both winners go up 16 and both losers go down 16. If instead a 1100-average pair beats a 900-average pair, expected is 0.76 and the winners gain only 8.</p>
+  <ul class="pc">
+    <li><strong>For:</strong> accounts for partner and opponents, so an uneven schedule matters much less. Works when people miss weeks. One formula, well known from chess.</li>
+    <li><strong>Against:</strong> needs a spreadsheet and matches entered in order. Counting only win or loss throws away the score, so it learns slowly: in the 300-season test it did no better than Americano points. Partners always move together, so it takes many different partners to tell two people apart.</li>
+  </ul>
+  <details><summary>This season's table</summary><div class="scroll" id="t-elo"></div></details>
+</div>
+
+<div class="sys">
+  <h3>4. Levelled rating (Elo on the score, with confidence)</h3>
+  <p>The same idea as Elo with two additions: the result is the share of games you won instead of just win or loss, and a new player's rating moves faster than an established one. Padel booking apps show something of this kind: a level on a scale up to about 7, with a reliability figure, where low reliability means the level swings more after each match. Their exact formulas are not published; this is a generic version.</p>
+  <div class="formula">result     = games won / games played     6-3: 0.67   7-6: 0.54
+change     = K x confidence x (result - expected)     K = 48
+confidence = 1.5 for your first 3 matches, 1.0 for the next 3, then 0.75
+level      = 3.5 + (rating - 1000) / 200</div>
+  <p><strong>How you gain:</strong> take a bigger share of the games than the rating difference predicts. A narrow loss to a stronger pair can raise your rating. Early matches count most.</p>
+  <ul class="pc">
+    <li><strong>For:</strong> uses every game, so it separates players faster than win/loss Elo. Newcomers reach a sensible level quickly. The 1 to 7 style number is familiar from apps.</li>
+    <li><strong>Against:</strong> more to explain. Harder to check by hand, so trust depends on whoever keeps the spreadsheet.</li>
+  </ul>
+  <details><summary>This season's table</summary><div class="scroll" id="t-level"></div></details>
+</div>
+
+<div class="sys">
+  <h3>5. Partner-adjusted plus/minus</h3>
+  <p>Start from everyone's average game difference per match (their "usual margin"). Then score each of your matches as: your game difference, minus half your partner's usual margin, plus half of the two opponents' usual margins added together. Your rating is the average of those match scores.</p>
+  <div class="formula">match score = game difference
+              - 0.5 x partner's usual margin
+              + 0.5 x (opponent 1 usual + opponent 2 usual)</div>
+  <p><strong>How you gain:</strong> win games by a bigger margin than your partner and opponents would predict. Winning 6&ndash;4 with a weak partner against strong opponents beats winning 6&ndash;2 with the best player against the weakest two.</p>
+  <ul class="pc">
+    <li><strong>For:</strong> uses every game and corrects for the schedule. Order of matches does not matter, and it works in a spreadsheet with two columns. Did best in the 300-season test.</li>
+    <li><strong>Against:</strong> a two-step calculation is harder to explain at the court than "games won". Everyone's number can shift a little when any result is added.</li>
+  </ul>
+  <details><summary>This season's table</summary><div class="scroll" id="t-pm"></div></details>
+</div>
+
+<div class="sys">
+  <h3>Not run here: TrueSkill and Glicko</h3>
+  <p>These keep two numbers per player, a rating and an uncertainty, and update both with probability maths; TrueSkill was designed for team games. They are the most accurate family and handle newcomers and long absences well. For a casual group of ten they are probably too complex: nobody can verify a result by hand.</p>
+</div>
+
+<h2>Elo over the season</h2>
+<p>Plain Elo (system 3), everyone starting at 1000. Tap a name to highlight a player.</p>
+<div class="chips" id="chips"></div>
+<svg class="chart" id="eloChart" role="img" aria-label="Elo rating per player after each round"></svg>
+
+<h2>Games won and lost</h2>
+<p>Total games over the season, sorted by game difference.</p>
+<svg class="chart" id="barChart" role="img" aria-label="Games won and lost per player"></svg>
+
+<h2>Who played with and against whom</h2>
+<p>How often each pair of players shared a side (first grid) and faced each other (second grid). Empty cells are pairs that never met that way.</p>
+<h3>Partnered</h3>
+<svg class="chart" id="heatP" role="img" aria-label="Partner counts"></svg>
+<h3>Faced</h3>
+<svg class="chart" id="heatF" role="img" aria-label="Opponent counts"></svg>
+
+<h2>Season stats</h2>
+<div class="stats" id="stats"></div>
+
+<h2>Recommendation</h2>
+<div class="callout green">
+  <p><strong>Keep it simple: Americano points per match.</strong> In the 300-season test it was as accurate as win/loss Elo and better than win percentage, and a group can run it from one sheet.</p>
+</div>
+<ol>
+  <li>Each match is one set to six games (or a fixed number of points, for example 24). Both partners score the games their pair won.</li>
+  <li>Ranking value = your total games won divided by matches played. Tie-break: game difference per match, then head-to-head.</li>
+  <li>Rotate partners on purpose: before each session, pair people who have partnered least. This is what makes the system fair, so it is a rule, not a nicety.</li>
+  <li>Absences cost nothing: the average only counts matches played.</li>
+  <li>Minimum to be ranked: 4 matches, or half of the matches the most active player has, whichever is higher. Below that, listed as "provisional".</li>
+  <li>Newcomers start with no points and become ranked at the minimum. A one-off substitute plays, the regulars' games count as normal, and the substitute is not ranked.</li>
+</ol>
+
+<div class="callout">
+  <p><strong>If you want it fairer: Elo on the share of games (system 4 without the level scale).</strong> It corrects for who you played with and against, and keeps working when partners cannot be rotated evenly, attendance is patchy, or the group plays for months.</p>
+</div>
+<ol>
+  <li>Everyone starts at 1000. A newcomer also starts at 1000, or at the current rating of the regular they are closest to if the group agrees.</li>
+  <li>Enter matches in the order played. Pair rating = average of the two. Expected = <code>1/(1+10^((opp-own)/400))</code>.</li>
+  <li>Result = games won divided by games played in the set (6&ndash;3 is 0.67 for the winners and 0.33 for the losers).</li>
+  <li>Change = K x (result - expected), with K = 48. Winners and losers move by the same amount in opposite directions. Example: two level pairs, 6&ndash;3: 48 x (0.67 - 0.50) = 8 points up for each winner, 8 down for each loser.</li>
+  <li>Newcomers: multiply their own change by 1.5 for their first 3 matches. Skip this rule if the group is stable.</li>
+  <li>Absences: the rating stays where it is. No decay.</li>
+  <li>Substitutes: a guest plays at 1000 (or the group average). The regulars' ratings update normally; the guest gets no rating.</li>
+  <li>Minimum to be ranked: 5 matches. Publish the table after each session with the change since last time.</li>
+</ol>
+<p class="note">Spreadsheet layout: one row per match with the four names, the score, the four ratings before the match (looked up from the previous rows), expected, result, and the four ratings after. Running both systems side by side for the first month costs nothing and shows whether they disagree. If the group only ever wants one table at the end of a season and not a running rating, the partner-adjusted plus/minus (system 5) is the alternative.</p>
+
+<h2>About this page</h2>
+<p class="note">All players, skills and results are generated in the browser from a fixed seed. Game outcomes are drawn from the difference in the pairs' average true skill, which is the same assumption Elo makes, so the simulation is somewhat kind to the rating systems. In it, partners are rotated fairly evenly, which is kind to the simple systems. With only six or seven sets per player, all five systems land close together and the differences between them are smaller than the luck in any one season. Real players also have good and bad partnerships, which none of these systems capture. Descriptions of Americano, Mexicano and app levels follow how organiser guides and app help pages commonly describe them; details vary by club and app.</p>
+
+<script>
+'use strict';
+var NAMES = ['Alma', 'Bruno', 'Carla', 'Dario', 'Elsa', 'Felix', 'Greta', 'Hugo', 'Ines', 'Jonas'];
+var N = NAMES.length;
+var ROUNDS = 8;
+var FIRST_SEED = 2026;
+var CFG = { K: 32, KL: 48 };
+
+function rng(seed) {
+  var a = seed >>> 0;
+  return function () {
+    a = (a + 0x6D2B79F5) | 0;
+    var t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+function shuffle(arr, r) {
+  for (var i = arr.length - 1; i > 0; i--) {
+    var j = Math.floor(r() * (i + 1));
+    var t = arr[i]; arr[i] = arr[j]; arr[j] = t;
+  }
+  return arr;
+}
+function grid() {
+  var g = [];
+  for (var i = 0; i < N; i++) { g.push(new Array(N).fill(0)); }
+  return g;
+}
+function playSet(pGame, r) {
+  var a = 0, b = 0;
+  while (true) {
+    if (r() < pGame) { a++; } else { b++; }
+    if (a === 7 || b === 7) { break; }
+    if ((a >= 6 || b >= 6) && Math.abs(a - b) >= 2) { break; }
+  }
+  return [a, b];
+}
+
+function makeSeason(seed) {
+  var r = rng(seed);
+  var skill = NAMES.map(function (_, i) { return Math.round(1250 + i * 500 / 9 + (r() - 0.5) * 60); });
+  shuffle(skill, r);
+  var sat = new Array(N).fill(0);
+  var partnered = grid(), faced = grid();
+  var rounds = [], matches = [];
+  for (var rd = 0; rd < ROUNDS; rd++) {
+    var order = NAMES.map(function (_, i) { return { i: i, k: sat[i] + r() * 1.5 }; });
+    order.sort(function (x, y) { return x.k - y.k; });
+    var out = [order[0].i, order[1].i].sort(function (x, y) { return x - y; });
+    out.forEach(function (i) { sat[i]++; });
+    var playing = order.slice(2).map(function (o) { return o.i; });
+    var best = null, bestCost = Infinity;
+    for (var t = 0; t < 60; t++) {
+      var p = shuffle(playing.slice(), r);
+      var cost = 0;
+      for (var c = 0; c < 2; c++) {
+        var q = p.slice(c * 4, c * 4 + 4);
+        cost += 10 * (partnered[q[0]][q[1]] * partnered[q[0]][q[1]] + partnered[q[2]][q[3]] * partnered[q[2]][q[3]]);
+        cost += faced[q[0]][q[2]] + faced[q[0]][q[3]] + faced[q[1]][q[2]] + faced[q[1]][q[3]];
+      }
+      if (cost < bestCost) { bestCost = cost; best = p; }
+    }
+    var round = { out: out, matches: [] };
+    for (var c2 = 0; c2 < 2; c2++) {
+      var m4 = best.slice(c2 * 4, c2 * 4 + 4);
+      var A = [m4[0], m4[1]], B = [m4[2], m4[3]];
+      var d = (skill[A[0]] + skill[A[1]]) / 2 - (skill[B[0]] + skill[B[1]]) / 2;
+      var sc = playSet(1 / (1 + Math.pow(10, -d / 500)), r);
+      var m = { round: rd, a: A, b: B, ga: sc[0], gb: sc[1], gap: d };
+      partnered[A[0]][A[1]]++; partnered[A[1]][A[0]]++; partnered[B[0]][B[1]]++; partnered[B[1]][B[0]]++;
+      A.forEach(function (x) { B.forEach(function (y) { faced[x][y]++; faced[y][x]++; }); });
+      round.matches.push(m); matches.push(m);
+    }
+    rounds.push(round);
+  }
+  return { seed: seed, skill: skill, rounds: rounds, matches: matches, sat: sat, partnered: partnered, faced: faced };
+}
+
+function tally(S) {
+  var st = NAMES.map(function () { return { mp: 0, w: 0, gf: 0, ga: 0 }; });
+  S.matches.forEach(function (m) {
+    m.a.forEach(function (i) { st[i].mp++; st[i].gf += m.ga; st[i].ga += m.gb; if (m.ga > m.gb) { st[i].w++; } });
+    m.b.forEach(function (i) { st[i].mp++; st[i].gf += m.gb; st[i].ga += m.ga; if (m.gb > m.ga) { st[i].w++; } });
+  });
+  return st;
+}
+
+function runElo(S, opt) {
+  var R = new Array(N).fill(1000), n = new Array(N).fill(0), hist = [R.slice()];
+  function conf(k) { return opt.conf ? (k < 3 ? 1.5 : (k < 6 ? 1 : 0.75)) : 1; }
+  S.rounds.forEach(function (round) {
+    round.matches.forEach(function (m) {
+      var ta = (R[m.a[0]] + R[m.a[1]]) / 2, tb = (R[m.b[0]] + R[m.b[1]]) / 2;
+      var ea = 1 / (1 + Math.pow(10, (tb - ta) / 400));
+      var result = opt.share ? m.ga / (m.ga + m.gb) : (m.ga > m.gb ? 1 : 0);
+      var d = opt.K * (result - ea);
+      m.a.forEach(function (i) { R[i] += d * conf(n[i]); });
+      m.b.forEach(function (i) { R[i] -= d * conf(n[i]); });
+      m.a.concat(m.b).forEach(function (i) { n[i]++; });
+    });
+    hist.push(R.slice());
+  });
+  return { R: R, hist: hist };
+}
+
+function plusMinus(S, gd) {
+  // one pass: own margin, minus half the partner's usual margin, plus half the opponents' usual margins
+  var sum = new Array(N).fill(0), cnt = new Array(N).fill(0);
+  function side(own, opp, diff) {
+    own.forEach(function (i, k) {
+      sum[i] += diff - 0.5 * gd[own[1 - k]] + 0.5 * (gd[opp[0]] + gd[opp[1]]);
+      cnt[i]++;
+    });
+  }
+  S.matches.forEach(function (m) {
+    side(m.a, m.b, m.ga - m.gb);
+    side(m.b, m.a, m.gb - m.ga);
+  });
+  return sum.map(function (v, i) { return cnt[i] ? v / cnt[i] : 0; });
+}
+
+function ranks(values) {
+  var idx = values.map(function (v, i) { return i; });
+  idx.sort(function (x, y) { return values[y] - values[x] || x - y; });
+  var rk = new Array(values.length);
+  idx.forEach(function (i, pos) { rk[i] = pos + 1; });
+  return rk;
+}
+function spearman(ra, rb) {
+  var s = 0;
+  for (var i = 0; i < ra.length; i++) { s += (ra[i] - rb[i]) * (ra[i] - rb[i]); }
+  var n = ra.length;
+  return 1 - 6 * s / (n * (n * n - 1));
+}
+
+function evaluate(S) {
+  var st = tally(S);
+  var gd = st.map(function (s) { return s.mp ? (s.gf - s.ga) / s.mp : 0; });
+  var elo = runElo(S, { K: CFG.K });
+  var lvl = runElo(S, { K: CFG.KL, share: true, conf: true });
+  var pm = plusMinus(S, gd);
+  var systems = [
+    { key: 'win', short: 'Win%', name: 'Win percentage',
+      values: st.map(function (s, i) { return (s.mp ? s.w / s.mp : 0) + gd[i] * 1e-4; }),
+      show: st.map(function (s) { return Math.round(100 * s.w / Math.max(1, s.mp)) + '% (' + s.w + '/' + s.mp + ')'; }) },
+    { key: 'amer', short: 'Amer.', name: 'Americano points',
+      values: st.map(function (s, i) { return (s.mp ? s.gf / s.mp : 0) + gd[i] * 1e-4; }),
+      show: st.map(function (s) { return (s.gf / Math.max(1, s.mp)).toFixed(2) + ' per match (' + s.gf + ' total)'; }) },
+    { key: 'elo', short: 'Elo', name: 'Elo for doubles',
+      values: elo.R, show: elo.R.map(function (v) { return String(Math.round(v)); }) },
+    { key: 'level', short: 'Level', name: 'Levelled rating',
+      values: lvl.R, show: lvl.R.map(function (v) { return (3.5 + (v - 1000) / 200).toFixed(2); }) },
+    { key: 'pm', short: '+/-', name: 'Partner-adjusted plus/minus',
+      values: pm, show: pm.map(function (v) { return (v >= 0 ? '+' : '') + v.toFixed(2); }) }
+  ];
+  var trueRank = ranks(S.skill);
+  systems.forEach(function (sys) {
+    sys.rank = ranks(sys.values);
+    sys.rho = spearman(sys.rank, trueRank);
+  });
+  return { st: st, systems: systems, trueRank: trueRank, eloHist: elo.hist };
+}
+
+function averageRho(count) {
+  var sums = null;
+  for (var s = 1; s <= count; s++) {
+    var ev = evaluate(makeSeason(100000 + s));
+    if (!sums) { sums = ev.systems.map(function () { return 0; }); }
+    ev.systems.forEach(function (sys, i) { sums[i] += sys.rho / count; });
+  }
+  return sums;
+}
+
+if (typeof module !== 'undefined') {
+  module.exports = { makeSeason: makeSeason, evaluate: evaluate, averageRho: averageRho, CFG: CFG, runElo: runElo, ranks: ranks, spearman: spearman, NAMES: NAMES };
+}
+
+/* ---------- rendering ---------- */
+if (typeof document !== 'undefined') { (function () {
+  var C = { text: '#e2e8f0', muted: '#94a3b8', grid: '#334155', dim: '#56657a', hi: '#5dade2', won: '#52b788', lost: '#e09f3e', partner: '139,92,246', faced: '15,155,142' };
+  var selected = null;
+  var current = null;
+
+  function $(id) { return document.getElementById(id); }
+  function pair(p) { return NAMES[p[0]] + '/' + NAMES[p[1]]; }
+  function svg(id, w, h, body) {
+    var el = $(id);
+    el.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    el.innerHTML = body;
+  }
+  function txt(x, y, s, o) {
+    o = o || {};
+    return '<text x="' + x.toFixed(1) + '" y="' + y.toFixed(1) + '" font-size="' + (o.size || 10) + '" fill="' + (o.fill || C.muted) + '" text-anchor="' + (o.anchor || 'start') + '"' + (o.bold ? ' font-weight="700"' : '') + '>' + s + '</text>';
+  }
+
+  function renderMatches(S) {
+    var html = '';
+    S.rounds.forEach(function (round, i) {
+      var parts = round.matches.map(function (m) {
+        var a = pair(m.a), b = pair(m.b);
+        if (m.ga > m.gb) { a = '<b>' + a + '</b>'; } else { b = '<b>' + b + '</b>'; }
+        return a + ' ' + m.ga + '&ndash;' + m.gb + ' ' + b;
+      });
+      html += '<div class="round"><span class="rn">R' + (i + 1) + '</span>' + parts.join('<br><span class="rn">&nbsp;&nbsp;&nbsp;</span>') +
+        '<br><span class="rn">&nbsp;&nbsp;&nbsp;</span><span class="out">sat out: ' + NAMES[round.out[0]] + ', ' + NAMES[round.out[1]] + '</span></div>';
+    });
+    $('matches').innerHTML = html;
+    var p = 0, f = 0;
+    for (var i = 0; i < N; i++) { for (var j = i + 1; j < N; j++) { if (S.partnered[i][j]) { p++; } if (S.faced[i][j]) { f++; } } }
+    $('coverage').textContent = 'Of the 45 possible pairs of players, ' + p + ' were partners at least once and ' + f + ' faced each other at least once.';
+    $('seedLabel').textContent = S.seed === FIRST_SEED ? 'Season 1' : 'Random season #' + S.seed;
+  }
+
+  function renderCompare(S, ev) {
+    var order = NAMES.map(function (_, i) { return i; }).sort(function (x, y) { return ev.trueRank[x] - ev.trueRank[y]; });
+    var h = '<tr><th>Player</th><th>True skill</th>' + ev.systems.map(function (s) { return '<th>' + s.short + '</th>'; }).join('') + '</tr>';
+    order.forEach(function (i) {
+      h += '<tr><td>' + ev.trueRank[i] + '. ' + NAMES[i] + '</td><td>' + S.skill[i] + '</td>';
+      ev.systems.forEach(function (s) {
+        var d = Math.abs(s.rank[i] - ev.trueRank[i]);
+        var cls = d === 0 ? 'd0' : (d === 1 ? 'd1' : (d >= 4 ? 'd4' : (d === 3 ? 'd3' : '')));
+        h += '<td class="' + cls + '">' + s.rank[i] + '</td>';
+      });
+      h += '</tr>';
+    });
+    h += '<tr class="rho"><td>Correlation</td><td></td>' + ev.systems.map(function (s) { return '<td>' + s.rho.toFixed(2) + '</td>'; }).join('') + '</tr>';
+    $('cmp').innerHTML = h;
+  }
+
+  function renderSystemTables(ev) {
+    ev.systems.forEach(function (s) {
+      var order = NAMES.map(function (_, i) { return i; }).sort(function (x, y) { return s.rank[x] - s.rank[y]; });
+      var h = '<table class="mini"><tr><th>#</th><th>Player</th><th>Value</th><th>True</th></tr>';
+      order.forEach(function (i) {
+        h += '<tr><td>' + s.rank[i] + '</td><td>' + NAMES[i] + '</td><td>' + s.show[i] + '</td><td>' + ev.trueRank[i] + '</td></tr>';
+      });
+      $('t-' + s.key).innerHTML = h + '</table>';
+    });
+  }
+
+  function renderAvg(ev, avg) {
+    var W = 340, rowH = 26, left = 112, right = 36, H = avg.length * rowH + 6;
+    var body = '';
+    var best = Math.max.apply(null, avg);
+    avg.forEach(function (v, i) {
+      var y = 4 + i * rowH;
+      var w = Math.max(0, v) * (W - left - right);
+      body += txt(left - 6, y + 14, ev.systems[i].name.replace('Partner-adjusted ', '').replace(' for doubles', ''), { anchor: 'end', fill: C.text });
+      body += '<rect x="' + left + '" y="' + y + '" width="' + w.toFixed(1) + '" height="18" rx="3" fill="' + (v === best ? C.hi : C.dim) + '"/>';
+      body += txt(left + w + 5, y + 14, v.toFixed(2), { fill: C.text, bold: v === best });
+    });
+    svg('avgChart', W, H, body);
+    var order = avg.map(function (_, i) { return i; }).sort(function (x, y) { return avg[y] - avg[x]; });
+    $('avgNote').textContent = 'Most reliable here: ' + ev.systems[order[0]].name + ' (' + avg[order[0]].toFixed(2) + '), then ' + ev.systems[order[1]].name + ' (' + avg[order[1]].toFixed(2) + '). Least: ' + ev.systems[order[4]].name + ' (' + avg[order[4]].toFixed(2) + ').';
+  }
+
+  function renderChips(ev) {
+    var h = '';
+    NAMES.forEach(function (nm, i) {
+      h += '<button class="btn' + (i === selected ? ' on' : '') + '" data-i="' + i + '">' + nm + '</button>';
+    });
+    $('chips').innerHTML = h;
+  }
+
+  function renderElo(ev) {
+    var W = 340, H = 250, L = 34, Rm = 64, T = 10, B = 24;
+    var hist = ev.eloHist, lo = Infinity, hi = -Infinity;
+    hist.forEach(function (row) { row.forEach(function (v) { lo = Math.min(lo, v); hi = Math.max(hi, v); }); });
+    lo = Math.floor((lo - 5) / 20) * 20; hi = Math.ceil((hi + 5) / 20) * 20;
+    function X(r) { return L + r * (W - L - Rm) / (hist.length - 1); }
+    function Y(v) { return T + (hi - v) * (H - T - B) / (hi - lo); }
+    var body = '';
+    var step = (hi - lo) > 120 ? 40 : 20;
+    for (var v = lo; v <= hi; v += step) {
+      body += '<line x1="' + L + '" x2="' + (W - Rm) + '" y1="' + Y(v).toFixed(1) + '" y2="' + Y(v).toFixed(1) + '" stroke="' + (v === 1000 ? C.dim : C.grid) + '" stroke-width="' + (v === 1000 ? 1 : 0.5) + '"/>';
+      body += txt(L - 5, Y(v) + 3, String(v), { anchor: 'end', size: 9 });
+    }
+    for (var r = 0; r < hist.length; r++) {
+      body += txt(X(r), H - 8, r === 0 ? 'start' : 'R' + r, { anchor: 'middle', size: 9 });
+    }
+    function line(i, on) {
+      var d = hist.map(function (row, r2) { return (r2 ? 'L' : 'M') + X(r2).toFixed(1) + ' ' + Y(row[i]).toFixed(1); }).join(' ');
+      return '<path d="' + d + '" fill="none" stroke="' + (on ? C.hi : C.dim) + '" stroke-width="' + (on ? 2.5 : 1) + '" stroke-linejoin="round" stroke-linecap="round"/>';
+    }
+    NAMES.forEach(function (_, i) { if (i !== selected) { body += line(i, false); } });
+    body += line(selected, true);
+    hist.forEach(function (row, r3) {
+      body += '<circle cx="' + X(r3).toFixed(1) + '" cy="' + Y(row[selected]).toFixed(1) + '" r="2.5" fill="' + C.hi + '"/>';
+    });
+    // end labels, nudged apart
+    var last = hist[hist.length - 1];
+    var lab = NAMES.map(function (_, i) { return { i: i, y: Y(last[i]) + 3 }; }).sort(function (a, b) { return a.y - b.y; });
+    for (var k = 1; k < lab.length; k++) { if (lab[k].y - lab[k - 1].y < 10) { lab[k].y = lab[k - 1].y + 10; } }
+    var over = lab[lab.length - 1].y - (H - B + 4);
+    if (over > 0) {
+      lab[lab.length - 1].y -= over;
+      for (var k2 = lab.length - 2; k2 >= 0; k2--) { if (lab[k2 + 1].y - lab[k2].y < 10) { lab[k2].y = lab[k2 + 1].y - 10; } }
+    }
+    lab.forEach(function (l) {
+      var on = l.i === selected;
+      body += txt(W - Rm + 5, l.y, NAMES[l.i] + (on ? ' ' + Math.round(last[l.i]) : ''), { size: 9, fill: on ? '#fff' : C.muted, bold: on });
+    });
+    svg('eloChart', W, H, body);
+  }
+
+  function renderBars(ev) {
+    var W = 340, rowH = 22, T = 18, H = T + N * rowH + 4, left = 44, mid = 190, pad = 22;
+    var order = NAMES.map(function (_, i) { return i; }).sort(function (x, y) {
+      return (ev.st[y].gf - ev.st[y].ga) - (ev.st[x].gf - ev.st[x].ga);
+    });
+    var max = 1;
+    ev.st.forEach(function (s) { max = Math.max(max, s.gf, s.ga); });
+    var sl = (mid - left - pad) / max, sr = (W - mid - pad) / max;
+    var body = txt(mid - 4, 11, 'games lost', { anchor: 'end', fill: C.lost, size: 9 }) + txt(mid + 4, 11, 'games won', { fill: C.won, size: 9 });
+    order.forEach(function (i, row) {
+      var s = ev.st[i], y = T + row * rowH;
+      body += txt(0, y + 13, NAMES[i], { fill: C.text });
+      body += '<rect x="' + (mid - 1 - s.ga * sl).toFixed(1) + '" y="' + y + '" width="' + (s.ga * sl).toFixed(1) + '" height="16" rx="2" fill="' + C.lost + '"/>';
+      body += '<rect x="' + (mid + 1) + '" y="' + y + '" width="' + (s.gf * sr).toFixed(1) + '" height="16" rx="2" fill="' + C.won + '"/>';
+      body += txt(mid - 4 - s.ga * sl, y + 12, String(s.ga), { anchor: 'end', size: 9 });
+      body += txt(mid + 4 + s.gf * sr, y + 12, String(s.gf), { size: 9 });
+    });
+    svg('barChart', W, H, body);
+  }
+
+  function renderHeat(id, M, rgb) {
+    var W = 340, left = 44, top = 18, cell = 29, H = top + N * cell + 2;
+    var max = 1, i, j;
+    for (i = 0; i < N; i++) { for (j = 0; j < N; j++) { max = Math.max(max, M[i][j]); } }
+    var body = '';
+    for (j = 0; j < N; j++) { body += txt(left + j * cell + cell / 2, 12, NAMES[j].slice(0, 2), { anchor: 'middle', size: 9 }); }
+    for (i = 0; i < N; i++) {
+      body += txt(0, top + i * cell + cell / 2 + 3, NAMES[i], { fill: C.text });
+      for (j = 0; j < N; j++) {
+        var x = left + j * cell, y = top + i * cell, v = M[i][j];
+        var fill = i === j ? '#0b1220' : (v ? 'rgba(' + rgb + ',' + (0.25 + 0.75 * v / max).toFixed(2) + ')' : '#1e293b');
+        body += '<rect x="' + (x + 1) + '" y="' + (y + 1) + '" width="' + (cell - 2) + '" height="' + (cell - 2) + '" rx="3" fill="' + fill + '"/>';
+        if (v && i !== j) { body += txt(x + cell / 2, y + cell / 2 + 4, String(v), { anchor: 'middle', fill: '#fff', size: 11 }); }
+      }
+    }
+    svg(id, W, H, body);
+  }
+
+  function renderStats(S, ev) {
+    var cards = [];
+    function card(k, v, s) { cards.push('<div class="stat"><div class="k">' + k + '</div><div class="v">' + v + '</div><div class="s">' + s + '</div></div>'); }
+    // best partnership
+    var pairs = {};
+    S.matches.forEach(function (m) {
+      [[m.a, m.ga - m.gb], [m.b, m.gb - m.ga]].forEach(function (e) {
+        var key = Math.min(e[0][0], e[0][1]) + '-' + Math.max(e[0][0], e[0][1]);
+        if (!pairs[key]) { pairs[key] = { p: e[0], diff: 0, n: 0, w: 0 }; }
+        pairs[key].diff += e[1]; pairs[key].n++; if (e[1] > 0) { pairs[key].w++; }
+      });
+    });
+    var bp = null;
+    Object.keys(pairs).forEach(function (k) { if (!bp || pairs[k].diff > bp.diff) { bp = pairs[k]; } });
+    card('Best partnership', pair(bp.p).replace('/', ' + '), '+' + bp.diff + ' games in ' + bp.n + (bp.n === 1 ? ' set' : ' sets') + ' together');
+    // biggest upset
+    var up = null;
+    S.matches.forEach(function (m) {
+      var g = m.ga > m.gb ? m.gap : -m.gap;
+      if (g < 0 && (!up || g < up.g)) { up = { m: m, g: g }; }
+    });
+    if (up) {
+      var aw = up.m.ga > up.m.gb;
+      card('Biggest upset', pair(aw ? up.m.a : up.m.b).replace('/', ' + '), 'beat ' + pair(aw ? up.m.b : up.m.a).replace('/', ' + ') + ' ' + Math.max(up.m.ga, up.m.gb) + '&ndash;' + Math.min(up.m.ga, up.m.gb) + ' in round ' + (up.m.round + 1) + ', ' + Math.round(-up.g) + ' skill points weaker on paper');
+    } else {
+      card('Biggest upset', 'None', 'the stronger pair on paper won every set');
+    }
+    // most improved (Elo, second half)
+    var h = ev.eloHist, half = Math.floor(ROUNDS / 2), mi = 0;
+    NAMES.forEach(function (_, i) { if (h[ROUNDS][i] - h[half][i] > h[ROUNDS][mi] - h[half][mi]) { mi = i; } });
+    card('Most improved', NAMES[mi], '+' + Math.round(h[ROUNDS][mi] - h[half][mi]) + ' Elo in rounds ' + (half + 1) + ' to ' + ROUNDS);
+    // sat out most
+    var mx = Math.max.apply(null, S.sat);
+    var who = NAMES.filter(function (_, i) { return S.sat[i] === mx; });
+    card('Sat out most', who.join(', '), mx + ' of ' + ROUNDS + ' rounds');
+    // biggest win
+    var bw = S.matches[0];
+    S.matches.forEach(function (m) { if (Math.abs(m.ga - m.gb) > Math.abs(bw.ga - bw.gb)) { bw = m; } });
+    var bwa = bw.ga > bw.gb;
+    card('Clearest set', Math.max(bw.ga, bw.gb) + '&ndash;' + Math.min(bw.ga, bw.gb), pair(bwa ? bw.a : bw.b).replace('/', ' + ') + ' over ' + pair(bwa ? bw.b : bw.a).replace('/', ' + ') + ', round ' + (bw.round + 1));
+    // luckiest draw: partners' average true skill
+    var ps = new Array(N).fill(0), pc = new Array(N).fill(0);
+    S.matches.forEach(function (m) {
+      [m.a, m.b].forEach(function (t) { ps[t[0]] += S.skill[t[1]]; pc[t[0]]++; ps[t[1]] += S.skill[t[0]]; pc[t[1]]++; });
+    });
+    var lk = 0;
+    NAMES.forEach(function (_, i) { if (ps[i] / pc[i] > ps[lk] / pc[lk]) { lk = i; } });
+    card('Luckiest partner draw', NAMES[lk], 'partners averaged ' + Math.round(ps[lk] / pc[lk]) + ' true skill (group average ' + Math.round(S.skill.reduce(function (a, b) { return a + b; }, 0) / N) + ')');
+    $('stats').innerHTML = cards.join('');
+  }
+
+  var avg = averageRho(300);
+
+  function show(seed) {
+    var S = makeSeason(seed), ev = evaluate(S);
+    current = ev;
+    var eloSys = ev.systems[2];
+    selected = eloSys.rank.indexOf(1);
+    renderMatches(S);
+    renderCompare(S, ev);
+    renderSystemTables(ev);
+    renderAvg(ev, avg);
+    renderChips(ev);
+    renderElo(ev);
+    renderBars(ev);
+    renderHeat('heatP', S.partnered, C.partner);
+    renderHeat('heatF', S.faced, C.faced);
+    renderStats(S, ev);
+    console.log('padel ranking: rendered season seed ' + seed);
+  }
+
+  $('newSeason').addEventListener('click', function () { show(1 + Math.floor(Math.random() * 99999)); });
+  $('resetSeason').addEventListener('click', function () { show(FIRST_SEED); });
+  $('chips').addEventListener('click', function (e) {
+    var i = e.target.getAttribute('data-i');
+    if (i === null) { return; }
+    selected = Number(i);
+    renderChips(current);
+    renderElo(current);
+  });
+  show(FIRST_SEED);
+})(); }
+</script>
+
+<!-- published: PENDING -->
+</body>
+</html>
