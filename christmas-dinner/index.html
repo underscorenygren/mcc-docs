@@ -25,6 +25,8 @@
   html.metric .metric-only { display: inline; }
   html.metric .us-only { display: none; }
   .links { font-size: 0.88rem; margin: 0.1rem 0; }
+  .guestmenu ul { list-style: none; padding: 0; margin: 0.2rem 0 0.8rem; }
+  .guestmenu li { margin: 0.25rem 0; }
   .lead, .pantry { font-size: 0.88rem; margin: 0.2rem 0; }
   .lead { opacity: 0.7; }
   @media print {
@@ -73,11 +75,42 @@
 <h1>Christmas Dinner, 2026-12-24</h1>
 <p class="subtitle">7 people (6 adults, one 4-year-old)</p>
 <p class="screen-only">Units: <span class="us-only">American</span><span class="metric-only">metric</span> · <a id="units-toggle" href="?units=metric">Switch to metric</a></p>
-<p class="screen-only"><a href="#shopping">Buy list</a> · <a href="#book">Recipe book</a> · <a href="#menu-start">Menu</a></p>
-<p class="screen-only">To print: <a href="recipes.html">Recipes, one per page, with a plan for the day</a> · <a href="shopping.html">Shopping list</a></p>
+<p class="screen-only"><a href="#guest-menu">Menu</a> · Kitchen: <a href="#shopping">buy list</a> · <a href="#book">ingredients by dish</a> · <a href="#menu-start">dish notes</a></p>
+<p class="screen-only">To print: <a href="recipes.html">Guest menu, kitchen prep, the plan for the day and the recipes, one per page</a> · <a href="shopping.html">Shopping list</a></p>
 <p class="screen-only">Reference recipes for each dish: <a href="recipes.html#appendix">appendix of the print recipes</a> · <a href="sources.html">sources and what changed</a></p>
 
-<h2 id="shopping">Buy list</h2>
+<h2 id="guest-menu">Menu</h2>
+<div class="guestmenu">
+<h3>Cold table</h3><ul>
+<li><strong>Pickled herring</strong> <em>Two kinds, with onion and dill</em></li>
+<li><strong>Smoked salmon</strong> <em>Thinly sliced, with lemon</em></li>
+<li><strong>Egg halves with shrimp</strong> <em>Hard-boiled eggs with mayonnaise, small shrimp and dill</em></li>
+<li><strong>Toasted bread and cheese</strong> <em>Warm toast with Jarlsberg</em></li>
+</ul>
+<h3>Mains</h3><ul>
+<li><strong>Swedish meatballs</strong> <em>With cream gravy and lingonberry preserve</em></li>
+<li><strong>Baked salmon</strong> <em>Glazed with Swedish mustard, honey and dill, with lemon and capers</em></li>
+</ul>
+<h3>Sides</h3><ul>
+<li><strong>Jansson's Temptation</strong> <em>Potato gratin with onion, cream and anchovy</em></li>
+<li><strong>Mashed potatoes</strong> <em>With butter and cream</em></li>
+<li><strong>Brown cabbage (brunkål)</strong> <em>White cabbage browned with sugar and slowly braised</em></li>
+<li><strong>Roasted Brussels sprouts</strong> <em>Roasted until crisp at the edges</em></li>
+<li><strong>Christmas kale salad</strong> <em>With orange, pomegranate and hazelnuts</em></li>
+</ul>
+<h3>Dessert</h3><ul>
+<li><strong>Fruit salad (fruktsallad)</strong> <em>Orange, pear and banana in orange juice</em></li>
+<li><strong>Swedish sweets</strong></li>
+</ul>
+<h3>To drink</h3><ul>
+<li><strong>Glögg</strong> <em>Warm mulled wine</em></li>
+</ul>
+</div>
+
+<h2 id="kitchen">Kitchen</h2>
+<p>Everything below is for the kitchen. Prep and set-up and the plan for the day are pages 2 and 3 of the <a href="recipes.html">print recipes</a>.</p>
+
+<h2 id="shopping">Kitchen: buy list</h2>
 <table class="buy all"><thead><tr><th>Item</th><th>Amount</th><th>Note</th><th>For</th></tr></thead><tbody>
 <tr class="sub"><td colspan="4">Fish and meat</td></tr>
 <tr><td>Fresh salmon, one whole side, skin-on</td><td>about <span class="us-only">3 lb</span><span class="metric-only">1.4 kg</span></td><td>In one piece, pin-boned</td><td><a href="#dish-baked-salmon-with-mustard-honey-glaze">Baked salmon</a></td></tr>
@@ -136,7 +169,7 @@
 <tr><td>Swedish sweets</td><td>a selection</td><td></td><td></td></tr>
 </tbody></table>
 
-<h2 id="book">Recipe book: ingredients by dish</h2>
+<h2 id="book">Kitchen: ingredients by dish</h2>
 <p>What each dish needs. An item used by two dishes is listed under both, so these amounts add up to the buy list above.</p>
 <section class="recipe" id="dish-cold-fish-plate"><h3>Cold fish plate</h3>
 <p class="links"><a href="recipes.html#fish-plate">Recipe (print page)</a> · <a href="sources.html#fish-plate">Sources</a></p>
@@ -275,7 +308,7 @@
 
 <div id="menu-start"></div>
 <p>7 people (6 adults, one 4-year-old).</p>
-<h2>On the menu</h2>
+<h2>Kitchen: dish notes</h2>
 <h3>Appetizers (the cold table)</h3>
 <div class="card dish">
 <div class="title">Pickled herring, 2 kinds</div>
@@ -428,6 +461,6 @@
 </dl>
 </div>
 
-<!-- published: v22 @ 2026-12-21T20:56:57Z -->
+<!-- published: v23 @ 2026-12-21T20:59:59Z -->
 </body>
 </html>

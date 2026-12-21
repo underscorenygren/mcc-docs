@@ -67,10 +67,21 @@
   .tight .sub { font-size: 12.5pt; margin-bottom: 0.3em; }
   .step .num { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15pt; line-height: 1.15; }
   .cont { display: none; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 16pt; }
-  .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5in; font-size: 11.5pt; }
-  .glance h4 { margin-top: 0.4em; }
-  .glance ul { margin: 0; padding: 0; list-style: none; }
-  .glance li span { font-size: 9.5pt; font-style: italic; }
+  .guest { text-align: center; line-height: 1.2; }
+  .guest figure.draw { width: 1.75in; height: 1.75in; margin: 0 auto 0.08in; }
+  .guest h1 { font-size: 30pt; }
+  .guest .sub { margin-bottom: 0.2em; font-size: 13pt; }
+  .guest .course { font-size: 10pt; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin: 1.05em 0 0.3em; }
+  .guest .dish { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 12.5pt; margin: 0.3em 0 0; }
+  .guest .desc { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 10pt; margin: 0; }
+  .guest .last { display: grid; grid-template-columns: 1fr 1fr; }
+  .kicker { font-size: 10.5pt; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 0.1em; }
+  .kitchen ul.conf { font-size: 9.5pt; line-height: 1.22; }
+  .kitchen ul.conf li { margin: 0.12em 0; }
+  .kitchen h3 { margin-top: 0.5em; }
+  .kitchen table.time { font-size: 9.5pt; }
+  .kitchen table.time td { padding-top: 0.1em; padding-bottom: 0.1em; }
+  table.stations td.t { width: 1.1in; white-space: normal; }
   table.time { font-size: 10.5pt; line-height: 1.25; }
   table.time td { border-bottom: 0.5pt solid #999; padding: 0.17em 0.5em 0.17em 0; }
   table.time th { font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; padding-right: 0.5em; }
@@ -112,49 +123,35 @@
 
 <p class="bar"><button type="button" onclick="window.print()">Print</button> <a href="index.html">Menu and buy list</a> · <a href="shopping.html">Shopping list</a> · <a href="sources.html">Sources</a> · Prints black on white, Letter or A4. One recipe per page (Jansson's in two versions), plan for the day first, reference recipes in the appendix.</p>
 
-<article class="sheet" id="cover">
-<div class="head">
-<div>
-<h1>Christmas Dinner</h1>
-<p class="sub">December 24, 2026 · 7 people (6 adults, one 4-year-old)</p>
-</div>
+<article class="sheet guest" id="menu">
 <figure class="draw"><img src="img/line/cover.png" alt="" onerror="this.parentNode.remove()"></figure>
-</div>
-<h3>The menu</h3>
-<div class="glance">
-<div><h4>Cold table</h4><ul>
-<li>Pickled herring and smoked salmon <span>bought</span></li>
-<li>Egg halves with mayo and shrimp <span>make</span></li>
-<li>Toasted bread and cheese <span>bought, toast</span></li>
-</ul></div>
-<div><h4>Mains</h4><ul>
-<li>Meatballs with gravy and lingonberry <span>make</span></li>
-<li>Baked salmon, mustard-honey glaze <span>make</span></li>
-</ul></div>
-<div><h4>Sides</h4><ul>
-<li>Jansson's Temptation <span>make, one of two versions</span></li>
-<li>Mashed potatoes <span>make</span></li>
-<li>Brown cabbage <span>make</span></li>
-<li>Roasted Brussels sprouts <span>make</span></li>
-<li>Christmas kale salad <span>make</span></li>
-</ul></div>
-<div><h4>Dessert and drinks</h4><ul>
-<li>Cut fruit bowl <span>make</span></li>
-<li>Swedish sweets <span>bought</span></li>
-<li>Glögg (mulled wine) <span>bought</span></li>
-</ul></div>
-</div>
+<h1>Christmas Dinner</h1>
+<p class="sub">December 24, 2026</p>
+<p class="course">Cold table</p><p class="dish">Pickled herring</p><p class="desc">Two kinds, with onion and dill</p><p class="dish">Smoked salmon</p><p class="desc">Thinly sliced, with lemon</p><p class="dish">Egg halves with shrimp</p><p class="desc">Hard-boiled eggs with mayonnaise, small shrimp and dill</p><p class="dish">Toasted bread and cheese</p><p class="desc">Warm toast with Jarlsberg</p>
+<p class="course">Mains</p><p class="dish">Swedish meatballs</p><p class="desc">With cream gravy and lingonberry preserve</p><p class="dish">Baked salmon</p><p class="desc">Glazed with Swedish mustard, honey and dill, with lemon and capers</p>
+<p class="course">Sides</p><p class="dish">Jansson's Temptation</p><p class="desc">Potato gratin with onion, cream and anchovy</p><p class="dish">Mashed potatoes</p><p class="desc">With butter and cream</p><p class="dish">Brown cabbage (brunkål)</p><p class="desc">White cabbage browned with sugar and slowly braised</p><p class="dish">Roasted Brussels sprouts</p><p class="desc">Roasted until crisp at the edges</p><p class="dish">Christmas kale salad</p><p class="desc">With orange, pomegranate and hazelnuts</p>
+<div class="last"><div><p class="course">Dessert</p><p class="dish">Fruit salad (fruktsallad)</p><p class="desc">Orange, pear and banana in orange juice</p><p class="dish">Swedish sweets</p></div><div><p class="course">To drink</p><p class="dish">Glögg</p><p class="desc">Warm mulled wine</p></div></div>
+</article>
+<article class="sheet kitchen" id="kitchen-prep">
+<p class="kicker">Kitchen</p>
+<h2>Prep and set-up</h2>
+<div class="pair"><div><h3>Made</h3><ul class="conf"><li>Egg halves with mayo and shrimp</li><li>Meatballs and pan sauce gravy</li><li>Baked salmon with mustard-honey glaze</li><li>Jansson's Temptation: the Swedish version (ansjovis) or the American version (anchovies). One of the two; both recipes are in the pack</li><li>Mashed potatoes</li><li>Brown cabbage</li><li>Roasted Brussels sprouts</li><li>Christmas kale salad</li><li>Cut fruit bowl</li></ul></div><div><h3>Bought</h3><ul class="conf"><li>Pickled herring and smoked salmon: plated</li><li>Bread and cheese: bread toasted at the end</li><li>Lingonberry preserve</li><li>Swedish sweets</li><li>Glögg: warmed, not boiled</li></ul><h3>To peel</h3><ul class="conf"><li><strong>Mash:</strong> peel the Russet and Yukon Gold, <strong>2 2/3 lb</strong>. The red potatoes keep their skin.</li><li><strong>Jansson's:</strong> peel all of them, <strong>2 1/2 lb</strong>.</li><li><strong>In all:</strong> about <strong>5 lb</strong> to peel. The pears in the fruit bowl keep their skin.</li></ul></div></div>
+<h3>In the morning</h3>
+<ul class="conf"><li><strong>Butter out of the fridge:</strong> <strong>1 1/2 sticks</strong> for the mash, <strong>2 tbsp</strong> for the Jansson's. They go in at room temperature.</li><li><strong>Brown cabbage:</strong> shredded, browned and braised. Reheated for serving.</li><li><strong>Eggs:</strong> boiled, chilled in ice water, in the fridge.</li><li><strong>Salmon:</strong> glazed, covered, on a flat fridge shelf until it bakes. Out of the fridge about <strong>25 minutes</strong> before it goes in.</li><li><strong>Meatballs:</strong> mixed, rolled and cooked, then covered. Reheated for serving.</li></ul>
+<h3>Stations</h3>
+<table class="time stations"><thead><tr><th>Station</th><th>What happens there</th><th>Equipment</th></tr></thead><tbody>
+<tr><td class="t">Stove</td><td>Cabbage, eggs, Jansson's onions, potatoes for the mash, warm dairy, gravy, glögg; meatballs if fried</td><td>Largest heavy pot with a lid, large pot with lid, colander, saucepan, wide frying pan, small pan, wooden spoons, whisk</td></tr>
+<tr><td class="t">Main oven</td><td>Meatballs if baked, Jansson's, salmon</td><td>2 sheet trays, large sheet tray, baking dish (2 1/2 quarts or 9 x 13 inch) on a tray, foil, thermometer</td></tr>
+<tr><td class="t">Toaster ovens, air fryer</td><td>Meatball reheat, toast, sprouts</td><td>Baking dish and foil, air fryer basket or a sheet tray</td></tr>
+<tr><td class="t">Prep counter</td><td>Peeling, cutting, mixing, the kale salad and the fruit bowl</td><td>Peeler, sharp knife, cutting board, box grater, potato ricer or masher, mixing bowls, liquid measuring cups, zester, citrus squeezer</td></tr>
+<tr><td class="t">Cold table</td><td>Fish plate, egg halves, bread and cheese</td><td>Platter, small bowls, strainer, small forks, serving plate, cheese slicer, bread basket with a cloth</td></tr>
+<tr><td class="t">Fridge</td><td>Glazed salmon tray on a flat shelf of its own; kale salad, fruit bowl, eggs</td><td>Plastic wrap, covers for the bowls</td></tr>
+</tbody></table>
 <h3>Oven and stove</h3>
-<ul class="conf">
-<li><strong>Main oven:</strong> meatballs first at <strong>425°F</strong> if they are baked, then down to <strong>400°F</strong> for the rest of the day. Jansson's (<strong>50-60 minutes</strong>) and the salmon (<strong>18-25 minutes</strong>) overlap for about 20 minutes: Jansson's on the lower rack on a tray, salmon above.</li>
-<li><strong>Meatballs</strong> reheat at <strong>325°F</strong>, which the main oven cannot do while it is at 400°F. Use a toaster oven, or a second oven if there is one.</li>
-<li><strong>Toast</strong> needs a toaster oven for the last 10 minutes: use the second one, or wait for the meatballs to come out.</li>
-<li><strong>Sprouts</strong> go in the air fryer. If the basket is small they need two batches; the alternative is a tray in the main oven at 400°F for <strong>25-30 minutes</strong>, in at 0 h 40.</li>
-<li><strong>Stove:</strong> three burners are busy at once in the last half hour: mash holding warm, cabbage reheating, gravy pan. The fourth takes the glögg.</li>
-<li><strong>Fridge:</strong> the glazed salmon tray needs a flat shelf to itself from the morning. The kale salad, fruit bowl and eggs also need room.</li>
-</ul>
+<ul class="conf"><li><strong>Main oven:</strong> meatballs first at <strong>425°F</strong> if they are baked, then down to <strong>400°F</strong> for the rest of the day. Jansson's (<strong>50-60 minutes</strong>) and the salmon (<strong>18-25 minutes</strong>) overlap for about 20 minutes: Jansson's on the lower rack on a tray, salmon above.</li><li><strong>Meatballs</strong> reheat at <strong>325°F</strong>, which the main oven cannot do while it is at 400°F. Use a toaster oven, or a second oven if there is one.</li><li><strong>Toast</strong> needs a toaster oven for the last 10 minutes: use the second one, or wait for the meatballs to come out.</li><li><strong>Sprouts</strong> go in the air fryer. If the basket is small they need two batches; the alternative is a tray in the main oven at 400°F for <strong>25-30 minutes</strong>, in at 0 h 40.</li><li><strong>Stove:</strong> three burners are busy at once in the last half hour: mash holding warm, cabbage reheating, gravy pan. The fourth takes the glögg.</li><li><strong>Fridge:</strong> the glazed salmon tray needs a flat shelf to itself from the morning. The kale salad, fruit bowl and eggs also need room.</li></ul>
 </article>
 <article class="sheet" id="plan">
+<p class="kicker">Kitchen</p>
 <h2>The day, in order</h2>
 <p class="meta">Everything is made on the 24th. The first column is roughly how long is left until the food is ready.</p>
 <table class="time"><thead><tr><th>To go</th><th>Do</th><th>Where</th></tr></thead><tbody>
@@ -938,6 +935,6 @@
 </ul></section>
 </div></article>
 
-<!-- published: v13 @ 2026-12-21T20:56:57Z -->
+<!-- published: v14 @ 2026-12-21T20:59:59Z -->
 </body>
 </html>
