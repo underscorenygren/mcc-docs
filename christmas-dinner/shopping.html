@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex">
+<title>Christmas Dinner 2026: shopping list to print</title>
+<style>
+  @page { margin: 0.6in; }
+  * { box-sizing: border-box; }
+  html { background: #e8e8e8; }
+  body { margin: 0; padding: 1rem 0.5rem 2rem; color: #000; font-family: "Helvetica Neue", Helvetica, Arial, sans-serif; font-size: 12pt; line-height: 1.33; }
+  a { color: #000; }
+  .bar { max-width: 8.5in; margin: 0 auto 1rem; font-size: 11pt; }
+  .bar button { font: inherit; padding: 0.3rem 0.9rem; margin-right: 0.8rem; border: 1.5px solid #000; background: #fff; color: #000; border-radius: 4px; cursor: pointer; }
+  .sheet { background: #fff; max-width: 8.5in; margin: 0 auto 1.2rem; padding: 0.6in; border: 1px solid #bbb; }
+  h1, h2 { font-family: Georgia, "Times New Roman", serif; font-weight: 700; line-height: 1.1; margin: 0; }
+  h1 { font-size: 30pt; }
+  h2 { font-size: 24pt; }
+  h3 { font-size: 10.5pt; letter-spacing: 0.12em; text-transform: uppercase; margin: 0.9em 0 0.3em; padding-bottom: 0.15em; border-bottom: 1.5pt solid #000; break-after: avoid; }
+  h4 { font-size: 11pt; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.7em 0 0.25em; break-after: avoid; }
+  p { margin: 0.25em 0; }
+  .head { min-height: 1.5in; }
+  .head::after { content: ""; display: block; clear: both; }
+  figure.draw { float: right; width: 1.5in; height: 1.5in; margin: 0 0 0.1in 0.25in; }
+  figure.draw img { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .head.noimg { min-height: 0; }
+  .sub { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14pt; margin: 0.15em 0 0.5em; }
+  .meta { font-size: 11.5pt; margin: 0.2em 0; }
+  .meta b, .equip b, .lisa b { font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5em; }
+  .draft { display: inline-block; font-size: 10.5pt; font-weight: 700; border: 1.5pt solid #000; padding: 0.1em 0.5em; margin-top: 0.4em; }
+  table { width: 100%; border-collapse: collapse; }
+  td, th { vertical-align: top; text-align: left; padding: 0.12em 0; }
+  table.ing td { border-bottom: 0.5pt solid #999; }
+  table.ing td.q { width: 33%; text-align: right; padding-right: 0.9em; font-weight: 700; font-variant-numeric: tabular-nums; }
+  table.ing td.i { width: 67%; }
+  table.ing .n { font-size: 10.5pt; font-style: italic; }
+  tr { break-inside: avoid; }
+  ul.prep { margin: 0.3em 0 0; padding-left: 1.2em; font-size: 11.5pt; }
+  ul.prep li { margin: 0.1em 0; break-inside: avoid; }
+  .equip { font-size: 11.5pt; margin-top: 0.5em; }
+  .step { display: grid; grid-template-columns: 2.1em 1fr; margin: 0.35em 0; font-size: 12.5pt; break-inside: avoid; }
+  .compact { font-size: 11pt; line-height: 1.28; }
+  .compact .step { font-size: 11.5pt; margin: 0.28em 0; }
+  .compact .meta, .compact ul.prep, .compact .equip { font-size: 10.5pt; }
+  .compact h3 { margin-top: 0.6em; }
+  .step .num { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15pt; line-height: 1.15; }
+  .lisa { font-size: 11pt; margin-top: 0.8em; padding-top: 0.3em; border-top: 0.5pt solid #999; break-inside: avoid; }
+  .cont { display: none; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 16pt; }
+  .serve { font-size: 14pt; margin: 0.5em 0 0.2em; }
+  .blank { display: inline-block; min-width: 1.6in; border-bottom: 1pt solid #000; }
+  .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5in; font-size: 11.5pt; }
+  .glance h4 { margin-top: 0.4em; }
+  .glance ul { margin: 0; padding: 0; list-style: none; }
+  .glance li span { font-size: 9.5pt; font-style: italic; }
+  table.time { font-size: 10.5pt; line-height: 1.25; }
+  table.time td { border-bottom: 0.5pt solid #999; padding: 0.17em 0.5em 0.17em 0; }
+  table.time th { font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; padding-right: 0.5em; }
+  table.time td.c { width: 0.75in; }
+  table.time td.t { width: 0.7in; font-weight: 700; white-space: nowrap; }
+  table.time td.w { width: 1.75in; font-size: 9.5pt; }
+  table.time tr.grp td { border-bottom: 1pt solid #000; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.6em; }
+  ul.conf { margin: 0.3em 0 0; padding-left: 1.2em; font-size: 11.5pt; }
+  ul.conf li { margin: 0.3em 0; break-inside: avoid; }
+  table.shop { font-size: 11.5pt; line-height: 1.25; }
+  table.shop td { border-bottom: 0.5pt solid #999; padding: 0.2em 0.5em 0.2em 0; }
+  table.shop td.b { width: 0.3in; }
+  table.shop td.b span { display: inline-block; width: 0.17in; height: 0.17in; border: 1.2pt solid #000; vertical-align: -0.03in; }
+  table.shop td.i { width: 34%; font-weight: 700; }
+  table.shop td.a { width: 24%; }
+  table.shop td.n { font-size: 10pt; }
+  table.shop td.n i { font-style: italic; }
+  table.shop tr.grp td { border-bottom: 1.5pt solid #000; font-weight: 700; font-size: 10pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.7em; }
+  .small { font-size: 10.5pt; }
+  @media (max-width: 600px) { .sheet { padding: 0.25in; } figure.draw { width: 1in; height: 1in; } .head { min-height: 0; } }
+  @media print {
+    html { background: #fff; }
+    body { padding: 0; }
+    .bar { display: none; }
+    .sheet { max-width: none; margin: 0; padding: 0; border: 0; }
+    .sheet + .sheet, .newpage { break-before: page; }
+    .two .method { break-before: page; }
+    a { text-decoration: none; }
+    .two .cont { display: block; }
+  }
+</style>
+</head>
+<body>
+
+<p class="bar"><button type="button" onclick="window.print()">Print</button> <a href="index.html">Menu and buy list</a> · <a href="recipes.html">Recipes</a> · Prints black on white, Letter or A4.</p>
+
+<article class="sheet">
+<h2>Shopping list</h2><p class="meta">Christmas Dinner, December 24, 2026 · 7 people (6 adults, one 4-year-old)</p>
+<p class="small">Amounts are totals across all recipes. The dish each item is for is in italics.</p>
+<table class="shop"><tbody>
+<tr class="grp"><td colspan="4">Fish and meat</td></tr>
+<tr><td class="b"><span></span></td><td class="i">Fresh salmon, one whole side, skin-on</td><td class="a">about 3 lb (1.4 kg)</td><td class="n">In one piece, pin-boned. <i>Baked salmon</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Smoked salmon</td><td class="a">8-12 oz (200-300 g)</td><td class="n"><i>Fish plate</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Ground meat</td><td class="a">about 2 lb (1 kg)</td><td class="n">Which meat is still to decide. No pork. <i>Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Small cooked shrimp (salad shrimp)</td><td class="a">1 small bag, 8-12 oz (225-340 g)</td><td class="n">Cooked, peeled, tail-off; frozen is fine. Size 51/60 or smaller. <i>Egg halves</i></td></tr>
+<tr class="grp"><td colspan="4">Dairy and eggs</td></tr>
+<tr><td class="b"><span></span></td><td class="i">Eggs</td><td class="a">1 dozen</td><td class="n"><i>Egg halves, Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Cream</td><td class="a">1 pint (5 dl)</td><td class="n">Regular dairy cream. <i>Jansson's, Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Butter</td><td class="a">2 sticks (250 g)</td><td class="n">Regular or non-dairy still to decide for the mash. <i>Mash, Jansson's</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Milk</td><td class="a">1 small carton</td><td class="n">Regular or non-dairy still to decide. <i>Mash, Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Jarlsberg or similar cheese</td><td class="a">about 8 oz (250 g)</td><td class="n"><i>Bread and cheese</i></td></tr>
+<tr class="grp"><td colspan="4">Vegetables and fruit</td></tr>
+<tr><td class="b"><span></span></td><td class="i">Potatoes</td><td class="a">about 5.5 lb (2.5 kg)</td><td class="n">For mashing and baking. <i>Jansson's, Mash</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Yellow onions</td><td class="a">4</td><td class="n"><i>Jansson's, Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">White cabbage</td><td class="a">1 medium head, about 3 lb (1.5 kg)</td><td class="n"><i>Brown cabbage</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Brussels sprouts</td><td class="a">about 2 lb (900 g)</td><td class="n"><i>Roasted sprouts, Kale salad</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Curly kale</td><td class="a">1 large bunch, about 9 oz (250 g)</td><td class="n"><i>Kale salad</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Fresh dill</td><td class="a">2 bunches</td><td class="n">Chives also work for the garnish, but the salmon needs dill. <i>Baked salmon, Fish plate, Egg halves</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Fresh ginger</td><td class="a">1 small piece</td><td class="n"><i>Kale salad</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Oranges</td><td class="a">7</td><td class="n">Blood oranges if available. <i>Fruit bowl, Kale salad</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Lemons</td><td class="a">2</td><td class="n"><i>Baked salmon</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Pears</td><td class="a">3</td><td class="n">Ripe but firm. <i>Fruit bowl</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Bananas</td><td class="a">2</td><td class="n"><i>Fruit bowl</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Pomegranate seeds, ready-to-eat</td><td class="a">1 tub, about 5 oz (150 g)</td><td class="n">Already removed, not a whole pomegranate. <i>Kale salad</i></td></tr>
+</tbody></table>
+</article>
+<article class="sheet">
+<h2>Shopping list, page 2</h2><p class="meta">Christmas Dinner, December 24, 2026 · 7 people (6 adults, one 4-year-old)</p>
+<table class="shop"><tbody>
+<tr class="grp"><td colspan="4">Shelf items</td></tr>
+<tr><td class="b"><span></span></td><td class="i">Good bread for toasting</td><td class="a">1 loaf</td><td class="n"><i>Bread and cheese</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Breadcrumbs, plain</td><td class="a">1 small pack</td><td class="n"><i>Meatballs, Jansson's</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Stock, chicken or beef</td><td class="a">1 quart (1 liter)</td><td class="n"><i>Meatballs, Brown cabbage</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Tinned sardines</td><td class="a">2 tins</td><td class="n"><i>Jansson's</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Mayonnaise</td><td class="a">1 jar</td><td class="n"><i>Egg halves</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Dijon mustard</td><td class="a">1 jar</td><td class="n"><i>Baked salmon</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Honey, runny</td><td class="a">1 small jar</td><td class="n">Clover or acacia. <i>Baked salmon, Kale salad</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Capers</td><td class="a">1 small jar</td><td class="n"><i>Baked salmon</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Hazelnuts</td><td class="a">a small handful, about 2 oz (50 g)</td><td class="n">Almonds or pecans also work. <i>Kale salad</i></td></tr>
+<tr class="grp"><td colspan="4">Check the kitchen first (small amounts)</td></tr>
+<tr><td class="b"><span></span></td><td class="i">Olive oil and a neutral cooking oil</td><td class="a"></td><td class="n"><i>Baked salmon, Kale salad, Roasted sprouts, Brown cabbage, Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Apple cider vinegar or other vinegar</td><td class="a"></td><td class="n"><i>Kale salad, Brown cabbage</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Salt, white pepper, black pepper</td><td class="a"></td><td class="n">Flaky sea salt for the salmon if there is some. <i>Baked salmon, Meatballs, Jansson's, Mash, Kale salad</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Allspice</td><td class="a"></td><td class="n"><i>Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Ground cinnamon</td><td class="a"></td><td class="n"><i>Kale salad</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Sugar, and brown sugar or molasses</td><td class="a"></td><td class="n"><i>Brown cabbage, Fruit bowl</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Cornstarch or flour</td><td class="a"></td><td class="n">For the gravy. <i>Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Foil</td><td class="a"></td><td class="n"><i>Baked salmon</i></td></tr>
+<tr class="grp"><td colspan="4">Brought from Sweden or New York (not bought locally)</td></tr>
+<tr><td class="b"><span></span></td><td class="i">Pickled herring</td><td class="a">1-2 jars</td><td class="n">Cream-sauce kinds contain dairy; other kinds work for Lisa. <i>Fish plate</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Lingonberry preserve</td><td class="a">1-2 jars</td><td class="n"><i>Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Coarse-grain Swedish mustard</td><td class="a">1 jar</td><td class="n">Optional: Dijon alone also works. <i>Baked salmon</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Glögg (mulled wine)</td><td class="a">2 bottles</td><td class="n"></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Swedish sweets</td><td class="a">a selection</td><td class="n"></td></tr>
+</tbody></table>
+</article>
+
+<!-- published: v1 @ 2026-12-21T15:59:57Z -->
+</body>
+</html>
