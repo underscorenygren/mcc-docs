@@ -27,7 +27,7 @@
   .head.noimg { min-height: 0; }
   .sub { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14pt; margin: 0.15em 0 0.5em; }
   .meta { font-size: 11.5pt; margin: 0.2em 0; }
-  .meta b, .equip b, .lisa b { font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5em; }
+  .meta b, .equip b { font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5em; }
   .draft { display: inline-block; font-size: 10.5pt; font-weight: 700; border: 1.5pt solid #000; padding: 0.1em 0.5em; margin-top: 0.4em; }
   table { width: 100%; border-collapse: collapse; }
   td, th { vertical-align: top; text-align: left; padding: 0.12em 0; }
@@ -47,15 +47,12 @@
   .compact h3 { margin-top: 0.6em; }
   .tight { font-size: 10.3pt; line-height: 1.24; }
   .tight .step { font-size: 10.8pt; margin: 0.2em 0; }
-  .tight .meta, .tight ul.prep, .tight .equip, .tight .lisa { font-size: 10pt; }
+  .tight .meta, .tight ul.prep, .tight .equip { font-size: 10pt; }
   .tight table.ing .n { font-size: 9.5pt; }
   .tight h3 { margin-top: 0.5em; }
   .tight .sub { font-size: 12.5pt; margin-bottom: 0.3em; }
   .step .num { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15pt; line-height: 1.15; }
-  .lisa { font-size: 11pt; margin-top: 0.8em; padding-top: 0.3em; border-top: 0.5pt solid #999; break-inside: avoid; }
   .cont { display: none; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 16pt; }
-  .serve { font-size: 14pt; margin: 0.5em 0 0.2em; }
-  .blank { display: inline-block; min-width: 1.6in; border-bottom: 1pt solid #000; }
   .glance { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.5in; font-size: 11.5pt; }
   .glance h4 { margin-top: 0.4em; }
   .glance ul { margin: 0; padding: 0; list-style: none; }
@@ -63,7 +60,6 @@
   table.time { font-size: 10.5pt; line-height: 1.25; }
   table.time td { border-bottom: 0.5pt solid #999; padding: 0.17em 0.5em 0.17em 0; }
   table.time th { font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; padding-right: 0.5em; }
-  table.time td.c { width: 0.75in; }
   table.time td.t { width: 0.7in; font-weight: 700; white-space: nowrap; }
   table.time td.w { width: 1.75in; font-size: 9.5pt; }
   table.time tr.grp td { border-bottom: 1pt solid #000; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.6em; }
@@ -101,8 +97,7 @@
 <figure class="draw"><img src="img/line/cover.png" alt="" onerror="this.parentNode.remove()"></figure>
 <h1>Christmas Dinner</h1>
 <p class="sub">December 24, 2026 · 7 people (6 adults, one 4-year-old)</p>
-<p class="serve">Serving time: <span class="blank">&nbsp;</span></p>
-<p class="meta">No pork in anything. Lisa does not eat dairy, gluten or red meat; each recipe says whether it suits her.</p>
+<p class="meta">No pork in anything.</p>
 </div>
 <h3>The menu</h3>
 <div class="glance">
@@ -130,7 +125,7 @@
 </div>
 <h3>Oven and stove</h3>
 <ul class="conf">
-<li><strong>Main oven:</strong> meatballs first at <strong>425°F (220°C)</strong>, then down to <strong>400°F (200°C)</strong> for the rest of the day. Jansson's (<strong>50-60 minutes</strong>) and the salmon (<strong>18-25 minutes</strong>) overlap for about 20 minutes: Jansson's on the lower rack on a tray, salmon above.</li>
+<li><strong>Main oven:</strong> meatballs first at <strong>425°F (220°C)</strong> if they are baked, then down to <strong>400°F (200°C)</strong> for the rest of the day. Jansson's (<strong>50-60 minutes</strong>) and the salmon (<strong>18-25 minutes</strong>) overlap for about 20 minutes: Jansson's on the lower rack on a tray, salmon above.</li>
 <li><strong>Meatballs</strong> reheat at <strong>325°F (165°C)</strong>, which the main oven cannot do while it is at 400°F. Use a toaster oven, or a second oven if there is one.</li>
 <li><strong>Toast</strong> needs a toaster oven for the last 10 minutes: use the second one, or wait for the meatballs to come out.</li>
 <li><strong>Sprouts</strong> go in the air fryer. If the basket is small they need two batches; the alternative is a tray in the main oven at 400°F for <strong>25-30 minutes</strong>, in at 0 h 40.</li>
@@ -139,30 +134,30 @@
 </ul>
 </article>
 <article class="sheet" id="plan">
-<h2>The day, working back from serving</h2>
-<p class="meta">Everything is made on the 24th. Write the serving time on the cover, then fill in the clock column: each row says how long is left until serving.</p>
-<table class="time"><thead><tr><th>Clock</th><th>To go</th><th>Do</th><th>Where</th></tr></thead><tbody>
-<tr class="grp"><td colspan="4">Morning</td></tr>
-<tr><td class="c"></td><td class="t">5 h 30</td><td>Brown cabbage: shred, brown, then braise <strong>1 to 1 1/2 hours</strong> with the lid on.</td><td class="w">Stove, big pot</td></tr>
-<tr><td class="c"></td><td class="t">5 h 00</td><td>Boil 8 eggs, <strong>10 minutes</strong>. Ice water <strong>10 minutes</strong>, then fridge.</td><td class="w">Stove</td></tr>
-<tr><td class="c"></td><td class="t">4 h 30</td><td>Salmon: make the glaze, spread it on, cover, fridge. Needs at least <strong>1 hour</strong>.</td><td class="w">Fridge, flat shelf</td></tr>
-<tr><td class="c"></td><td class="t">4 h 00</td><td>Meatballs: mix, roll, bake <strong>12-15 minutes</strong>. Cover. Keep 12 for the gravy.</td><td class="w">Oven 425°F (220°C)</td></tr>
-<tr class="grp"><td colspan="4">Afternoon</td></tr>
-<tr><td class="c"></td><td class="t">3 h 00</td><td>Kale salad: toast the nuts, make, dress, chill. Needs at least <strong>30 minutes</strong> cold.</td><td class="w">Dry pan</td></tr>
-<tr><td class="c"></td><td class="t">2 h 30</td><td>Fruit bowl, without the bananas. Chill.</td><td class="w"></td></tr>
-<tr><td class="c"></td><td class="t">2 h 15</td><td>Trim and halve the sprouts. Peel and cut the mash potatoes into cold water.</td><td class="w"></td></tr>
-<tr><td class="c"></td><td class="t">1 h 50</td><td>Jansson's: soften the onions, cut the potatoes, layer, pour the cream over.</td><td class="w">Stove; oven down to 400°F (200°C)</td></tr>
-<tr><td class="c"></td><td class="t">1 h 15</td><td>Jansson's in, <strong>50-60 minutes</strong>.</td><td class="w">Oven, lower rack</td></tr>
-<tr class="grp"><td colspan="4">Last hour</td></tr>
-<tr><td class="c"></td><td class="t">1 h 00</td><td>Salmon out of the fridge. Potatoes on to boil, <strong>15-20 minutes</strong>.</td><td class="w">Stove 1</td></tr>
-<tr><td class="c"></td><td class="t">0 h 40</td><td>Mash the potatoes; cover and hold warm. Cabbage on low to reheat.</td><td class="w">Stove 1, stove 2</td></tr>
-<tr><td class="c"></td><td class="t">0 h 35</td><td>Reserved glaze on the salmon; salmon in, <strong>18-25 minutes</strong>. Check at 18.</td><td class="w">Oven, upper rack</td></tr>
-<tr><td class="c"></td><td class="t">0 h 30</td><td>Meatballs, covered, to reheat, <strong>15-20 minutes</strong>. Shrimp into cold water, <strong>15 minutes</strong>.</td><td class="w">Toaster oven 1, 325°F (165°C)</td></tr>
-<tr><td class="c"></td><td class="t">0 h 25</td><td>Sprouts in, <strong>12-15 minutes</strong>. Gravy: brown 12 meatballs, make the sauce.</td><td class="w">Air fryer; stove 3</td></tr>
-<tr><td class="c"></td><td class="t">0 h 15</td><td>Jansson's out when a knife goes through; salmon out when done. Both rest. Glögg on to warm; do not let it boil.</td><td class="w">Stove 4</td></tr>
-<tr><td class="c"></td><td class="t">0 h 10</td><td>Egg halves, fish plate, cheese. Toast the bread.</td><td class="w">Toaster oven 2</td></tr>
-<tr><td class="c"></td><td class="t">0 h 05</td><td>Dill and flaky salt on the salmon. Nuts and pomegranate on the salad.</td><td class="w"></td></tr>
-<tr><td class="c"></td><td class="t">dessert</td><td>Slice the bananas into the fruit bowl.</td><td class="w"></td></tr>
+<h2>The day, in order</h2>
+<p class="meta">Everything is made on the 24th. The first column is roughly how long is left until the food is ready.</p>
+<table class="time"><thead><tr><th>To go</th><th>Do</th><th>Where</th></tr></thead><tbody>
+<tr class="grp"><td colspan="3">Morning</td></tr>
+<tr><td class="t">5 h 30</td><td>Brown cabbage: shred, brown, then braise <strong>1 to 1 1/2 hours</strong> with the lid on.</td><td class="w">Stove, big pot</td></tr>
+<tr><td class="t">5 h 00</td><td>Boil 8 eggs, <strong>10 minutes</strong>. Ice water <strong>10 minutes</strong>, then fridge.</td><td class="w">Stove</td></tr>
+<tr><td class="t">4 h 30</td><td>Salmon: make the glaze, spread it on, cover. It stays in the fridge until it bakes.</td><td class="w">Fridge, flat shelf</td></tr>
+<tr><td class="t">4 h 00</td><td>Meatballs: mix and roll. Bake <strong>12-15 minutes</strong>, or fry in batches on the stove. Cover. Keep 12 for the gravy.</td><td class="w">Oven 425°F (220°C), or stove</td></tr>
+<tr class="grp"><td colspan="3">Afternoon</td></tr>
+<tr><td class="t">3 h 00</td><td>Kale salad: toast the nuts, make, dress, chill. Needs at least <strong>30 minutes</strong> cold.</td><td class="w">Dry pan</td></tr>
+<tr><td class="t">2 h 30</td><td>Fruit bowl, without the bananas. Chill.</td><td class="w"></td></tr>
+<tr><td class="t">2 h 15</td><td>Trim and halve the sprouts. Peel and cut the mash potatoes into cold water.</td><td class="w"></td></tr>
+<tr><td class="t">1 h 50</td><td>Jansson's: soften the onions, cut the potatoes, layer, pour the cream over.</td><td class="w">Stove; oven down to 400°F (200°C)</td></tr>
+<tr><td class="t">1 h 15</td><td>Jansson's in, <strong>50-60 minutes</strong>.</td><td class="w">Oven, lower rack</td></tr>
+<tr class="grp"><td colspan="3">Last hour</td></tr>
+<tr><td class="t">1 h 00</td><td>Salmon out of the fridge. Potatoes on to boil, <strong>15-20 minutes</strong>.</td><td class="w">Stove 1</td></tr>
+<tr><td class="t">0 h 40</td><td>Mash the potatoes; cover and hold warm. Cabbage on low to reheat.</td><td class="w">Stove 1, stove 2</td></tr>
+<tr><td class="t">0 h 35</td><td>Reserved glaze on the salmon; salmon in, <strong>18-25 minutes</strong>. Check at 18.</td><td class="w">Oven, upper rack</td></tr>
+<tr><td class="t">0 h 30</td><td>Meatballs, covered, to reheat, <strong>15-20 minutes</strong>. Shrimp into cold water, <strong>15 minutes</strong>.</td><td class="w">Toaster oven 1, 325°F (165°C)</td></tr>
+<tr><td class="t">0 h 25</td><td>Sprouts in, <strong>12-15 minutes</strong>. Gravy: brown 12 meatballs, make the sauce.</td><td class="w">Air fryer; stove 3</td></tr>
+<tr><td class="t">0 h 15</td><td>Jansson's out when a knife goes through; salmon out when done. Both rest. Glögg on to warm; do not let it boil.</td><td class="w">Stove 4</td></tr>
+<tr><td class="t">0 h 10</td><td>Egg halves, fish plate, cheese. Toast the bread.</td><td class="w">Toaster oven 2</td></tr>
+<tr><td class="t">0 h 05</td><td>Dill and flaky salt on the salmon. Nuts and pomegranate on the salad.</td><td class="w"></td></tr>
+<tr><td class="t">dessert</td><td>Slice the bananas into the fruit bowl.</td><td class="w"></td></tr>
 </tbody></table>
 <p class="small">Amounts, times and temperatures were checked against reference recipes; nothing has been test-cooked. Recipes follow in menu order, one per page.</p>
 </article>
@@ -192,7 +187,6 @@
 <div class="step"><span class="num">1</span><span>Put the drained herring in the small bowls, one kind per bowl, and set them on the plate.</span></div>
 <div class="step"><span class="num">2</span><span>Separate the salmon slices and fold them loosely onto the plate next to the bowls.</span></div>
 <div class="step"><span class="num">3</span><span>Garnish with dill or snipped chives. Keep cold until it goes on the table.</span></div>
-<p class="lisa"><b>For Lisa</b>Plain, onion, dill and wine-sauce herring are fine. Cream-sauce kinds contain dairy.</p>
 </div></article>
 <article class="sheet " id="egg-halves-with-shrimp">
 <div class="head">
@@ -222,7 +216,6 @@
 <div class="step"><span class="num">3</span><span>Peel the eggs and cut them in half lengthwise. Wipe the knife between cuts for clean halves.</span></div>
 <div class="step"><span class="num">4</span><span>Set the halves on the plate, cut side up. Put <strong>1 teaspoon</strong> of mayonnaise on each.</span></div>
 <div class="step"><span class="num">5</span><span>Top each with <strong>2-3 shrimp</strong> and a sprig of dill. Serve cold.</span></div>
-<p class="lisa"><b>For Lisa</b>Fine with ordinary mayonnaise.</p>
 </div></article>
 <article class="sheet " id="toasted-bread-and-cheese">
 <div class="head">
@@ -249,15 +242,14 @@
 <div class="step"><span class="num">1</span><span>Slice the cheese thinly and lay it out on a board or plate.</span></div>
 <div class="step"><span class="num">2</span><span>Toast the bread slices in the toaster oven until golden, <strong>3-4 minutes</strong>, in batches.</span></div>
 <div class="step"><span class="num">3</span><span>Serve the toast warm in a basket under a cloth, next to the cheese and the herring.</span></div>
-<p class="lisa"><b>For Lisa</b>Not for Lisa (dairy, gluten).</p>
 </div></article>
 <article class="sheet tight" id="meatballs">
 <div class="head">
 <figure class="draw"><img src="img/line/meatballs.png" alt="" onerror="this.parentNode.remove()"></figure>
 <h2>Meatballs</h2>
-<p class="sub">The headliner. Oats or breadcrumbs soaked in sparkling water, grated onion, soy sauce. Baked on sheet trays</p>
+<p class="sub">The headliner. Oats or breadcrumbs soaked in sparkling water, grated onion, soy sauce. Baked in the oven or fried on the stove</p>
 <p class="meta"><b>Makes</b>about 50 walnut-size meatballs, for 7</p>
-<p class="meta"><b>Timing</b>About <strong>1 hour</strong>: 10 minutes for the oats or breadcrumbs to swell, 30 minutes to mix and roll, <strong>12-15 minutes</strong> in the oven. Bake them early in the afternoon and reheat covered, <strong>15-20 minutes</strong>. The gravy has its own page.</p>
+<p class="meta"><b>Timing</b>About <strong>1 hour</strong> with the oven: 10 minutes for the oats or breadcrumbs to swell, 30 to mix and roll, <strong>12-15 minutes</strong> to bake. Frying on the stove takes about <strong>30 minutes</strong> instead. Reheat covered, <strong>15-20 minutes</strong>.</p>
 <p class="draft">Family recipe (as dictated), amounts adapted from references, not test-cooked.</p>
 </div>
 <h3>Mise en place</h3>
@@ -270,26 +262,25 @@
 <tr><td class="q">1 tsp</td><td class="i">Salt <span class="n">Less than usual, because of the soy sauce</span></td></tr>
 <tr><td class="q">1/2 tsp</td><td class="i">White pepper</td></tr>
 <tr><td class="q">2 lb (900 g)</td><td class="i">Lean ground beef <span class="n">90/10 or leaner. Ground turkey if there is no lean beef</span></td></tr>
+<tr><td class="q">2 tbsp (30 g)</td><td class="i">Butter, with 1 tbsp cooking oil <span class="n">Only for the stove method</span></td></tr>
 </tbody></table>
-<p class="equip"><b>Equipment</b>Large mixing bowl, box grater, 2 sheet trays, tablespoon, oven dish, foil, thermometer if there is one</p>
+<p class="equip"><b>Equipment</b>Large mixing bowl, box grater, 2 sheet trays or a wide frying pan, tablespoon, oven dish, foil, thermometer if there is one</p>
 <ul class="prep">
-<li>Oven to <strong>425°F (220°C)</strong></li>
-<li>Two sheet trays lined with parchment or lightly oiled</li>
+<li>Oven: oven to <strong>425°F (220°C)</strong>; two sheet trays lined with parchment or lightly oiled</li>
+<li>Stove: wide frying pan, and a plate for the rolled meatballs</li>
 <li>Onion peeled, ready to grate straight into the bowl on the coarse side of the grater</li>
-<li>Small bowl of cold water for wetting your hands</li>
-<li>Ground beef out of the fridge just before mixing</li>
+<li>Small bowl of cold water for wetting your hands. Ground beef out of the fridge just before mixing</li>
 </ul>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Stir the oats or breadcrumbs into the sparkling water in the large bowl and let them swell for <strong>10 minutes</strong>.</span></div>
 <div class="step"><span class="num">2</span><span>Grate the onion into the bowl, juice and all. Add the eggs, soy sauce, salt and white pepper and stir. Add the meat and mix with a hand just until even.</span></div>
 <div class="step"><span class="num">3</span><span>The mixture is soft. If it is too loose to roll, wait <strong>5 minutes</strong> or add 1-2 tbsp more oats or breadcrumbs. To check the salt, microwave a teaspoon of it for 20 seconds and taste.</span></div>
-<div class="step"><span class="num">4</span><span>With wet hands, roll into walnut-size balls, a heaped tablespoon each (about <strong>1 oz, 25-30 g</strong>). Space them out on the trays.</span></div>
-<div class="step"><span class="num">5</span><span>Bake at <strong>425°F (220°C)</strong> for <strong>12-15 minutes</strong>, swapping the trays halfway, until browned and cooked through: <strong>160°F (71°C)</strong> inside for beef, <strong>165°F (74°C)</strong> for turkey.</span></div>
-<div class="step"><span class="num">6</span><span>Move them to an oven dish and cover with foil. Scrape any browned juices from the trays into a cup for the gravy. Set a dozen meatballs aside for the gravy pan.</span></div>
-<div class="step"><span class="num">7</span><span>Shortly before serving, reheat the covered dish at <strong>325°F (165°C)</strong> for <strong>15-20 minutes</strong>, until hot through.</span></div>
-<div class="step"><span class="num">8</span><span>Serve with the gravy and lingonberry preserve.</span></div>
-<p class="lisa"><b>For Lisa</b>Not for Lisa (red meat; the soy sauce and breadcrumbs contain gluten). She has the salmon.</p>
+<div class="step"><span class="num">4</span><span>With wet hands, roll into walnut-size balls, a heaped tablespoon each (about <strong>1 oz, 25-30 g</strong>). Then cook them one of two ways.</span></div>
+<div class="step"><span class="num">5</span><span><strong>Oven:</strong> space them out on the trays. Bake at <strong>425°F (220°C)</strong> for <strong>12-15 minutes</strong>, swapping the trays halfway, until browned and cooked through: <strong>160°F (71°C)</strong> inside for beef, <strong>165°F (74°C)</strong> for turkey.</span></div>
+<div class="step"><span class="num">6</span><span><strong>Or stove:</strong> melt a third of the butter with 1 tsp of the oil in a wide frying pan over <strong>medium heat</strong>. Fry in 3-4 batches, with room to roll, <strong>8-10 minutes</strong> a batch, shaking the pan often. Done when browned all round, firm and no longer pink in the middle (same temperatures as the oven). More butter and oil for each batch.</span></div>
+<div class="step"><span class="num">7</span><span>Move them to an oven dish and cover with foil. Scrape any browned juices from the trays into a cup for the gravy. Set a dozen meatballs aside for the gravy.</span></div>
+<div class="step"><span class="num">8</span><span>Shortly before serving, reheat the covered dish at <strong>325°F (165°C)</strong> for <strong>15-20 minutes</strong>, until hot through. Serve with the gravy and lingonberry preserve.</span></div>
 </div></article>
 <article class="sheet compact" id="pan-sauce-gravy">
 <div class="head">
@@ -303,29 +294,28 @@
 <h3>Mise en place</h3>
 <table class="ing"><tbody>
 <tr><td class="q">1 tbsp</td><td class="i">Cooking oil</td></tr>
-<tr><td class="q">12</td><td class="i">Baked meatballs <span class="n">From the meatball batch</span></td></tr>
+<tr><td class="q">12</td><td class="i">Cooked meatballs <span class="n">From the meatball batch</span></td></tr>
 <tr><td class="q">2 cups (5 dl)</td><td class="i">Stock, chicken or beef <span class="n">The same carton as the cabbage</span></td></tr>
 <tr><td class="q">1 1/2 tbsp</td><td class="i">Cornstarch <span class="n">Or 3 tbsp flour, cooked in the pan fat for 1 minute before the stock goes in</span></td></tr>
 <tr><td class="q">2 tbsp</td><td class="i">Cold water <span class="n">For the cornstarch</span></td></tr>
 <tr><td class="q">1/2 cup (1.2 dl)</td><td class="i">Cream <span class="n">From the same carton as the Jansson's. Non-dairy cream, or just stock, also works</span></td></tr>
-<tr><td class="q">1 tsp</td><td class="i">Soy sauce <span class="n">For colour; add more to taste. Tamari or gluten-free soy sauce if it should suit Lisa</span></td></tr>
+<tr><td class="q">1 tsp</td><td class="i">Soy sauce <span class="n">For colour; add more to taste. Tamari or gluten-free soy sauce for a gluten-free gravy</span></td></tr>
 <tr><td class="q">to taste</td><td class="i">Salt and white pepper</td></tr>
 </tbody></table>
 <p class="equip"><b>Equipment</b>Wide frying pan, wooden spoon or whisk, measuring cup, cup for the cornstarch</p>
 <ul class="prep">
 <li>Stock, cream and soy sauce measured</li>
 <li>Cornstarch stirred smooth with the cold water in a cup</li>
-<li>A dozen of the baked meatballs, and the saved tray juices if there are any</li>
+<li>A dozen of the cooked meatballs, and the saved tray juices if there are any</li>
 <li>Gravy boat or small jug warmed with hot water</li>
 </ul>
 <div class="method">
 <h3>Method</h3>
-<div class="step"><span class="num">1</span><span>Heat the oil in the pan over medium-high heat. Brown the dozen meatballs on all sides, <strong>3-4 minutes</strong>. Lift them out.</span></div>
+<div class="step"><span class="num">1</span><span>Heat the oil in the pan over medium-high heat. Brown the dozen meatballs on all sides, <strong>3-4 minutes</strong>. Lift them out. If the meatballs were fried on the stove, skip the browning and use that pan, unwashed.</span></div>
 <div class="step"><span class="num">2</span><span>Pour in the stock (and any saved tray juices) and scrape the browned bits loose. Simmer for <strong>5 minutes</strong>.</span></div>
 <div class="step"><span class="num">3</span><span>Stir the cornstarch and water again, then whisk it into the simmering stock. Simmer <strong>1-2 minutes</strong>, until it coats a spoon. For a thicker gravy, whisk in another 1/2 tbsp of cornstarch stirred into 1 tbsp of cold water.</span></div>
 <div class="step"><span class="num">4</span><span>Stir in the cream and the soy sauce and simmer <strong>1 minute</strong> more. Taste, then season with salt and white pepper; the stock and soy sauce are already salty.</span></div>
 <div class="step"><span class="num">5</span><span>Put the browned meatballs back in, or serve the gravy in a jug on the side.</span></div>
-<p class="lisa"><b>For Lisa</b>Use cornstarch, a gluten-free stock, tamari or gluten-free soy sauce, and non-dairy cream or just stock instead of cream.</p>
 </div></article>
 <article class="sheet two" id="baked-salmon">
 <div class="head">
@@ -333,7 +323,7 @@
 <h2>Baked salmon with mustard-honey glaze</h2>
 <p class="sub">Swedish mustard, honey, dill, lemon and capers</p>
 <p class="meta"><b>Makes</b>7, as the second main</p>
-<p class="meta"><b>Timing</b>Glaze the salmon at least <strong>1 hour</strong> before baking (up to <strong>8 hours</strong>) and refrigerate. Out of the fridge <strong>30 minutes</strong> before baking. Bakes in <strong>18-25 minutes</strong>; best straight from the oven, fine at room temperature.</p>
+<p class="meta"><b>Timing</b>Glaze the salmon in the <strong>morning</strong> and keep it covered in the fridge until it bakes. Out of the fridge <strong>30 minutes</strong> before baking. Bakes in <strong>18-25 minutes</strong>; best straight from the oven, fine at room temperature.</p>
 <p class="draft">Written recipe, checked against 5 reference recipes, not test-cooked.</p>
 </div>
 <h3>Mise en place</h3>
@@ -365,16 +355,15 @@
 <div class="method">
 <p class="cont">Baked salmon with mustard-honey glaze, continued</p>
 <h3>Method</h3>
-<h4>Glaze, at least 1 hour before baking</h4>
+<h4>Glaze, in the morning</h4>
 <div class="step"><span class="num">1</span><span>Whisk both mustards, the honey, lemon juice, zest, olive oil, salt and white pepper in a small bowl. Fold in the chopped dill and the capers. Taste: sharp, sweet, herby, slightly briny. Flat: a squeeze more lemon. Too sharp: 1 more teaspoon of honey.</span></div>
 <div class="step"><span class="num">2</span><span>Lay the salmon skin-side down on the oiled foil. Spread about <strong>two-thirds</strong> of the glaze over the flesh, out to the edges. Keep the last third in a small covered bowl. Lay the lemon rounds on top.</span></div>
-<div class="step"><span class="num">3</span><span>Cover the tray loosely with plastic wrap and refrigerate for at least <strong>1 hour</strong>, up to <strong>8 hours</strong>.</span></div>
+<div class="step"><span class="num">3</span><span>Cover the tray loosely with plastic wrap and keep it in the fridge until it is time to bake.</span></div>
 <h4>Bake</h4>
 <div class="step"><span class="num">4</span><span>Take the salmon out <strong>30 minutes</strong> before baking and remove the wrap. Heat the oven to <strong>400°F (200°C)</strong>; convection <strong>375°F (190°C)</strong>.</span></div>
 <div class="step"><span class="num">5</span><span>Spoon the reserved glaze over the salmon just before it goes in.</span></div>
 <div class="step"><span class="num">6</span><span>Bake uncovered for <strong>18-25 minutes</strong>. Start checking at <strong>18 minutes</strong>; a 3 lb side about 1 1/2 inches (4 cm) thick usually takes about 22. It is done when the glaze is golden at the edges, the thickest part flakes when pressed and a thermometer there reads <strong>125-130°F (52-54°C)</strong>. The food-safety figure is <strong>145°F (63°C)</strong>, which is firmer. Do not overcook: it keeps cooking off the heat.</span></div>
 <div class="step"><span class="num">7</span><span>Rest on the tray for <strong>5 minutes</strong>. Scatter the dill leaves and a pinch of flaky salt over the top. Serve from the tray or slide onto a platter, in large flaked pieces.</span></div>
-<p class="lisa"><b>For Lisa</b>Dairy-free and gluten-free as written. Check the mustard label.</p>
 </div></article>
 <article class="sheet tight" id="janssons-temptation">
 <div class="head">
@@ -416,7 +405,6 @@
 <div class="step"><span class="num">4</span><span>Sprinkle the breadcrumbs over the top and dot with the rest of the butter. Stand the dish on a sheet tray in case it bubbles over.</span></div>
 <div class="step"><span class="num">5</span><span>Bake on the lower rack at <strong>400°F (200°C)</strong> for <strong>50-60 minutes</strong>, until a knife goes through the middle with no resistance and the top is golden. Cover loosely with foil if it browns too early.</span></div>
 <div class="step"><span class="num">6</span><span>Rest <strong>10 minutes</strong> before serving.</span></div>
-<p class="lisa"><b>For Lisa</b>Not for Lisa (cream and butter).</p>
 </div></article>
 <article class="sheet " id="mashed-potatoes">
 <div class="head">
@@ -447,7 +435,6 @@
 <div class="step"><span class="num">2</span><span>Drain well. Return the potatoes to the hot pot for <strong>2 minutes</strong> to steam dry.</span></div>
 <div class="step"><span class="num">3</span><span>Mash with the butter. Stir in the warm milk a little at a time until smooth and soft.</span></div>
 <div class="step"><span class="num">4</span><span>Season with salt and white pepper. Cover and keep warm on the lowest heat, or in an oven at <strong>200°F (95°C)</strong>. Stir in a splash of warm milk before serving if it has stiffened.</span></div>
-<p class="lisa"><b>For Lisa</b>Not for Lisa (butter and milk).</p>
 </div></article>
 <article class="sheet " id="brown-cabbage">
 <div class="head">
@@ -480,7 +467,6 @@
 <div class="step"><span class="num">3</span><span>Add the stock and the salt. Cover and braise over low heat for <strong>1 to 1 1/2 hours</strong>, stirring every 20 minutes, until soft and brown. Add a splash of water if it gets dry.</span></div>
 <div class="step"><span class="num">4</span><span>Take the lid off for the last <strong>15 minutes</strong> so most of the liquid cooks away.</span></div>
 <div class="step"><span class="num">5</span><span>Season with vinegar and salt: it should be sweet with a little sharpness. Leave covered off the heat and reheat for serving.</span></div>
-<p class="lisa"><b>For Lisa</b>Fine made with oil. Check the stock is gluten-free.</p>
 </div></article>
 <article class="sheet " id="roasted-brussels-sprouts">
 <div class="head">
@@ -508,7 +494,6 @@
 <div class="step"><span class="num">2</span><span>Air fryer: <strong>375°F (190°C)</strong> for <strong>12-15 minutes</strong>, shaking the basket halfway, in two batches if the basket is crowded.</span></div>
 <div class="step"><span class="num">3</span><span>Or oven: cut side down on a sheet tray at <strong>425°F (220°C)</strong> for <strong>20-25 minutes</strong>. At <strong>400°F (200°C)</strong>, alongside the salmon, allow <strong>25-30 minutes</strong>.</span></div>
 <div class="step"><span class="num">4</span><span>They are done when browned at the edges and tender when pierced. Taste for salt and serve hot.</span></div>
-<p class="lisa"><b>For Lisa</b>Fine as written.</p>
 </div></article>
 <article class="sheet compact" id="kale-salad">
 <div class="head">
@@ -550,7 +535,6 @@
 <div class="step"><span class="num">4</span><span>Toss the kale and shaved sprouts with the dressing. Fold in the orange pieces and most of the pomegranate seeds.</span></div>
 <div class="step"><span class="num">5</span><span>Chill for at least <strong>30 minutes</strong>, up to <strong>4 hours</strong>.</span></div>
 <div class="step"><span class="num">6</span><span>Just before serving, scatter the hazelnuts and the rest of the pomegranate over the top.</span></div>
-<p class="lisa"><b>For Lisa</b>Fine as written.</p>
 </div></article>
 <article class="sheet " id="fruit-bowl">
 <div class="head">
@@ -583,9 +567,8 @@
 <div class="step"><span class="num">3</span><span>Dice the pears straight into the juice and toss, so they do not brown.</span></div>
 <div class="step"><span class="num">4</span><span>Cover and chill for at least <strong>30 minutes</strong>, up to <strong>3 hours</strong>.</span></div>
 <div class="step"><span class="num">5</span><span>Slice in the bananas shortly before serving and toss gently.</span></div>
-<p class="lisa"><b>For Lisa</b>Fine as written.</p>
 </div></article>
 
-<!-- published: v2 @ 2026-12-21T17:05:16Z -->
+<!-- published: v3 @ 2026-12-21T18:12:18Z -->
 </body>
 </html>
