@@ -21,15 +21,16 @@
   h4 { font-size: 11pt; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.7em 0 0.25em; break-after: avoid; }
   p { margin: 0.25em 0; }
   .head { display: grid; grid-template-columns: 1fr 1.5in; gap: 0 0.25in; }
-  figure.draw { grid-column: 2; grid-row: 1; width: 1.5in; height: 1.5in; margin: 0; }
+  figure.draw { grid-column: 2; grid-row: 1; width: 1.5in; height: 1.5in; margin: 0; position: relative; }
+  figure.draw svg.flag { position: absolute; left: -0.08in; top: -0.02in; width: 0.42in; height: 0.46in; background: transparent; }
   figure.draw img { display: block; width: 100%; height: 100%; object-fit: contain; }
   ul.equip { columns: 2; column-gap: 0.3in; margin: 0; padding-left: 1.2em; font-size: 11pt; }
   ul.equip li { break-inside: avoid; }
   .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.35in; }
   .pair.one { grid-template-columns: 1fr; }
   table.kv { font-size: 11pt; }
-  table.kv td { padding: 0.06em 0; }
-  table.kv td.k { width: 1%; white-space: nowrap; padding-right: 0.9em; font-size: 0.82em; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; vertical-align: baseline; }
+  table.kv td { padding: 0.06em 0; vertical-align: baseline; font-variant-numeric: tabular-nums; }
+  table.kv td.k { width: 1%; white-space: nowrap; padding-right: 1.2em; font-size: 0.82em; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; }
   .sub { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14pt; margin: 0.15em 0 0.5em; }
   .meta { font-size: 11.5pt; margin: 0.2em 0; }
   .meta b { font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5em; }
@@ -75,13 +76,41 @@
   .guest .dish { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 12.5pt; margin: 0.3em 0 0; }
   .guest .desc { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 10pt; margin: 0; }
   .kicker { font-size: 10.5pt; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 0.1em; }
-  .kitchen ul.conf { font-size: 9.5pt; line-height: 1.22; }
+  .kitchen ul.conf { font-size: 8.5pt; line-height: 1.2; margin: 0; }
   .kitchen ul.conf li { margin: 0.12em 0; }
+  .kitchen h2 { font-size: 18pt; }
   .kitchen h3 { margin-top: 0.5em; }
-  .kitchen table.time { font-size: 9.5pt; }
-  .kitchen table.time td { padding-top: 0.1em; padding-bottom: 0.1em; }
-  table.stations td.t { width: 1.1in; white-space: normal; }
+  .kitchen .small { font-size: 8.5pt; margin: 0.2em 0; line-height: 1.2; }
+  .kitchen h3 { font-size: 9.5pt; margin-bottom: 0.15em; }
+  .kitchen table.tasks { font-size: 8.5pt; line-height: 1.12; }
+  table.time .refs { font-size: 8.5pt; }
+  table.time .refs a, table.time a { color: #000; white-space: nowrap; }
+  .kitchen table.tasks td { padding-top: 0.02em; padding-bottom: 0.02em; vertical-align: baseline; }
+  .kitchen table.tasks td.pg, .kitchen table.tasks td.du, .kitchen table.tasks td.w { font-size: 8pt; }
+  .kitchen table.tasks tr.grp td { padding-top: 0.3em; }
+  table.tasks td.wh { width: 0.62in; }
+  table.tasks td.pg { width: 1.25in; white-space: nowrap; font-size: 9pt; }
+  table.tasks td.du { width: 0.75in; white-space: nowrap; font-size: 8.5pt; }
+  table.tasks td.w { width: 1.05in; font-size: 8.5pt; }
+  table.tasks a { color: #000; }
+  .who { display: inline-block; min-width: 0.52in; text-align: center; font-size: 7.5pt; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; border: 0.8pt solid #000; padding: 0 0.3em; line-height: 1.15; }
+  .who.C { background: #000; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .who.H { border-style: dashed; }
+  .kitchen table.rounds { font-size: 8.5pt; line-height: 1.15; table-layout: fixed; }
+  .kitchen table.rounds td { padding: 0.12em 0.5em 0.12em 0; vertical-align: top; }
+  .kitchen table.rounds td.t { width: 1.05in; white-space: normal; }
+  .kitchen table.rounds td.t span { font-weight: 400; }
+  table.rounds .who { min-width: 0; font-size: 6.5pt; }
+  table.rounds a { color: #000; }
+  .boxes { gap: 0 0.3in; }
+  .box { border: 1pt solid #000; padding: 0.25em 0.5em; margin-top: 0.4em; font-size: 8.5pt; line-height: 1.2; }
+  .box h4 { margin: 0 0 0.15em; font-size: 9pt; }
+  .box p { margin: 0; }
   table.time { font-size: 10.5pt; line-height: 1.25; }
+  #plan table.time { font-size: 9.5pt; line-height: 1.2; }
+  #plan table.time td { vertical-align: baseline; padding-top: 0.1em; padding-bottom: 0.1em; }
+  #plan table.time td.w { font-size: 8.5pt; width: 1.5in; min-width: 1.5in; }
+  #plan .meta { font-size: 10pt; }
   table.time td { border-bottom: 0.5pt solid #999; padding: 0.17em 0.5em 0.17em 0; }
   table.time th { font-size: 8.5pt; letter-spacing: 0.08em; text-transform: uppercase; padding-right: 0.5em; }
   table.time td.t { width: 0.7in; font-weight: 700; white-space: nowrap; }
@@ -264,6 +293,6 @@
 </ul>
 </article>
 
-<!-- published: v15 @ 2026-12-21T21:08:48Z -->
+<!-- published: v16 @ 2026-12-21T21:21:56Z -->
 </body>
 </html>
