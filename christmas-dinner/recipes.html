@@ -89,6 +89,12 @@
   table.shop td.n i { font-style: italic; }
   table.shop tr.grp td { border-bottom: 1.5pt solid #000; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.55em; }
   .small { font-size: 10.5pt; }
+  .refs { columns: 2; column-gap: 0.4in; font-size: 8.5pt; line-height: 1.25; margin-top: 0.6em; }
+  .refs section { break-inside: avoid; margin-bottom: 0.8em; }
+  .refs h4 { margin: 0 0 0.2em; font-size: 9.5pt; border-bottom: 1pt solid #000; }
+  .refs ul { margin: 0; padding: 0; list-style: none; }
+  .refs li { margin: 0.25em 0; break-inside: avoid; overflow-wrap: anywhere; }
+  .refs h4 a { text-decoration: none; }
   @media (max-width: 600px) { .sheet { padding: 0.25in; } figure.draw { width: 1in; height: 1in; } .head { grid-template-columns: 1fr 1in; } .pair { grid-template-columns: 1fr; } ul.equip { columns: 1; } }
   @media print {
     html { background: #fff; }
@@ -104,7 +110,7 @@
 </head>
 <body>
 
-<p class="bar"><button type="button" onclick="window.print()">Print</button> <a href="index.html">Menu and buy list</a> · <a href="shopping.html">Shopping list</a> · <a href="sources.html">Sources</a> · Prints black on white, Letter or A4. One recipe per page, plan for the day first.</p>
+<p class="bar"><button type="button" onclick="window.print()">Print</button> <a href="index.html">Menu and buy list</a> · <a href="shopping.html">Shopping list</a> · <a href="sources.html">Sources</a> · Prints black on white, Letter or A4. One recipe per page (Jansson's in two versions), plan for the day first, reference recipes in the appendix.</p>
 
 <article class="sheet" id="cover">
 <div class="head">
@@ -126,7 +132,7 @@
 <li>Baked salmon, mustard-honey glaze <span>make</span></li>
 </ul></div>
 <div><h4>Sides</h4><ul>
-<li>Jansson's Temptation <span>make</span></li>
+<li>Jansson's Temptation <span>make, one of two versions</span></li>
 <li>Mashed potatoes <span>make</span></li>
 <li>Brown cabbage <span>make</span></li>
 <li>Roasted Brussels sprouts <span>make</span></li>
@@ -140,8 +146,8 @@
 </div>
 <h3>Oven and stove</h3>
 <ul class="conf">
-<li><strong>Main oven:</strong> meatballs first at <strong>425°F (220°C)</strong> if they are baked, then down to <strong>400°F (200°C)</strong> for the rest of the day. Jansson's (<strong>50-60 minutes</strong>) and the salmon (<strong>18-25 minutes</strong>) overlap for about 20 minutes: Jansson's on the lower rack on a tray, salmon above.</li>
-<li><strong>Meatballs</strong> reheat at <strong>325°F (165°C)</strong>, which the main oven cannot do while it is at 400°F. Use a toaster oven, or a second oven if there is one.</li>
+<li><strong>Main oven:</strong> meatballs first at <strong>425°F</strong> if they are baked, then down to <strong>400°F</strong> for the rest of the day. Jansson's (<strong>50-60 minutes</strong>) and the salmon (<strong>18-25 minutes</strong>) overlap for about 20 minutes: Jansson's on the lower rack on a tray, salmon above.</li>
+<li><strong>Meatballs</strong> reheat at <strong>325°F</strong>, which the main oven cannot do while it is at 400°F. Use a toaster oven, or a second oven if there is one.</li>
 <li><strong>Toast</strong> needs a toaster oven for the last 10 minutes: use the second one, or wait for the meatballs to come out.</li>
 <li><strong>Sprouts</strong> go in the air fryer. If the basket is small they need two batches; the alternative is a tray in the main oven at 400°F for <strong>25-30 minutes</strong>, in at 0 h 40.</li>
 <li><strong>Stove:</strong> three burners are busy at once in the last half hour: mash holding warm, cabbage reheating, gravy pan. The fourth takes the glögg.</li>
@@ -157,25 +163,25 @@
 <tr><td class="t">5 h 30</td><td>Brown cabbage: shred, brown, then braise <strong>1 to 1 1/2 hours</strong> with the lid on.</td><td class="w">Stove, big pot</td></tr>
 <tr><td class="t">5 h 00</td><td>Boil 8 eggs, <strong>10 minutes</strong>. Ice water <strong>10 minutes</strong>, then fridge.</td><td class="w">Stove</td></tr>
 <tr><td class="t">4 h 30</td><td>Salmon: make the glaze, spread it on, cover. It stays in the fridge until it bakes.</td><td class="w">Fridge, flat shelf</td></tr>
-<tr><td class="t">4 h 00</td><td>Meatballs: mix and roll. Bake <strong>12-15 minutes</strong>, or fry in batches on the stove. Cover. Keep 12 for the gravy.</td><td class="w">Oven 425°F (220°C), or stove</td></tr>
+<tr><td class="t">4 h 00</td><td>Meatballs: mix and roll. Bake <strong>12-15 minutes</strong>, or fry in batches on the stove. Cover. Keep 12 for the gravy.</td><td class="w">Oven 425°F, or stove</td></tr>
 <tr class="grp"><td colspan="3">Afternoon</td></tr>
 <tr><td class="t">3 h 00</td><td>Kale salad: toast the nuts, make, dress, chill. Needs at least <strong>30 minutes</strong> cold.</td><td class="w">Dry pan</td></tr>
 <tr><td class="t">2 h 30</td><td>Fruit bowl, without the bananas. Chill.</td><td class="w"></td></tr>
-<tr><td class="t">2 h 15</td><td>Trim and halve the sprouts. Mash potatoes: peel the Russet and Yukon Gold, <strong>2 2/3 lb (1.2 kg)</strong>; the red ones keep their skin. Cut into cold water.</td><td class="w"></td></tr>
-<tr><td class="t">1 h 50</td><td>Jansson's: soften the onions, peel and cut the potatoes, <strong>2 1/2 lb (1.1 kg)</strong>, layer, pour the cream over. (To peel in all: about <strong>5 lb, 2.3 kg</strong>.) Garlic for the mash into the oven in its foil, <strong>40 minutes</strong>.</td><td class="w">Stove; oven down to 400°F (200°C)</td></tr>
+<tr><td class="t">2 h 15</td><td>Trim and halve the sprouts. Mash potatoes: peel the Russet and Yukon Gold, <strong>2 2/3 lb</strong>; the red ones keep their skin. Cut into cold water.</td><td class="w"></td></tr>
+<tr><td class="t">1 h 50</td><td>Jansson's: soften the onions, peel and cut the potatoes, <strong>2 1/2 lb</strong>, layer, pour the cream over. (To peel in all: about <strong>5 lb</strong>.)</td><td class="w">Stove; oven down to 400°F</td></tr>
 <tr><td class="t">1 h 15</td><td>Jansson's in, <strong>50-60 minutes</strong>.</td><td class="w">Oven, lower rack</td></tr>
 <tr class="grp"><td colspan="3">Last hour</td></tr>
 <tr><td class="t">1 h 00</td><td>Salmon out of the fridge. Potatoes on to boil, <strong>15-20 minutes</strong>. Cream and milk for the mash into the small pan with the butter.</td><td class="w">Stove 1</td></tr>
-<tr><td class="t">0 h 40</td><td>Mash: save a jug of the water, drain, dry, warm the dairy, rice and mash, fold in the garlic. Cover and hold warm. Cabbage on low to reheat. Cream mix for the gravy measured out.</td><td class="w">Stove 1, stove 2</td></tr>
+<tr><td class="t">0 h 40</td><td>Mash: save a cup of the water, drain, dry, warm the dairy, rice and mash. Cover and hold warm. Cabbage on low to reheat. Cream mix for the gravy measured out.</td><td class="w">Stove 1, stove 2</td></tr>
 <tr><td class="t">0 h 35</td><td>Reserved glaze on the salmon; salmon in, <strong>18-25 minutes</strong>. Check at 18.</td><td class="w">Oven, upper rack</td></tr>
-<tr><td class="t">0 h 30</td><td>Meatballs, covered, to reheat, <strong>15-20 minutes</strong>. Shrimp into cold water, <strong>15 minutes</strong>.</td><td class="w">Toaster oven 1, 325°F (165°C)</td></tr>
+<tr><td class="t">0 h 30</td><td>Meatballs, covered, to reheat, <strong>15-20 minutes</strong>. Shrimp into cold water, <strong>15 minutes</strong>.</td><td class="w">Toaster oven 1, 325°F</td></tr>
 <tr><td class="t">0 h 25</td><td>Sprouts in, <strong>12-15 minutes</strong>. Gravy: brown 12 meatballs, make the sauce.</td><td class="w">Air fryer; stove 3</td></tr>
 <tr><td class="t">0 h 15</td><td>Jansson's out when a knife goes through; salmon out when done. Both rest. Glögg on to warm; do not let it boil.</td><td class="w">Stove 4</td></tr>
 <tr><td class="t">0 h 10</td><td>Egg halves, fish plate, cheese. Toast the bread.</td><td class="w">Toaster oven 2</td></tr>
 <tr><td class="t">0 h 05</td><td>Dill and flaky salt on the salmon. Nuts and pomegranate on the salad.</td><td class="w"></td></tr>
 <tr><td class="t">dessert</td><td>Slice the bananas into the fruit bowl.</td><td class="w"></td></tr>
 </tbody></table>
-<p class="small">Amounts, times and temperatures were checked against reference recipes. Recipes follow in menu order, one per page.</p>
+<p class="small">Recipes follow in menu order, one per page. The reference recipes for each dish are in the appendix at the end.</p>
 </article>
 <article class="sheet " id="fish-plate">
 <div class="head">
@@ -183,12 +189,11 @@
 <h2>Cold fish plate</h2>
 <p class="sub">Pickled herring and smoked salmon</p>
 <p class="meta"><b>Makes</b>7 as part of the cold table</p>
-<p class="draft">Checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Large plate or platter</li>
 <li>Small bowls (herring), 1 per kind</li>
-<li>Sieve</li>
+<li>Strainer</li>
 <li>Small forks</li>
 </ul>
 </div>
@@ -196,8 +201,8 @@
 </div>
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
-<tr class="end"><td class="q">2 jars</td><td class="i"><b>Pickled herring, two kinds</b> <span class="n">Brought from Sweden or New York. About 2 oz (50 g) of herring each</span></td><td class="m" rowspan="1">Drained in a sieve, one small bowl per kind</td></tr>
-<tr class="end"><td class="q">8-12 oz (200-300 g)</td><td class="i"><b>Smoked salmon</b></td><td class="m" rowspan="1">Cold in its pack until plating</td></tr>
+<tr class="end"><td class="q">2 jars</td><td class="i"><b>Pickled herring, two kinds</b> <span class="n">Brought from Sweden or New York. About 2 oz of herring each</span></td><td class="m" rowspan="1">Drained in a strainer, one small bowl per kind</td></tr>
+<tr class="end"><td class="q">8-12 oz</td><td class="i"><b>Smoked salmon</b></td><td class="m" rowspan="1">Cold in its pack until plating</td></tr>
 <tr class="end"><td class="q">a few sprigs</td><td class="i"><b>Fresh dill or chives</b> <span class="n">Garnish</span></td><td class="m" rowspan="1">Rinsed and dried, in small sprigs</td></tr>
 </tbody></table>
 <div class="pair">
@@ -220,7 +225,6 @@
 <div>
 <h2>Egg halves with mayo and shrimp</h2>
 <p class="meta"><b>Makes</b>16 halves, about 2 per person</p>
-<p class="draft">Checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Saucepan</li>
@@ -237,8 +241,8 @@
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
 <tr class="end"><td class="q">8</td><td class="i"><b>Eggs</b></td><td class="m" rowspan="1">Boiled and chilled in the shell</td></tr>
-<tr class="end"><td class="q">about 1/3 cup (80 ml)</td><td class="i"><b>Mayonnaise</b> <span class="n">1 teaspoon per half</span></td><td class="m" rowspan="1">In its jar, with the teaspoon</td></tr>
-<tr class="end"><td class="q">8-12 oz (225-340 g)</td><td class="i"><b>Small cooked shrimp (salad shrimp)</b> <span class="n">Cooked, peeled, tail-off. 2-3 per half; the rest go in a bowl next to the plate</span></td><td class="m" rowspan="1">Thawed and patted dry, in a bowl</td></tr>
+<tr class="end"><td class="q">about 1/3 cup</td><td class="i"><b>Mayonnaise</b> <span class="n">1 teaspoon per half</span></td><td class="m" rowspan="1">In its jar, with the teaspoon</td></tr>
+<tr class="end"><td class="q">8-12 oz</td><td class="i"><b>Small cooked shrimp (salad shrimp)</b> <span class="n">Cooked, peeled, tail-off. 2-3 per half; the rest go in a bowl next to the plate</span></td><td class="m" rowspan="1">Thawed and patted dry, in a bowl</td></tr>
 <tr class="end"><td class="q">16 small sprigs</td><td class="i"><b>Fresh dill</b> <span class="n">Chives also work</span></td><td class="m" rowspan="1">Rinsed and dried, in sprigs</td></tr>
 </tbody></table>
 <div class="pair">
@@ -269,7 +273,6 @@
 <h2>Toasted bread and cheese</h2>
 <p class="sub">Jarlsberg or other hard cheese</p>
 <p class="meta"><b>Makes</b>7 as part of the cold table</p>
-<p class="draft">Checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Toaster oven</li>
@@ -284,7 +287,7 @@
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
 <tr class="end"><td class="q">1 loaf</td><td class="i"><b>Good bread for toasting</b> <span class="n">About 2 slices per person</span></td><td class="m" rowspan="1">Sliced, next to the toaster oven</td></tr>
-<tr class="end"><td class="q">about 8 oz (250 g)</td><td class="i"><b>Jarlsberg or other hard cheese</b> <span class="n">Swiss (Emmental), Gruyère or Gouda also work</span></td><td class="m" rowspan="1">Out of the fridge 30 minutes early; sliced</td></tr>
+<tr class="end"><td class="q">about 8 oz</td><td class="i"><b>Jarlsberg or other hard cheese</b> <span class="n">Swiss (Emmental), Gruyère or Gouda also work</span></td><td class="m" rowspan="1">Out of the fridge 30 minutes early; sliced</td></tr>
 </tbody></table>
 <div class="pair">
 <div><h3>Timing</h3><table class="kv"><tbody>
@@ -307,7 +310,7 @@
 <div>
 <h2>Meatballs</h2>
 <p class="meta"><b>Makes</b>about 50 walnut-size meatballs, for 7</p>
-<p class="draft">Family recipe (as dictated), amounts adapted from references.</p>
+<p class="draft">Family recipe, as dictated.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Large mixing bowl (soak)</li>
@@ -317,7 +320,7 @@
 <li>Bowl of cold water (hands)</li>
 <li>2 sheet trays, or a frying pan</li>
 <li>Plate (stove method)</li>
-<li>Oven dish and foil</li>
+<li>Baking dish and foil</li>
 <li>Thermometer, if there is one</li>
 </ul>
 </div>
@@ -325,15 +328,15 @@
 </div>
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
-<tr><td class="q">3/4 cup (1.8 dl)</td><td class="i"><b>Rolled oats or plain breadcrumbs</b> <span class="n">Not steel-cut oats</span></td><td class="m grp" rowspan="2"><b>Soak</b>Stirred together in the large mixing bowl</td></tr>
-<tr class="end"><td class="q">3/4 cup (1.8 dl)</td><td class="i"><b>Plain, unflavoured sparkling water</b> <span class="n">Club soda or seltzer</span></td></tr>
+<tr><td class="q">3/4 cup</td><td class="i"><b>Rolled oats or plain breadcrumbs</b> <span class="n">Not steel-cut oats</span></td><td class="m grp" rowspan="2"><b>Soak</b>Stirred together in the large mixing bowl</td></tr>
+<tr class="end"><td class="q">3/4 cup</td><td class="i"><b>Plain, unflavored sparkling water</b> <span class="n">Club soda or seltzer</span></td></tr>
 <tr class="end"><td class="q">1 large</td><td class="i"><b>Yellow onion</b> <span class="n">Grated raw, with its juice. Or 2 small</span></td><td class="m" rowspan="1">Grated straight into the bowl</td></tr>
 <tr><td class="q">2</td><td class="i"><b>Eggs</b></td><td class="m grp" rowspan="4"><b>Egg mix</b>Measured into one cup, forked together</td></tr>
-<tr><td class="q">2 tbsp</td><td class="i"><b>Soy sauce</b> <span class="n">For colour and depth</span></td></tr>
+<tr><td class="q">2 tbsp</td><td class="i"><b>Soy sauce</b> <span class="n">For color and depth</span></td></tr>
 <tr><td class="q">1 tsp</td><td class="i"><b>Salt</b> <span class="n">Less than usual: the soy is salty</span></td></tr>
 <tr class="end"><td class="q">1/2 tsp</td><td class="i"><b>White pepper</b></td></tr>
-<tr class="end"><td class="q">2 lb (900 g)</td><td class="i"><b>Lean ground beef</b> <span class="n">90/10 or leaner. Or ground turkey</span></td><td class="m" rowspan="1">In the fridge until it goes in</td></tr>
-<tr><td class="q">2 tbsp (30 g)</td><td class="i"><b>Butter</b></td><td class="m grp" rowspan="2"><b>Frying fat</b>By the stove. Stove method only</td></tr>
+<tr class="end"><td class="q">2 lb</td><td class="i"><b>Lean ground beef</b> <span class="n">90/10 or leaner. Or ground turkey</span></td><td class="m" rowspan="1">In the fridge until it goes in</td></tr>
+<tr><td class="q">2 tbsp</td><td class="i"><b>Butter</b></td><td class="m grp" rowspan="2"><b>Frying fat</b>By the stove. Stove method only</td></tr>
 <tr class="end"><td class="q">1 tbsp</td><td class="i"><b>Cooking oil</b></td></tr>
 </tbody></table>
 <div class="pair">
@@ -341,13 +344,13 @@
 <tr><td class="k">Total</td><td>about <strong>1 hour</strong> with the oven</td></tr>
 <tr><td class="k">Soak</td><td><strong>10 min</strong></td></tr>
 <tr><td class="k">Mix and roll</td><td><strong>30 min</strong></td></tr>
-<tr><td class="k">Oven</td><td><strong>12-15 min</strong> at <strong>425°F (220°C)</strong></td></tr>
+<tr><td class="k">Oven</td><td><strong>12-15 min</strong> at <strong>425°F</strong></td></tr>
 <tr><td class="k">Or stove</td><td>about <strong>30 min</strong>; <strong>8-10 min</strong> a batch</td></tr>
-<tr><td class="k">Done at</td><td><strong>160°F (71°C)</strong> beef, <strong>165°F (74°C)</strong> turkey</td></tr>
-<tr><td class="k">Reheat</td><td><strong>15-20 min</strong> at <strong>325°F (165°C)</strong>, covered</td></tr>
+<tr><td class="k">Done at</td><td><strong>160°F</strong> beef, <strong>165°F</strong> turkey</td></tr>
+<tr><td class="k">Reheat</td><td><strong>15-20 min</strong> at <strong>325°F</strong>, covered</td></tr>
 </tbody></table></div>
 <div><h3>Set up</h3><ul class="prep">
-<li>Oven method: oven to <strong>425°F (220°C)</strong>; trays lined with parchment or lightly oiled</li>
+<li>Oven method: oven to <strong>425°F</strong>; trays lined with parchment or lightly oiled</li>
 <li>Stove method: rolled meatballs wait on the plate</li>
 </ul></div>
 </div>
@@ -357,28 +360,27 @@
 <div class="step"><span class="num">2</span><span>Grate the onion into the soak on the coarse side of the grater, juice and all. Stir in the egg mix.</span></div>
 <div class="step"><span class="num">3</span><span>Add the meat and mix with a hand just until even.</span></div>
 <div class="step"><span class="num">4</span><span>The mixture is soft. Too loose to roll: wait <strong>5 minutes</strong> or add 1-2 tbsp more oats or breadcrumbs. To check the salt, microwave a teaspoon for 20 seconds and taste.</span></div>
-<div class="step"><span class="num">5</span><span>With wet hands, roll into walnut-size balls, a heaped tablespoon each (about <strong>1 oz, 25-30 g</strong>).</span></div>
-<div class="step"><span class="num">6</span><span><strong>Oven:</strong> space them out on the trays. Bake <strong>12-15 minutes</strong> at <strong>425°F (220°C)</strong>, swapping the trays halfway, until browned and <strong>160°F (71°C)</strong> inside for beef, <strong>165°F (74°C)</strong> for turkey.</span></div>
+<div class="step"><span class="num">5</span><span>With wet hands, roll into walnut-size balls, a heaped tablespoon each (about <strong>1 oz</strong>).</span></div>
+<div class="step"><span class="num">6</span><span><strong>Oven:</strong> space them out on the trays. Bake <strong>12-15 minutes</strong> at <strong>425°F</strong>, swapping the trays halfway, until browned and <strong>160°F</strong> inside for beef, <strong>165°F</strong> for turkey.</span></div>
 <div class="step"><span class="num">7</span><span><strong>Or stove:</strong> melt a third of the frying fat in the pan over <strong>medium heat</strong>. Fry in 3-4 batches, with room to roll, <strong>8-10 minutes</strong> a batch, shaking the pan often, until browned all round, firm and no longer pink inside. More fat for each batch.</span></div>
-<div class="step"><span class="num">8</span><span>Move them to an oven dish and cover with foil. Scrape any browned juices from the trays into a cup for the gravy. Set a dozen meatballs aside for the gravy.</span></div>
-<div class="step"><span class="num">9</span><span>Shortly before serving, reheat covered, <strong>15-20 minutes</strong> at <strong>325°F (165°C)</strong>, until hot through. Serve with the gravy and lingonberry preserve.</span></div>
+<div class="step"><span class="num">8</span><span>Move them to a baking dish and cover with foil. Scrape any browned juices from the trays into a cup for the gravy. Set a dozen meatballs aside for the gravy.</span></div>
+<div class="step"><span class="num">9</span><span>Shortly before serving, reheat covered, <strong>15-20 minutes</strong> at <strong>325°F</strong>, until hot through. Serve with the gravy and lingonberry preserve.</span></div>
 </div></article>
 <article class="sheet compact" id="pan-sauce-gravy">
 <div class="head">
 <div>
 <h2>Pan sauce gravy</h2>
 <p class="sub">For the meatballs</p>
-<p class="meta"><b>Makes</b>about 2 1/2 cups (6 dl)</p>
-<p class="draft">Checked against 5 reference recipes.</p>
+<p class="meta"><b>Makes</b>about 2 1/2 cups</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Wide frying pan</li>
 <li>Wooden spoon or whisk</li>
-<li>Measuring jug (stock)</li>
+<li>Liquid measuring cup (stock)</li>
 <li>Cup (slurry)</li>
 <li>Cup (cream mix)</li>
 <li>Plate (meatballs)</li>
-<li>Gravy boat or small jug, warmed with hot water</li>
+<li>Gravy boat or small pitcher, warmed with hot water</li>
 </ul>
 </div>
 <figure class="draw"><img src="img/line/pan-sauce-gravy.png" alt="" onerror="this.parentNode.remove()"></figure>
@@ -387,11 +389,11 @@
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
 <tr class="end"><td class="q">1 tbsp</td><td class="i"><b>Cooking oil</b></td><td class="m" rowspan="1">By the stove</td></tr>
 <tr class="end"><td class="q">12</td><td class="i"><b>Cooked meatballs</b> <span class="n">From the meatball batch</span></td><td class="m" rowspan="1">On a plate</td></tr>
-<tr class="end"><td class="q">2 cups (5 dl)</td><td class="i"><b>Stock, chicken or beef</b> <span class="n">The same carton as the cabbage</span></td><td class="m" rowspan="1">Measured in a jug, with any saved tray juices</td></tr>
+<tr class="end"><td class="q">2 cups</td><td class="i"><b>Stock, chicken or beef</b> <span class="n">The same carton as the cabbage</span></td><td class="m" rowspan="1">In the liquid measuring cup, with any saved tray juices</td></tr>
 <tr><td class="q">1 1/2 tbsp</td><td class="i"><b>Cornstarch</b> <span class="n">Or 3 tbsp flour, cooked 1 minute in the pan fat before the stock</span></td><td class="m grp" rowspan="2"><b>Slurry</b>Stirred smooth in a cup</td></tr>
 <tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Cold water</b></td></tr>
-<tr><td class="q">1/2 cup (1.2 dl)</td><td class="i"><b>Cream</b> <span class="n">Same carton as the Jansson's. Non-dairy cream or stock also works</span></td><td class="m grp" rowspan="2"><b>Cream mix</b>Measured into one cup 20 minutes early, to lose the chill</td></tr>
-<tr class="end"><td class="q">1 tsp</td><td class="i"><b>Soy sauce</b> <span class="n">For colour; more to taste</span></td></tr>
+<tr><td class="q">1/2 cup</td><td class="i"><b>Cream</b> <span class="n">Same carton as the Jansson's. Non-dairy cream or stock also works</span></td><td class="m grp" rowspan="2"><b>Cream mix</b>Measured into one cup 20 minutes early, to lose the chill</td></tr>
+<tr class="end"><td class="q">1 tsp</td><td class="i"><b>Soy sauce</b> <span class="n">For color; more to taste</span></td></tr>
 <tr class="end"><td class="q">to taste</td><td class="i"><b>Salt and white pepper</b></td><td class="m" rowspan="1">By the stove, for the end</td></tr>
 </tbody></table>
 <div class="pair one">
@@ -408,7 +410,7 @@
 <div class="step"><span class="num">2</span><span>Pour in the stock and scrape the browned bits loose. Simmer for <strong>5 minutes</strong>.</span></div>
 <div class="step"><span class="num">3</span><span>Stir the slurry again, then whisk it into the simmering stock. Simmer <strong>1-2 minutes</strong>, until it coats a spoon. For a thicker gravy, whisk in another 1/2 tbsp of cornstarch stirred into 1 tbsp of cold water.</span></div>
 <div class="step"><span class="num">4</span><span>Stir in the cream mix and simmer <strong>1 minute</strong> more. Taste, then season with salt and white pepper; the stock and soy sauce are already salty.</span></div>
-<div class="step"><span class="num">5</span><span>Put the browned meatballs back in, or serve the gravy in a jug on the side.</span></div>
+<div class="step"><span class="num">5</span><span>Put the browned meatballs back in, or serve the gravy in the gravy boat on the side.</span></div>
 </div></article>
 <article class="sheet two compact" id="baked-salmon">
 <div class="head">
@@ -416,10 +418,9 @@
 <h2>Baked salmon with mustard-honey glaze</h2>
 <p class="sub">Swedish mustard, honey, dill, lemon and capers</p>
 <p class="meta"><b>Makes</b>7, as the second main</p>
-<p class="draft">Written recipe, checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
-<li>Large baking tray</li>
+<li>Large sheet tray</li>
 <li>Foil</li>
 <li>Small bowl (glaze)</li>
 <li>Whisk</li>
@@ -442,12 +443,12 @@
 <tr><td class="q">1 tbsp</td><td class="i"><b>Olive oil</b></td></tr>
 <tr><td class="q">1 tsp</td><td class="i"><b>Kosher salt</b></td></tr>
 <tr><td class="q">1/2 tsp</td><td class="i"><b>White pepper</b></td></tr>
-<tr><td class="q">1/4 cup (1/2 dl)</td><td class="i"><b>Fresh dill, chopped</b> <span class="n">Stems are fine</span></td></tr>
+<tr><td class="q">1/4 cup</td><td class="i"><b>Fresh dill, chopped</b> <span class="n">Stems are fine</span></td></tr>
 <tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Capers, roughly chopped</b> <span class="n">Drained. Optional but recommended</span></td></tr>
 <tr class="end"><td class="q">2 tsp</td><td class="i"><b>Neutral oil</b></td><td class="m" rowspan="1">Brushed on the foil</td></tr>
-<tr class="end"><td class="q">about 3 lb (1.4 kg)</td><td class="i"><b>Salmon side, skin-on, pin-boned</b> <span class="n">In one piece</span></td><td class="m" rowspan="1">Cold until it is glazed</td></tr>
+<tr class="end"><td class="q">about 3 lb</td><td class="i"><b>Salmon side, skin-on, pin-boned</b> <span class="n">In one piece</span></td><td class="m" rowspan="1">Cold until it is glazed</td></tr>
 <tr class="end"><td class="q">1</td><td class="i"><b>Lemon, in thin rounds</b> <span class="n">Optional</span></td><td class="m" rowspan="1">Sliced, to lay on the glaze</td></tr>
-<tr><td class="q">1/4 cup (1/2 dl)</td><td class="i"><b>Fresh dill leaves</b></td><td class="m grp" rowspan="2"><b>Garnish</b>Set aside together for the end; dill kept cold</td></tr>
+<tr><td class="q">1/4 cup</td><td class="i"><b>Fresh dill leaves</b></td><td class="m grp" rowspan="2"><b>Garnish</b>Set aside together for the end; dill kept cold</td></tr>
 <tr class="end"><td class="q">a pinch</td><td class="i"><b>Flaky sea salt</b></td></tr>
 </tbody></table>
 <div class="brk"><p class="cont">Baked salmon with mustard-honey glaze, continued</p>
@@ -455,14 +456,14 @@
 <div><h3>Timing</h3><table class="kv"><tbody>
 <tr><td class="k">Glaze</td><td>in the <strong>morning</strong>; covered in the fridge until it bakes</td></tr>
 <tr><td class="k">Out of the fridge</td><td><strong>30 min</strong> before baking</td></tr>
-<tr><td class="k">Oven</td><td><strong>400°F (200°C)</strong>; convection <strong>375°F (190°C)</strong></td></tr>
+<tr><td class="k">Oven</td><td><strong>400°F</strong>; convection <strong>375°F</strong></td></tr>
 <tr><td class="k">Bake</td><td><strong>18-25 min</strong>; check at <strong>18</strong></td></tr>
-<tr><td class="k">Done at</td><td><strong>125-130°F (52-54°C)</strong> in the thickest part</td></tr>
+<tr><td class="k">Done at</td><td><strong>125-130°F</strong> in the thickest part</td></tr>
 <tr><td class="k">Rest</td><td><strong>5 min</strong></td></tr>
 <tr><td class="k">Serve</td><td>straight from the oven, or at room temperature</td></tr>
 </tbody></table></div>
 <div><h3>Set up</h3><ul class="prep">
-<li>Large baking tray lined with foil, brushed with the neutral oil</li>
+<li>Large sheet tray lined with foil, brushed with the neutral oil</li>
 <li>Lemon 1 zested, then juiced. Lemon 2 sliced into thin rounds</li>
 <li>Half the dill chopped for the glaze; the other half picked into leaves for the garnish</li>
 </ul></div>
@@ -475,25 +476,81 @@
 <div class="step"><span class="num">3</span><span>Cover the tray loosely with plastic wrap and keep it in the fridge until it is time to bake.</span></div>
 <h4>Bake</h4>
 <div class="step"><span class="num">4</span><span>Take the salmon out <strong>30 minutes</strong> before baking and remove the wrap.</span></div>
-<div class="step"><span class="num">5</span><span>Heat the oven to <strong>400°F (200°C)</strong>; convection <strong>375°F (190°C)</strong>.</span></div>
+<div class="step"><span class="num">5</span><span>Heat the oven to <strong>400°F</strong>; convection <strong>375°F</strong>.</span></div>
 <div class="step"><span class="num">6</span><span>Spoon the reserved glaze over the salmon just before it goes in.</span></div>
-<div class="step"><span class="num">7</span><span>Bake uncovered for <strong>18-25 minutes</strong>. Start checking at <strong>18 minutes</strong>; a 3 lb side about 1 1/2 inches (4 cm) thick usually takes about 22.</span></div>
-<div class="step"><span class="num">8</span><span>It is done at <strong>125-130°F (52-54°C)</strong> in the thickest part, when that part flakes when pressed and the glaze is golden at the edges. The food-safety figure is <strong>145°F (63°C)</strong>, which is firmer. Do not overcook: it keeps cooking off the heat.</span></div>
+<div class="step"><span class="num">7</span><span>Bake uncovered for <strong>18-25 minutes</strong>. Start checking at <strong>18 minutes</strong>; a 3 lb side about 1 1/2 inches thick usually takes about 22.</span></div>
+<div class="step"><span class="num">8</span><span>It is done at <strong>125-130°F</strong> in the thickest part, when that part flakes when pressed and the glaze is golden at the edges. The food-safety figure is <strong>145°F</strong>, which is firmer. Do not overcook: it keeps cooking off the heat.</span></div>
 <div class="step"><span class="num">9</span><span>Rest on the tray for <strong>5 minutes</strong>.</span></div>
 <div class="step"><span class="num">10</span><span>Scatter the garnish over the top. Serve from the tray or slide onto a platter, in large flaked pieces.</span></div>
 </div></div></article>
 <article class="sheet tight" id="janssons-temptation">
 <div class="head">
 <div>
-<h2>Jansson's Temptation</h2>
-<p class="sub">Potato gratin with onion, cream and anchovies</p>
+<h2>Jansson's Temptation, Swedish</h2>
+<p class="sub">Potato gratin with onion, cream and Swedish ansjovis. One of two versions; the other is on the next page</p>
 <p class="meta"><b>Makes</b>7 as a side</p>
-<p class="draft">Checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
-<li>Baking dish, 2 1/2 quarts (2.5 liters) or 9 x 13 inch</li>
+<li>Baking dish, 2 1/2 quarts or 9 x 13 inch</li>
 <li>Frying pan (onions)</li>
-<li>Jug (cream mix)</li>
+<li>Liquid measuring cup (cream mix)</li>
+<li>Small bowl (ansjovis)</li>
+<li>Peeler</li>
+<li>Sharp knife</li>
+<li>Foil</li>
+<li>Sheet tray, under the dish</li>
+</ul>
+</div>
+<figure class="draw"><img src="img/line/janssons-temptation.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Butter</b></td><td class="m" rowspan="1">Soft, at room temperature. Half now, half for the top</td></tr>
+<tr class="end"><td class="q">3</td><td class="i"><b>Yellow onions, thinly sliced</b></td><td class="m" rowspan="1">Sliced thin, by the stove</td></tr>
+<tr class="end"><td class="q">about 2 1/2 lb</td><td class="i"><b>Potatoes, in thin sticks</b> <span class="n">Yukon Gold, or another all-purpose potato</span></td><td class="m" rowspan="1"><strong>PEEL:</strong> all the potatoes. Cut last, not rinsed</td></tr>
+<tr class="end"><td class="q">1 tin</td><td class="i"><b>Swedish ansjovis</b> <span class="n">4.4 oz. Spiced sprat fillets from IKEA, not anchovies</span></td><td class="m" rowspan="1">Tin opened over the measuring cup, so the brine runs into the cream mix. Fillets roughly chopped, in the small bowl</td></tr>
+<tr><td class="q">2 cups</td><td class="i"><b>Cream</b> <span class="n">Heavy or whipping. The rest goes in the gravy</span></td><td class="m grp" rowspan="3"><b>Cream mix</b>Stirred together in the measuring cup</td></tr>
+<tr><td class="q">all of it</td><td class="i"><b>Brine from the ansjovis tin</b> <span class="n">Sweet and spiced. No sugar or vinegar needed</span></td></tr>
+<tr class="end"><td class="q">1/2 tsp</td><td class="i"><b>Salt</b> <span class="n">No more: the fish and the brine are salty</span></td></tr>
+<tr class="end"><td class="q">1/4 tsp</td><td class="i"><b>White pepper</b></td><td class="m" rowspan="1">By the dish, for the layers</td></tr>
+<tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Plain breadcrumbs</b></td><td class="m" rowspan="1">By the dish, for the top</td></tr>
+</tbody></table>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Total</td><td>about <strong>1 h 40</strong></td></tr>
+<tr><td class="k">Cut and layer</td><td><strong>30 min</strong></td></tr>
+<tr><td class="k">Oven</td><td><strong>50-60 min</strong> at <strong>400°F</strong></td></tr>
+<tr><td class="k">Rest</td><td><strong>10 min</strong></td></tr>
+<tr><td class="k">Holds warm</td><td><strong>30 min</strong></td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
+<li><strong>PEEL:</strong> all the potatoes</li>
+<li>Potatoes cut into thin sticks, about 1/4 inch, like thin fries. Do not rinse them after cutting</li>
+<li>Baking dish buttered with a little of the butter</li>
+<li>Oven to <strong>400°F</strong></li>
+</ul></div>
+</div>
+<div class="method">
+<h3>Method</h3>
+<div class="step"><span class="num">1</span><span>Soften the onions in half the butter over medium heat, <strong>8-10 minutes</strong>, without browning.</span></div>
+<div class="step"><span class="num">2</span><span>Layer the buttered dish: half the potatoes, then all the onions and the chopped ansjovis, then the rest of the potatoes. Sprinkle with the white pepper.</span></div>
+<div class="step"><span class="num">3</span><span>Stir the cream mix and pour it over. It should come almost to the top of the potatoes; press them down into it.</span></div>
+<div class="step"><span class="num">4</span><span>Sprinkle the breadcrumbs over the top and dot with the rest of the butter.</span></div>
+<div class="step"><span class="num">5</span><span>Stand the dish on a sheet tray in case it bubbles over.</span></div>
+<div class="step"><span class="num">6</span><span>Bake on the lower rack at <strong>400°F</strong> for <strong>50-60 minutes</strong>, until a knife goes through the middle with no resistance and the top is golden. Cover loosely with foil if it browns too early.</span></div>
+<div class="step"><span class="num">7</span><span>Rest <strong>10 minutes</strong> before serving.</span></div>
+</div></article>
+<article class="sheet tight" id="janssons-temptation-american">
+<div class="head">
+<div>
+<h2>Jansson's Temptation, American</h2>
+<p class="sub">Potato gratin with onion, cream and supermarket anchovies. One of two versions; the other is on the previous page</p>
+<p class="meta"><b>Makes</b>7 as a side</p>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Baking dish, 2 1/2 quarts or 9 x 13 inch</li>
+<li>Frying pan (onions)</li>
+<li>Liquid measuring cup (cream mix)</li>
 <li>Small bowl (anchovies)</li>
 <li>Peeler</li>
 <li>Sharp knife</li>
@@ -505,31 +562,30 @@
 </div>
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
-<tr class="end"><td class="q">2 tbsp (30 g)</td><td class="i"><b>Butter</b></td><td class="m" rowspan="1">Soft, at room temperature. Half now, half for the top</td></tr>
+<tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Butter</b></td><td class="m" rowspan="1">Soft, at room temperature. Half now, half for the top</td></tr>
 <tr class="end"><td class="q">3</td><td class="i"><b>Yellow onions, thinly sliced</b></td><td class="m" rowspan="1">Sliced thin, by the stove</td></tr>
-<tr class="end"><td class="q">about 2 1/2 lb (1.1 kg)</td><td class="i"><b>Potatoes, in thin sticks</b> <span class="n">Yukon Gold, or another all-purpose potato</span></td><td class="m" rowspan="1"><strong>PEEL:</strong> all the potatoes. Cut last, not rinsed</td></tr>
-<tr class="end"><td class="q">1 tin</td><td class="i"><b>Anchovy fillets in oil</b> <span class="n">2 oz (56 g), about 10. Saltier than ansjovis, so half the usual weight</span></td><td class="m" rowspan="1">Drained and roughly chopped, in a small bowl</td></tr>
-<tr><td class="q">2 cups (5 dl)</td><td class="i"><b>Cream</b> <span class="n">Heavy or whipping. The rest goes in the gravy</span></td><td class="m grp" rowspan="3"><b>Cream mix</b>Stirred together in a jug</td></tr>
+<tr class="end"><td class="q">about 2 1/2 lb</td><td class="i"><b>Potatoes, in thin sticks</b> <span class="n">Yukon Gold, or another all-purpose potato</span></td><td class="m" rowspan="1"><strong>PEEL:</strong> all the potatoes. Cut last, not rinsed</td></tr>
+<tr class="end"><td class="q">1 tin</td><td class="i"><b>Anchovy fillets in oil</b> <span class="n">2 oz, about 10. Stronger and saltier than ansjovis, so half the weight</span></td><td class="m" rowspan="1">Drained of the oil, roughly chopped, in the small bowl</td></tr>
+<tr><td class="q">2 cups</td><td class="i"><b>Cream</b> <span class="n">Heavy or whipping. The rest goes in the gravy</span></td><td class="m grp" rowspan="4"><b>Cream mix</b>Stirred together in the measuring cup</td></tr>
 <tr><td class="q">1/2 tsp</td><td class="i"><b>Salt</b> <span class="n">No more: the anchovies are salty</span></td></tr>
-<tr class="end"><td class="q">1 tsp each</td><td class="i"><b>Sugar and vinegar</b> <span class="n">In place of the sweet ansjovis brine</span></td></tr>
+<tr><td class="q">1 tsp</td><td class="i"><b>Sugar</b> <span class="n">With the vinegar, in place of the sweet ansjovis brine</span></td></tr>
+<tr class="end"><td class="q">1 tsp</td><td class="i"><b>Vinegar</b></td></tr>
 <tr class="end"><td class="q">1/4 tsp</td><td class="i"><b>White pepper</b></td><td class="m" rowspan="1">By the dish, for the layers</td></tr>
 <tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Plain breadcrumbs</b></td><td class="m" rowspan="1">By the dish, for the top</td></tr>
-<tr><td class="alt" colspan="3">If IKEA has Swedish ansjovis (spiced sprat fillets, not anchovies)</td></tr>
-<tr class="end"><td class="q">1 tin</td><td class="i"><b>Swedish ansjovis</b> <span class="n">4.4 oz (125 g). Use all the fish</span></td><td class="m" rowspan="1">Replaces the anchovies. Brine into the cream mix; no sugar or vinegar</td></tr>
 </tbody></table>
 <div class="pair">
 <div><h3>Timing</h3><table class="kv"><tbody>
 <tr><td class="k">Total</td><td>about <strong>1 h 40</strong></td></tr>
 <tr><td class="k">Cut and layer</td><td><strong>30 min</strong></td></tr>
-<tr><td class="k">Oven</td><td><strong>50-60 min</strong> at <strong>400°F (200°C)</strong></td></tr>
+<tr><td class="k">Oven</td><td><strong>50-60 min</strong> at <strong>400°F</strong></td></tr>
 <tr><td class="k">Rest</td><td><strong>10 min</strong></td></tr>
 <tr><td class="k">Holds warm</td><td><strong>30 min</strong></td></tr>
 </tbody></table></div>
 <div><h3>Set up</h3><ul class="prep">
 <li><strong>PEEL:</strong> all the potatoes</li>
-<li>Potatoes cut into thin sticks, about 1/4 inch (5 mm), like thin fries. Do not rinse them after cutting</li>
+<li>Potatoes cut into thin sticks, about 1/4 inch, like thin fries. Do not rinse them after cutting</li>
 <li>Baking dish buttered with a little of the butter</li>
-<li>Oven to <strong>400°F (200°C)</strong></li>
+<li>Oven to <strong>400°F</strong></li>
 </ul></div>
 </div>
 <div class="method">
@@ -539,7 +595,7 @@
 <div class="step"><span class="num">3</span><span>Stir the cream mix and pour it over. It should come almost to the top of the potatoes; press them down into it.</span></div>
 <div class="step"><span class="num">4</span><span>Sprinkle the breadcrumbs over the top and dot with the rest of the butter.</span></div>
 <div class="step"><span class="num">5</span><span>Stand the dish on a sheet tray in case it bubbles over.</span></div>
-<div class="step"><span class="num">6</span><span>Bake on the lower rack at <strong>400°F (200°C)</strong> for <strong>50-60 minutes</strong>, until a knife goes through the middle with no resistance and the top is golden. Cover loosely with foil if it browns too early.</span></div>
+<div class="step"><span class="num">6</span><span>Bake on the lower rack at <strong>400°F</strong> for <strong>50-60 minutes</strong>, until a knife goes through the middle with no resistance and the top is golden. Cover loosely with foil if it browns too early.</span></div>
 <div class="step"><span class="num">7</span><span>Rest <strong>10 minutes</strong> before serving.</span></div>
 </div></article>
 <article class="sheet tight" id="mashed-potatoes">
@@ -547,16 +603,14 @@
 <div>
 <h2>Mashed potatoes</h2>
 <p class="meta"><b>Makes</b>7 as a side</p>
-<p class="draft">Amounts checked against 5 reference recipes; method adapted from a friend's recipe.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Large pot with lid, colander</li>
 <li>Peeler</li>
-<li>Jug (saved boil water)</li>
+<li>Liquid measuring cup (saved boil water)</li>
 <li>Potato ricer, or mash it all with the masher</li>
 <li>Large bowl (riced half)</li>
 <li>Small pan (warm dairy)</li>
-<li>Foil (garlic)</li>
 <li>Wooden spoon or spatula</li>
 </ul>
 </div>
@@ -564,21 +618,18 @@
 </div>
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
-<tr><td class="q">about 1 1/3 lb (600 g)</td><td class="i"><b>Russet potatoes</b></td><td class="m grp" rowspan="3"><b>Potatoes</b><strong>PEEL:</strong> Russet, Yukon Gold. <strong>KEEP SKIN:</strong> red</td></tr>
-<tr><td class="q">about 1 1/3 lb (600 g)</td><td class="i"><b>Yukon Gold potatoes</b></td></tr>
-<tr class="end"><td class="q">about 1/3 lb (150 g)</td><td class="i"><b>Red potatoes</b></td></tr>
+<tr><td class="q">about 1 1/3 lb</td><td class="i"><b>Russet potatoes</b></td><td class="m grp" rowspan="3"><b>Potatoes</b><strong>PEEL:</strong> Russet, Yukon Gold. <strong>KEEP SKIN:</strong> red</td></tr>
+<tr><td class="q">about 1 1/3 lb</td><td class="i"><b>Yukon Gold potatoes</b></td></tr>
+<tr class="end"><td class="q">about 1/3 lb</td><td class="i"><b>Red potatoes</b></td></tr>
 <tr class="end"><td class="q">1 tbsp</td><td class="i"><b>Salt</b> <span class="n">No more: some of the water goes in the mash</span></td><td class="m" rowspan="1">Into the pot of cold water</td></tr>
-<tr><td class="q">1 1/2 sticks (170 g)</td><td class="i"><b>Butter</b></td><td class="m grp" rowspan="4"><b>Warm dairy</b>Butter at room temperature. All together in the small pan, warmed until it melts</td></tr>
-<tr><td class="q">1/2 cup (1.2 dl)</td><td class="i"><b>Heavy cream</b> <span class="n">From the same carton as the Jansson's</span></td></tr>
-<tr><td class="q">1/4 cup (0.6 dl)</td><td class="i"><b>Milk</b> <span class="n">Regular dairy milk</span></td></tr>
+<tr><td class="q">1 1/2 sticks</td><td class="i"><b>Butter</b></td><td class="m grp" rowspan="4"><b>Warm dairy</b>Butter at room temperature. All together in the small pan, warmed until it melts</td></tr>
+<tr><td class="q">1/2 cup</td><td class="i"><b>Heavy cream</b> <span class="n">From the same carton as the Jansson's</span></td></tr>
+<tr><td class="q">1/4 cup</td><td class="i"><b>Milk</b> <span class="n">Regular dairy milk</span></td></tr>
 <tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Crème fraîche or sour cream</b> <span class="n">Optional, if there is some</span></td></tr>
-<tr><td class="q">1 head</td><td class="i"><b>Garlic</b></td><td class="m grp" rowspan="2"><b>Roasted garlic</b>Roasted in the foil, then cooled</td></tr>
-<tr class="end"><td class="q">1 tsp</td><td class="i"><b>Olive oil</b></td></tr>
 <tr class="end"><td class="q">to taste</td><td class="i"><b>Salt and white pepper</b></td><td class="m" rowspan="1">By the stove, for the end</td></tr>
 </tbody></table>
 <div class="pair">
 <div><h3>Timing</h3><table class="kv"><tbody>
-<tr><td class="k">Garlic</td><td><strong>40 min</strong> at <strong>400°F (200°C)</strong>, in foil</td></tr>
 <tr><td class="k">Start</td><td>about <strong>1 hour</strong> before serving</td></tr>
 <tr><td class="k">Boil</td><td><strong>15-20 min</strong></td></tr>
 <tr><td class="k">Dry</td><td><strong>2 min</strong> in the pot, on low heat</td></tr>
@@ -587,23 +638,20 @@
 </tbody></table></div>
 <div><h3>Set up</h3><ul class="prep">
 <li><strong>PEEL:</strong> Russet, Yukon Gold. <strong>KEEP SKIN:</strong> red</li>
-<li>All cut into chunks, about 1 1/2 inches (4 cm), into the pot of cold water</li>
-<li>Garlic: top sliced off, oiled, wrapped in the foil</li>
+<li>All cut into chunks, about 1 1/2 inches, into the pot of cold water</li>
 <li>Butter out of the fridge in the morning; cream and milk when the potatoes go on</li>
 </ul></div>
 </div>
 <div class="method">
 <h3>Method</h3>
-<div class="step"><span class="num">1</span><span>Roast the garlic in its foil for <strong>40 minutes</strong> at <strong>400°F (200°C)</strong>, until soft. Let it cool.</span></div>
-<div class="step"><span class="num">2</span><span>Put the potatoes in the cold water with the salt and bring to a boil. Simmer <strong>15-20 minutes</strong>, until a knife slides in easily.</span></div>
-<div class="step"><span class="num">3</span><span>Scoop a jug of the boil water and keep it. Drain the potatoes well.</span></div>
-<div class="step"><span class="num">4</span><span>Return them to the pot over low heat for <strong>2 minutes</strong>, shaking the pot, until they look dry and floury.</span></div>
-<div class="step"><span class="num">5</span><span>Warm the dairy in the small pan until the butter has melted. Do not let it boil.</span></div>
-<div class="step"><span class="num">6</span><span>Press <strong>half</strong> the potatoes through the ricer into the bowl. Roughly mash the other half in the pot, then tip the riced half back in. No ricer: mash it all with the masher.</span></div>
-<div class="step"><span class="num">7</span><span>Fold in the warm dairy, a third at a time. Fold, do not beat. Too stiff: fold in the saved boil water, a splash at a time.</span></div>
-<div class="step"><span class="num">8</span><span>For a plain portion, take it out now. Squeeze the roasted garlic out of its skins and fold it in.</span></div>
-<div class="step"><span class="num">9</span><span>Taste, then season with salt and white pepper. The boil water has already added salt.</span></div>
-<div class="step"><span class="num">10</span><span>Cover and keep warm on the lowest heat, or in an oven at <strong>200°F (95°C)</strong>. Fold in a splash of warm milk or saved water before serving if it has stiffened.</span></div>
+<div class="step"><span class="num">1</span><span>Put the potatoes in the cold water with the salt and bring to a boil. Simmer <strong>15-20 minutes</strong>, until a knife slides in easily.</span></div>
+<div class="step"><span class="num">2</span><span>Scoop a measuring cup of the boil water and keep it. Drain the potatoes well.</span></div>
+<div class="step"><span class="num">3</span><span>Return them to the pot over low heat for <strong>2 minutes</strong>, shaking the pot, until they look dry and floury.</span></div>
+<div class="step"><span class="num">4</span><span>Warm the dairy in the small pan until the butter has melted. Do not let it boil.</span></div>
+<div class="step"><span class="num">5</span><span>Press <strong>half</strong> the potatoes through the ricer into the bowl. Roughly mash the other half in the pot, then add the riced half back in. No ricer: mash it all with the masher.</span></div>
+<div class="step"><span class="num">6</span><span>Fold in the warm dairy, a third at a time. Fold, do not beat. Too stiff: fold in the saved boil water, a splash at a time.</span></div>
+<div class="step"><span class="num">7</span><span>Taste, then season with salt and white pepper. The boil water has already added salt.</span></div>
+<div class="step"><span class="num">8</span><span>Cover and keep warm on the lowest heat, or in an oven at <strong>200°F</strong>. Fold in a splash of warm milk or saved water before serving if it has stiffened.</span></div>
 </div></article>
 <article class="sheet compact" id="brown-cabbage">
 <div class="head">
@@ -611,14 +659,13 @@
 <h2>Brown cabbage (brunkål)</h2>
 <p class="sub">White cabbage browned with sugar, then slowly braised</p>
 <p class="meta"><b>Makes</b>7 as a small side</p>
-<p class="draft">Checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Largest heavy pot with a lid</li>
 <li>Wooden spoon</li>
 <li>Sharp knife</li>
 <li>Large bowl (cabbage)</li>
-<li>Jug (braise)</li>
+<li>Liquid measuring cup (braise)</li>
 </ul>
 </div>
 <figure class="draw"><img src="img/line/brown-cabbage.png" alt="" onerror="this.parentNode.remove()"></figure>
@@ -626,9 +673,9 @@
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
 <tr class="end"><td class="q">3 tbsp</td><td class="i"><b>Cooking oil</b></td><td class="m" rowspan="1">By the stove; half for each batch</td></tr>
-<tr class="end"><td class="q">1 medium head</td><td class="i"><b>White cabbage</b> <span class="n">About 3 lb (1.5 kg)</span></td><td class="m" rowspan="1">Shredded, in a large bowl</td></tr>
+<tr class="end"><td class="q">1 medium head</td><td class="i"><b>White cabbage</b> <span class="n">About 3 lb</span></td><td class="m" rowspan="1">Shredded, in a large bowl</td></tr>
 <tr class="end"><td class="q">3 tbsp</td><td class="i"><b>Brown sugar</b> <span class="n">In place of sirap. Dark brown if possible; 1 tbsp can be molasses (not blackstrap). Maple syrup also works</span></td><td class="m" rowspan="1">Measured, by the stove</td></tr>
-<tr><td class="q">2 cups (5 dl)</td><td class="i"><b>Stock</b> <span class="n">The same carton as the gravy</span></td><td class="m grp" rowspan="2"><b>Braise</b>Stock measured in a jug, salt stirred in</td></tr>
+<tr><td class="q">2 cups</td><td class="i"><b>Stock</b> <span class="n">The same carton as the gravy</span></td><td class="m grp" rowspan="2"><b>Braise</b>Stock in the liquid measuring cup, salt stirred in</td></tr>
 <tr class="end"><td class="q">1 tsp</td><td class="i"><b>Salt</b> <span class="n">Then to taste</span></td></tr>
 <tr class="end"><td class="q">1-2 tbsp</td><td class="i"><b>Vinegar</b> <span class="n">To taste</span></td><td class="m" rowspan="1">By the stove, for the end</td></tr>
 </tbody></table>
@@ -648,7 +695,7 @@
 </div>
 <div class="method">
 <h3>Method</h3>
-<div class="step"><span class="num">1</span><span>Heat half the oil in the pot over medium-high heat. Brown half the cabbage, stirring now and then, <strong>8-10 minutes</strong>, until it has colour. Tip it out and brown the second half in the rest of the oil.</span></div>
+<div class="step"><span class="num">1</span><span>Heat half the oil in the pot over medium-high heat. Brown half the cabbage, stirring now and then, <strong>8-10 minutes</strong>, until it has color. Turn it out and brown the second half in the rest of the oil.</span></div>
 <div class="step"><span class="num">2</span><span>Return all the cabbage to the pot. Stir in the brown sugar and cook <strong>2-3 minutes</strong>, until glossy.</span></div>
 <div class="step"><span class="num">3</span><span>Pour in the braise. Cover and cook over low heat for <strong>1 to 1 1/2 hours</strong>, stirring every 20 minutes, until soft and brown. Add a splash of water if it gets dry.</span></div>
 <div class="step"><span class="num">4</span><span>Take the lid off for the last <strong>15 minutes</strong> so most of the liquid cooks away.</span></div>
@@ -660,7 +707,6 @@
 <div>
 <h2>Roasted Brussels sprouts</h2>
 <p class="meta"><b>Makes</b>7 as a side</p>
-<p class="draft">Checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Air fryer, or a sheet tray in the oven or toaster oven</li>
@@ -672,7 +718,7 @@
 </div>
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
-<tr><td class="q">about 1 1/2 lb (700 g)</td><td class="i"><b>Brussels sprouts, halved</b> <span class="n">On top of the 1/2 lb (200 g) for the kale salad</span></td><td class="m grp" rowspan="3"><b>Sprouts</b>All three in one mixing bowl, tossed</td></tr>
+<tr><td class="q">about 1 1/2 lb</td><td class="i"><b>Brussels sprouts, halved</b> <span class="n">On top of the 1/2 lb for the kale salad</span></td><td class="m grp" rowspan="3"><b>Sprouts</b>All three in one mixing bowl, tossed</td></tr>
 <tr><td class="q">2 tbsp</td><td class="i"><b>Olive oil</b></td></tr>
 <tr class="end"><td class="q">1/2 tsp</td><td class="i"><b>Salt</b> <span class="n">Then to taste</span></td></tr>
 </tbody></table>
@@ -680,20 +726,20 @@
 <div><h3>Timing</h3><table class="kv"><tbody>
 <tr><td class="k">Trim</td><td><strong>10 min</strong>, whenever there is a gap</td></tr>
 <tr><td class="k">Roast</td><td>in the <strong>last 25 min</strong> before serving</td></tr>
-<tr><td class="k">Air fryer</td><td><strong>12-15 min</strong> at <strong>375°F (190°C)</strong></td></tr>
-<tr><td class="k">Or oven</td><td><strong>20-25 min</strong> at <strong>425°F (220°C)</strong></td></tr>
-<tr><td class="k">With the salmon</td><td><strong>25-30 min</strong> at <strong>400°F (200°C)</strong></td></tr>
+<tr><td class="k">Air fryer</td><td><strong>12-15 min</strong> at <strong>375°F</strong></td></tr>
+<tr><td class="k">Or oven</td><td><strong>20-25 min</strong> at <strong>425°F</strong></td></tr>
+<tr><td class="k">With the salmon</td><td><strong>25-30 min</strong> at <strong>400°F</strong></td></tr>
 </tbody></table></div>
 <div><h3>Set up</h3><ul class="prep">
 <li>Sprouts trimmed and halved; loose outer leaves removed. Dry them well</li>
-<li>Air fryer to <strong>375°F (190°C)</strong>, or oven to <strong>425°F (220°C)</strong></li>
+<li>Air fryer to <strong>375°F</strong>, or oven to <strong>425°F</strong></li>
 </ul></div>
 </div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Toss the sprouts with the olive oil and salt in a bowl.</span></div>
-<div class="step"><span class="num">2</span><span>Air fryer: <strong>375°F (190°C)</strong> for <strong>12-15 minutes</strong>, shaking the basket halfway, in two batches if the basket is crowded.</span></div>
-<div class="step"><span class="num">3</span><span>Or oven: cut side down on a sheet tray at <strong>425°F (220°C)</strong> for <strong>20-25 minutes</strong>. At <strong>400°F (200°C)</strong>, alongside the salmon, allow <strong>25-30 minutes</strong>.</span></div>
+<div class="step"><span class="num">2</span><span>Air fryer: <strong>375°F</strong> for <strong>12-15 minutes</strong>, shaking the basket halfway, in two batches if the basket is crowded.</span></div>
+<div class="step"><span class="num">3</span><span>Or oven: cut side down on a sheet tray at <strong>425°F</strong> for <strong>20-25 minutes</strong>. At <strong>400°F</strong>, alongside the salmon, allow <strong>25-30 minutes</strong>.</span></div>
 <div class="step"><span class="num">4</span><span>They are done when browned at the edges and tender when pierced. Taste for salt and serve hot.</span></div>
 </div></article>
 <article class="sheet tight" id="kale-salad">
@@ -702,7 +748,6 @@
 <h2>Christmas kale salad</h2>
 <p class="sub">With orange, pomegranate and hazelnuts</p>
 <p class="meta"><b>Makes</b>7 as a small side</p>
-<p class="draft">Written recipe, checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Large salad bowl (kale)</li>
@@ -718,12 +763,12 @@
 </div>
 <h3>Ingredients</h3>
 <table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
-<tr class="end"><td class="q">2 oz (50 g)</td><td class="i"><b>Hazelnuts</b> <span class="n">A handful. Almonds or pecans also work</span></td><td class="m" rowspan="1">Toasted and chopped, for the top</td></tr>
-<tr><td class="q">1 large bunch</td><td class="i"><b>Curly kale</b> <span class="n">9 oz (250 g)</span></td><td class="m grp" rowspan="3"><b>Kale</b>Together in the large salad bowl, massaged</td></tr>
+<tr class="end"><td class="q">2 oz</td><td class="i"><b>Hazelnuts</b> <span class="n">A handful. Almonds or pecans also work</span></td><td class="m" rowspan="1">Toasted and chopped, for the top</td></tr>
+<tr><td class="q">1 large bunch</td><td class="i"><b>Curly kale</b> <span class="n">9 oz</span></td><td class="m grp" rowspan="3"><b>Kale</b>Together in the large salad bowl, massaged</td></tr>
 <tr><td class="q">1 tbsp</td><td class="i"><b>Olive oil</b></td></tr>
 <tr class="end"><td class="q">a good pinch</td><td class="i"><b>Salt</b></td></tr>
-<tr class="end"><td class="q">7 oz (200 g)</td><td class="i"><b>Brussels sprouts, shaved</b></td><td class="m" rowspan="1">Shaved, on the board</td></tr>
-<tr><td class="q">1/3 cup (80 ml)</td><td class="i"><b>Orange juice, with the zest</b> <span class="n">From 1 orange</span></td><td class="m grp" rowspan="7"><b>Dressing</b>Whisked together in one small bowl</td></tr>
+<tr class="end"><td class="q">7 oz</td><td class="i"><b>Brussels sprouts, shaved</b></td><td class="m" rowspan="1">Shaved, on the board</td></tr>
+<tr><td class="q">1/3 cup</td><td class="i"><b>Orange juice, with the zest</b> <span class="n">From 1 orange</span></td><td class="m grp" rowspan="7"><b>Dressing</b>Whisked together in one small bowl</td></tr>
 <tr><td class="q">2 tbsp</td><td class="i"><b>Olive oil</b></td></tr>
 <tr><td class="q">1 tbsp</td><td class="i"><b>Apple cider vinegar or lemon juice</b></td></tr>
 <tr><td class="q">1 tsp</td><td class="i"><b>Honey or maple syrup</b></td></tr>
@@ -731,7 +776,7 @@
 <tr><td class="q">1 pinch</td><td class="i"><b>Ground cinnamon</b> <span class="n">Keep it small</span></td></tr>
 <tr class="end"><td class="q">to taste</td><td class="i"><b>Salt and black pepper</b></td></tr>
 <tr class="end"><td class="q">2</td><td class="i"><b>Oranges, in pieces</b> <span class="n">Blood oranges if available</span></td><td class="m" rowspan="1">Peeled and sliced, on the board</td></tr>
-<tr class="end"><td class="q">1 tub</td><td class="i"><b>Pomegranate seeds, ready-to-eat</b> <span class="n">5 oz (150 g)</span></td><td class="m" rowspan="1">In its tub; a little kept back for the top</td></tr>
+<tr class="end"><td class="q">1 tub</td><td class="i"><b>Pomegranate seeds, ready-to-eat</b> <span class="n">5 oz</span></td><td class="m" rowspan="1">In its tub; a little kept back for the top</td></tr>
 </tbody></table>
 <div class="pair">
 <div><h3>Timing</h3><table class="kv"><tbody>
@@ -743,12 +788,12 @@
 <div><h3>Set up</h3><ul class="prep">
 <li>Kale stripped from the stems, torn into bite-size pieces, rinsed and dried</li>
 <li>Brussels sprouts trimmed and sliced as thinly as possible, raw</li>
-<li>1 orange zested, then squeezed (about 1/3 cup, 80 ml). 2 oranges peeled with a knife and sliced into half-moons</li>
+<li>1 orange zested, then squeezed, about 1/3 cup. 2 oranges peeled with a knife and sliced into half-moons</li>
 </ul></div>
 </div>
 <div class="method">
 <h3>Method</h3>
-<div class="step"><span class="num">1</span><span>Toast the hazelnuts in a dry pan for <strong>5 minutes</strong>, or in the toaster oven at <strong>350°F (175°C)</strong> for <strong>8 minutes</strong>, until fragrant. Rub off the loose skins in a towel and chop roughly.</span></div>
+<div class="step"><span class="num">1</span><span>Toast the hazelnuts in a dry pan for <strong>5 minutes</strong>, or in the toaster oven at <strong>350°F</strong> for <strong>8 minutes</strong>, until fragrant. Rub off the loose skins in a towel and chop roughly.</span></div>
 <div class="step"><span class="num">2</span><span>Massage the kale with its oil and salt in the large bowl for <strong>1-2 minutes</strong>, until it darkens and softens.</span></div>
 <div class="step"><span class="num">3</span><span>Whisk the dressing. Taste: bright and slightly sweet.</span></div>
 <div class="step"><span class="num">4</span><span>Toss the kale and shaved sprouts with the dressing.</span></div>
@@ -762,7 +807,6 @@
 <h2>Cut fruit bowl (fruktsallad)</h2>
 <p class="sub">Orange, pear and banana in orange juice</p>
 <p class="meta"><b>Makes</b>7 as a light dessert</p>
-<p class="draft">Written recipe, checked against 5 reference recipes.</p>
 <h3>Equipment</h3>
 <ul class="equip">
 <li>Serving bowl, with a cover</li>
@@ -801,7 +845,108 @@
 <div class="step"><span class="num">4</span><span>Cover and chill for at least <strong>30 minutes</strong>, up to <strong>3 hours</strong>.</span></div>
 <div class="step"><span class="num">5</span><span>Slice in the bananas shortly before serving and toss gently.</span></div>
 </div></article>
+<article class="sheet" id="appendix">
+<h2>Appendix: reference recipes</h2>
+<p class="meta">The published recipes each dish was compared with. What they span and what changed is on the <a href="sources.html">sources page</a>.</p>
+<div class="refs">
+<section><h4><a href="#fish-plate">Cold fish plate</a></h4><ul>
+<li>Julmat lista: vad har man på julbordet?, <b>Abba</b><br><a href="https://www.abba.se/inspiration/jul/vad-har-man-pa-julbordet/">abba.se/inspiration/jul/vad-har-man-pa-julbordet</a></li>
+<li>Buffé: så mycket mat går det åt, <b>Köket</b><br><a href="https://www.koket.se/buffe-sa-mycket-mat-gar-det-at">koket.se/buffe-sa-mycket-mat-gar-det-at</a></li>
+<li>Little Lessons: Smörgåsbord, <b>ScandiKitchen</b><br><a href="https://www.scandikitchen.co.uk/little-lessons-smorgasbord/">scandikitchen.co.uk/little-lessons-smorgasbord</a></li>
+<li>How much smoked salmon would I need for ...?, <b>Burren Smokehouse</b><br><a href="https://www.burrensmokehouse.com/how-much-smoked-salmon-would-i-need-for/">burrensmokehouse.com/how-much-smoked-salmon-would-i-need-for</a></li>
+<li>Smoked salmon platter, <b>Platings and Pairings</b><br><a href="https://www.platingsandpairings.com/smoked-salmon-platter/">platingsandpairings.com/smoked-salmon-platter</a></li>
+</ul></section>
+<section><h4><a href="#egg-halves-with-shrimp">Egg halves with mayo and shrimp</a></h4><ul>
+<li>Ägghalvor (Bonniers kokbok), <b>Köket</b><br><a href="https://www.koket.se/bonniers_kokbok/smaratter_och_tillbehor/agg_och_mejeri/agghalvor">koket.se/bonniers_kokbok/smaratter_och_tillbehor/agg_och_mejeri/agghalvor</a></li>
+<li>Ägghalvor med räkröra, <b>Tasteline</b><br><a href="https://www.tasteline.com/recept/agghalvor-med-rakrora/">tasteline.com/recept/agghalvor-med-rakrora</a></li>
+<li>Ägghalvor med räkröra, <b>Köket</b><br><a href="https://www.koket.se/agghalvor-med-rakrora">koket.se/agghalvor-med-rakrora</a></li>
+<li>Fyllda ägghalvor, <b>Tasteline</b><br><a href="https://www.tasteline.com/recept/fyllda-agghalvor/">tasteline.com/recept/fyllda-agghalvor</a></li>
+<li>Räkcocktail med ägghalva, <b>Köket</b><br><a href="https://www.koket.se/rakcocktail-med-agghalva">koket.se/rakcocktail-med-agghalva</a></li>
+</ul></section>
+<section><h4><a href="#toasted-bread-and-cheese">Toasted bread and cheese</a></h4><ul>
+<li>Hur mycket ost per person?, <b>Arla</b><br><a href="https://www.arla.se/artiklar/hur-mycket-ost-per-person-sa-mycket-ost-bor-du-servera/">arla.se/artiklar/hur-mycket-ost-per-person-sa-mycket-ost-bor-du-servera</a></li>
+<li>Buffé: så mycket mat går det åt, <b>Köket</b><br><a href="https://www.koket.se/buffe-sa-mycket-mat-gar-det-at">koket.se/buffe-sa-mycket-mat-gar-det-at</a></li>
+<li>Jennie Walldéns ostbricka, <b>Köket</b><br><a href="https://www.koket.se/jennie-walldens-ostbricka">koket.se/jennie-walldens-ostbricka</a></li>
+<li>Cheese board, <b>Wisconsin Cheese</b><br><a href="https://www.wisconsincheese.com/about-cheese/cheese-board">wisconsincheese.com/about-cheese/cheese-board</a></li>
+<li>Build a cheese plate, <b>Whole Foods Market</b><br><a href="https://www.wholefoodsmarket.com/department/article/build-cheese-plate">wholefoodsmarket.com/department/article/build-cheese-plate</a></li>
+<li>How much cheese per person for a cheese board, <b>Chowhound</b><br><a href="https://chowhound.com/1757703/how-much-cheese-per-person-for-cheese-board">chowhound.com/1757703/how-much-cheese-per-person-for-cheese-board</a></li>
+</ul></section>
+<section><h4><a href="#meatballs">Meatballs</a></h4><ul>
+<li>Köttbullar i ugn, <b>Arla</b><br><a href="https://www.arla.se/recept/kottbullar-i-ugn/">arla.se/recept/kottbullar-i-ugn</a></li>
+<li>Köttbullar på klassiskt vis, <b>Köket</b><br><a href="https://www.koket.se/kottbullar-pa-klassiskt-vis">koket.se/kottbullar-pa-klassiskt-vis</a></li>
+<li>Hemlagade köttbullar med gräddsås, <b>Köket</b><br><a href="https://www.koket.se/hemlagade-kottbullar-med-graddsas">koket.se/hemlagade-kottbullar-med-graddsas</a></li>
+<li>Köttbullar med potatismos och gräddsås, <b>Köket</b><br><a href="https://www.koket.se/kottbullar-med-potatismos-och-graddsas">koket.se/kottbullar-med-potatismos-och-graddsas</a></li>
+<li>Traditional Swedish meatballs, <b>Visit Sweden</b><br><a href="https://visitsweden.com/what-to-do/food-drink/recipes/traditional-swedish-meatballs-recipe/">visitsweden.com/what-to-do/food-drink/recipes/traditional-swedish-meatballs-recipe</a></li>
+<li>Swedish meatballs (baked; lean beef and turkey), <b>Well Plated</b><br><a href="https://www.wellplated.com/swedish-meatballs/">wellplated.com/swedish-meatballs</a></li>
+<li>Swedish meatballs, <b>RecipeTin Eats</b><br><a href="https://www.recipetineats.com/swedish-meatballs/">recipetineats.com/swedish-meatballs</a></li>
+<li>Jennies bästa köttbullar (soy sauce in the mixture), <b>Köket</b><br><a href="https://www.koket.se/jennies-basta-kottbullar">koket.se/jennies-basta-kottbullar</a></li>
+</ul></section>
+<section><h4><a href="#pan-sauce-gravy">Pan sauce gravy</a></h4><ul>
+<li>Hemlagade köttbullar med gräddsås, <b>Köket</b><br><a href="https://www.koket.se/hemlagade-kottbullar-med-graddsas">koket.se/hemlagade-kottbullar-med-graddsas</a></li>
+<li>Gräddsås till köttbullar, <b>Arla</b><br><a href="https://www.arla.se/recept/graddsas-till-kottbullar/">arla.se/recept/graddsas-till-kottbullar</a></li>
+<li>Traditional Swedish meatballs, <b>Visit Sweden</b><br><a href="https://visitsweden.com/what-to-do/food-drink/recipes/traditional-swedish-meatballs-recipe/">visitsweden.com/what-to-do/food-drink/recipes/traditional-swedish-meatballs-recipe</a></li>
+<li>Köttbullar med potatismos och gräddsås, <b>Köket</b><br><a href="https://www.koket.se/kottbullar-med-potatismos-och-graddsas">koket.se/kottbullar-med-potatismos-och-graddsas</a></li>
+<li>Swedish meatballs, <b>RecipeTin Eats</b><br><a href="https://www.recipetineats.com/swedish-meatballs/">recipetineats.com/swedish-meatballs</a></li>
+<li>Swedish meatballs, <b>Well Plated</b><br><a href="https://www.wellplated.com/swedish-meatballs/">wellplated.com/swedish-meatballs</a></li>
+</ul></section>
+<section><h4><a href="#baked-salmon">Baked salmon with mustard-honey glaze</a></h4><ul>
+<li>Honey mustard salmon, <b>Well Plated</b><br><a href="https://www.wellplated.com/honey-mustard-salmon/">wellplated.com/honey-mustard-salmon</a></li>
+<li>Baked salmon in foil (2 lb side), <b>Well Plated</b><br><a href="https://www.wellplated.com/baked-salmon-in-foil/">wellplated.com/baked-salmon-in-foil</a></li>
+<li>Christmas baked salmon (2.4-3 lb side), <b>RecipeTin Eats</b><br><a href="https://www.recipetineats.com/christmas-baked-salmon/">recipetineats.com/christmas-baked-salmon</a></li>
+<li>Citron- och honungslax med kall dillsås, <b>Köket</b><br><a href="https://www.koket.se/citron-och-honungslax-med-kall-dillsas">koket.se/citron-och-honungslax-med-kall-dillsas</a></li>
+<li>Senaps- och honungsbakad lax, <b>Arla</b><br><a href="https://www.arla.se/recept/senaps--och-honungsbakad-lax/">arla.se/recept/senaps--och-honungsbakad-lax</a></li>
+<li>Dillbakad lax, <b>Köket</b><br><a href="https://www.koket.se/dillbakad-lax-med-senapsstuvad-gronkal-och-potatis">koket.se/dillbakad-lax-med-senapsstuvad-gronkal-och-potatis</a></li>
+</ul></section>
+<section><h4><a href="#janssons-temptation">Jansson's Temptation</a></h4><ul>
+<li>Janssons frestelse, <b>Arla</b><br><a href="https://www.arla.se/recept/janssons-frestelse/">arla.se/recept/janssons-frestelse</a></li>
+<li>Janssons klassiska frestelse, <b>Köket / Abba</b><br><a href="https://www.koket.se/janssons-klassiska-frestelse">koket.se/janssons-klassiska-frestelse</a></li>
+<li>Catarinas godaste Janssons frestelse, <b>Köket</b><br><a href="https://www.koket.se/catarinas-godaste-jansson">koket.se/catarinas-godaste-jansson</a></li>
+<li>Janssons frestelse, Per Morbergs recept, <b>Köket</b><br><a href="https://www.koket.se/morberg-lagar-husmanskost/per-morberg/janssons-frestelse-pa-per-morbergs-vis">koket.se/morberg-lagar-husmanskost/per-morberg/janssons-frestelse-pa-per-morbergs-vis</a></li>
+<li>Klassisk Janssons frestelse, <b>Tasteline</b><br><a href="https://www.tasteline.com/recept/klassisk-janssons-frestelse/">tasteline.com/recept/klassisk-janssons-frestelse</a></li>
+<li>Jansson's Temptation, <b>Nigella Lawson</b><br><a href="https://www.nigella.com/recipes/janssons-temptation">nigella.com/recipes/janssons-temptation</a></li>
+<li>Jansson's Temptation, <b>Saveur</b><br><a href="https://www.saveur.com/article/Recipes/Janssons-Temptation/">saveur.com/article/Recipes/Janssons-Temptation</a></li>
+<li>Jansson's Temptation, <b>ScandiKitchen</b><br><a href="https://www.scandikitchen.co.uk/recipe-janssons-temptation-2/">scandikitchen.co.uk/recipe-janssons-temptation-2</a></li>
+<li>Jansson's temptation, <b>Scandicuisine</b><br><a href="https://scandicuisine.com/janssons-temptation/">scandicuisine.com/janssons-temptation</a></li>
+<li>Swedish Christmas classic: Jansson's Temptation, <b>Honest Cooking</b><br><a href="https://honestcooking.com/swedish-christmas-classic-janssons-temptation-recipe">honestcooking.com/swedish-christmas-classic-janssons-temptation-recipe</a></li>
+</ul></section>
+<section><h4><a href="#mashed-potatoes">Mashed potatoes</a></h4><ul>
+<li>Potatismos (grundrecept), <b>Arla</b><br><a href="https://www.arla.se/recept/grundrecept-potatismos/">arla.se/recept/grundrecept-potatismos</a></li>
+<li>Grundrecept till potatismos, <b>Köket</b><br><a href="https://www.koket.se/grundrecept-till-potatismos">koket.se/grundrecept-till-potatismos</a></li>
+<li>Köttbullar med potatismos och gräddsås, <b>Köket</b><br><a href="https://www.koket.se/kottbullar-med-potatismos-och-graddsas">koket.se/kottbullar-med-potatismos-och-graddsas</a></li>
+<li>Best mashed potatoes, <b>Love and Lemons</b><br><a href="https://www.loveandlemons.com/mashed-potatoes/">loveandlemons.com/mashed-potatoes</a></li>
+<li>Creamy mashed potato, <b>RecipeTin Eats</b><br><a href="https://www.recipetineats.com/mashed-potato/">recipetineats.com/mashed-potato</a></li>
+</ul></section>
+<section><h4><a href="#brown-cabbage">Brown cabbage (brunkål)</a></h4><ul>
+<li>Brunkål, <b>Arla</b><br><a href="https://www.arla.se/recept/brunkal/">arla.se/recept/brunkal</a></li>
+<li>Klassisk brunkål, <b>Köket</b><br><a href="https://www.koket.se/brunkal">koket.se/brunkal</a></li>
+<li>Klassisk brunkål, <b>Tasteline</b><br><a href="https://www.tasteline.com/recept/klassisk-brunkal/">tasteline.com/recept/klassisk-brunkal</a></li>
+<li>Brunkål (with vinegar), <b>Tasteline</b><br><a href="https://www.tasteline.com/recept/brunkal-2-2/">tasteline.com/recept/brunkal-2-2</a></li>
+<li>Ernsts goda brunkål, <b>Köket</b><br><a href="https://www.koket.se/jul-med-ernst/ernst-kirchsteiger/ernsts-goda-brunkal">koket.se/jul-med-ernst/ernst-kirchsteiger/ernsts-goda-brunkal</a></li>
+</ul></section>
+<section><h4><a href="#roasted-brussels-sprouts">Roasted Brussels sprouts</a></h4><ul>
+<li>Air fryer Brussels sprouts, <b>Well Plated</b><br><a href="https://www.wellplated.com/air-fryer-brussels-sprouts/">wellplated.com/air-fryer-brussels-sprouts</a></li>
+<li>Roasted Brussels sprouts, <b>Well Plated</b><br><a href="https://www.wellplated.com/roasted-brussels-sprouts/">wellplated.com/roasted-brussels-sprouts</a></li>
+<li>Roasted Brussels sprouts, <b>Love and Lemons</b><br><a href="https://www.loveandlemons.com/roasted-brussels-sprouts/">loveandlemons.com/roasted-brussels-sprouts</a></li>
+<li>Crispy roasted Brussels sprouts, <b>RecipeTin Eats</b><br><a href="https://www.recipetineats.com/crispy-parmesan-roasted-brussels-sprouts/">recipetineats.com/crispy-parmesan-roasted-brussels-sprouts</a></li>
+<li>Grönkålssallad med pinjenötter (pan-browned sprouts), <b>Köket</b><br><a href="https://www.koket.se/gronkalssallad-med-pinjenotter">koket.se/gronkalssallad-med-pinjenotter</a></li>
+</ul></section>
+<section><h4><a href="#kale-salad">Christmas kale salad</a></h4><ul>
+<li>Grönkålssallad med apelsin, <b>Köket</b><br><a href="https://www.koket.se/gronkalssallad-med-apelsin">koket.se/gronkalssallad-med-apelsin</a></li>
+<li>Grönkålssallad med pinjenötter, <b>Köket</b><br><a href="https://www.koket.se/gronkalssallad-med-pinjenotter">koket.se/gronkalssallad-med-pinjenotter</a></li>
+<li>Grönkålssallad med granatäpple, <b>Köket</b><br><a href="https://www.koket.se/gronkalssallad-med-granatapple">koket.se/gronkalssallad-med-granatapple</a></li>
+<li>Brysselkålssallad med apelsin och granatäpple, <b>Köket</b><br><a href="https://www.koket.se/brysselkalssallad-med-apelsin-och-granatapple">koket.se/brysselkalssallad-med-apelsin-och-granatapple</a></li>
+<li>Christmas salad, <b>Love and Lemons</b><br><a href="https://www.loveandlemons.com/christmas-salad/">loveandlemons.com/christmas-salad</a></li>
+<li>Winter salad with kale and pomegranate, <b>Well Plated</b><br><a href="https://www.wellplated.com/winter-salad-kale-pomegranate-recipe/">wellplated.com/winter-salad-kale-pomegranate-recipe</a></li>
+</ul></section>
+<section><h4><a href="#fruit-bowl">Cut fruit bowl (fruktsallad)</a></h4><ul>
+<li>Färsk fruktsallad, <b>Köket</b><br><a href="https://www.koket.se/farsk-fruktsallad">koket.se/farsk-fruktsallad</a></li>
+<li>Fruktsallad med honung, <b>Köket</b><br><a href="https://www.koket.se/fruktsallad-med-honung">koket.se/fruktsallad-med-honung</a></li>
+<li>Festlig fruktsallad, <b>Köket</b><br><a href="https://www.koket.se/festlig-fruktsallad">koket.se/festlig-fruktsallad</a></li>
+<li>Fruktsallad med apelsin och knaprig müsli, <b>Tasteline</b><br><a href="https://www.tasteline.com/recept/fruktsallad-med-apelsin-och-knaprig-musli/">tasteline.com/recept/fruktsallad-med-apelsin-och-knaprig-musli</a></li>
+<li>Fruktsallad med julsmak, <b>Arla</b><br><a href="https://www.arla.se/recept/fruktsallad-med-julsmak/">arla.se/recept/fruktsallad-med-julsmak</a></li>
+</ul></section>
+</div></article>
 
-<!-- published: v11 @ 2026-12-21T20:39:33Z -->
+<!-- published: v12 @ 2026-12-21T20:50:04Z -->
 </body>
 </html>

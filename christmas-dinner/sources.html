@@ -89,6 +89,12 @@
   table.shop td.n i { font-style: italic; }
   table.shop tr.grp td { border-bottom: 1.5pt solid #000; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.55em; }
   .small { font-size: 10.5pt; }
+  .refs { columns: 2; column-gap: 0.4in; font-size: 8.5pt; line-height: 1.25; margin-top: 0.6em; }
+  .refs section { break-inside: avoid; margin-bottom: 0.8em; }
+  .refs h4 { margin: 0 0 0.2em; font-size: 9.5pt; border-bottom: 1pt solid #000; }
+  .refs ul { margin: 0; padding: 0; list-style: none; }
+  .refs li { margin: 0.25em 0; break-inside: avoid; overflow-wrap: anywhere; }
+  .refs h4 a { text-decoration: none; }
   @media (max-width: 600px) { .sheet { padding: 0.25in; } figure.draw { width: 1in; height: 1in; } .head { grid-template-columns: 1fr 1in; } .pair { grid-template-columns: 1fr; } ul.equip { columns: 1; } }
   @media print {
     html { background: #fff; }
@@ -142,7 +148,7 @@
 </ul>
 <h3 id="meatballs">Meatballs</h3>
 <p class="small"><b>The references span:</b> Per 2 lb (1 kg) of meat: breadcrumbs 1/4 to 1 cup (0.6-2 dl), liquid 1/2 to 1 1/4 cups (1-3 dl; most Swedish ones about 3/4 cup, 2 dl), 2 eggs, salt 2 to 3 teaspoons (12-18 g). About 50 meatballs per kg (Arla: 24 from 500 g; Köket: 25-30). Baked: 425°F (220°C) for 20 minutes at 1 1/2 inches (Well Plated); 435°F (225°C) for 6-8 minutes when small (Arla).</p>
-<p class="small"><b>Ours:</b> Size was "1 tablespoon", which gives about 75 from this much mixture, not the 50 stated: now a heaped tablespoon, walnut-size (about 1 oz, 25-30 g), about 50. Breadcrumbs, eggs, salt (2 tsp, about 1.3%), oven temperature and the safe internal temperatures (160°F beef, 165°F turkey) hold up. The recipe is now Erik's family recipe as dictated on 2026-12-21: oats or breadcrumbs soaked in sparkling water, 1 dl of each per 500 g of meat (3/4 cup of each for 2 lb), in place of the milk; one raw grated onion (grated raw in Köket and RecipeTin Eats too) in place of the chopped fried one; soy sauce for colour, 2 tbsp for 2 lb (Köket, Jennies: 1 1/2 tbsp per 500 g), with the salt cut from 2 tsp to 1 tsp so the total stays about 1.3%. The liquid, 3/4 cup plus the onion juice, is in the middle of the reference range.</p>
+<p class="small"><b>Ours:</b> Size was "1 tablespoon", which gives about 75 from this much mixture, not the 50 stated: now a heaped tablespoon, walnut-size (about 1 oz, 25-30 g), about 50. Breadcrumbs, eggs, salt (2 tsp, about 1.3%), oven temperature and the safe internal temperatures (160°F beef, 165°F turkey) hold up. The recipe is now Erik's family recipe as dictated on 2026-12-21: oats or breadcrumbs soaked in sparkling water, 1 dl of each per 500 g of meat (3/4 cup of each for 2 lb), in place of the milk; one raw grated onion (grated raw in Köket and RecipeTin Eats too) in place of the chopped fried one; soy sauce for color, 2 tbsp for 2 lb (Köket, Jennies: 1 1/2 tbsp per 500 g), with the salt cut from 2 tsp to 1 tsp so the total stays about 1.3%. The liquid, 3/4 cup plus the onion juice, is in the middle of the reference range.</p>
 <p class="small"><b>Note:</b> Every reference uses a beef and pork mix; most Swedish ones fry in butter; several add allspice or put cream in the mixture. Ours is lean beef only, baked or fried, with sparkling water instead of milk and no allspice, by decision. No reference uses sparkling water or oats; those are the family recipe. The stove alternative (butter and a little oil, medium heat, 8-10 minutes a batch at walnut size) is the usual Swedish method; its timing was not checked against the references.</p>
 <ul class="prep">
 <li>Arla: <a href="https://www.arla.se/recept/kottbullar-i-ugn/">Köttbullar i ugn</a></li>
@@ -156,7 +162,7 @@
 </ul>
 <h3 id="pan-sauce-gravy">Pan sauce gravy</h3>
 <p class="small"><b>The references span:</b> For about 2 1/2 cups (6 dl) of liquid: 1 to 1 1/2 tbsp cornstarch (Visit Sweden) or 3 to 4 tbsp flour (RecipeTin Eats, Köket). Stock to cream from 4:1 (Köket, RecipeTin Eats) to 1:1 (Visit Sweden). All four Swedish references season with soy sauce, 1 teaspoon to 1 tablespoon.</p>
-<p class="small"><b>Ours:</b> Cornstarch (1 1/2 tbsp) and the stock to cream ratio (2 cups to 1/2 cup) hold up. The flour alternative was 2 tbsp, too little: now 3 tbsp. Added 1 teaspoon of soy sauce for colour (Erik, 2026-12-21).</p>
+<p class="small"><b>Ours:</b> Cornstarch (1 1/2 tbsp) and the stock to cream ratio (2 cups to 1/2 cup) hold up. The flour alternative was 2 tbsp, too little: now 3 tbsp. Added 1 teaspoon of soy sauce for color (Erik, 2026-12-21).</p>
 <p class="small"><b>Note:</b> Ours starts from stock in a pan with a dozen browned meatballs, since the meatballs are baked and leave no frying pan.</p>
 <ul class="prep">
 <li>Köket: <a href="https://www.koket.se/hemlagade-kottbullar-med-graddsas">Hemlagade köttbullar med gräddsås</a></li>
@@ -179,8 +185,8 @@
 </ul>
 <h3 id="janssons-temptation">Jansson's Temptation</h3>
 <p class="small"><b>The references span:</b> Per 2 1/4 lb (1 kg) of potato: 1-2 onions, 1 tin (125 g) of ansjovis, 2 tins for a strong one (Morberg, Nigella), and 1 2/3 to 2 1/2 cups (4-6 dl) of liquid: cream plus the brine from the tin, often part milk (Morberg, Nigella, ScandiKitchen). 400-435°F (200-225°C) for 45-60 minutes; 1 hour at 400°F in the two English-language ones. Dish 2.5 quarts for 2 3/4 lb potato (Nigella). Salt: none to 1 teaspoon, because the fish is salty.</p>
-<p class="small"><b>Ours:</b> Fish: the recipe said 2 tins of sardines, which no reference uses. Erik's decision (2026-12-21): ordinary US anchovy fillets in oil are the main line, and Swedish ansjovis (spiced, sweet-cured sprats) if IKEA has them. The recipe gives both: 1 tin of anchovies (2 oz / 56 g, about half the fish weight of a tin of ansjovis, because they are stronger and saltier), or 1 tin of ansjovis (125 g) with its brine. Liquid was 1 1/2 cups cream for 2 1/2 lb potato, at the bottom of the range with no brine: now 2 cups, all cream (Erik). Salt is now stated: 1/2 tsp in the cream. Bake time 45-55 minutes changed to 50-60, with a knife test. Potato, onion, butter, breadcrumbs, dish size and temperature hold up.</p>
-<p class="small"><b>Note:</b> The references that discuss it prefer ansjovis, then chopped pickled herring, matjes if possible (Nigella, ScandiKitchen, Scandicuisine, Honest Cooking). On true anchovies they disagree: ScandiKitchen says not to use oil-packed ones, Honest Cooking allows them with a stronger flavour. None gives an amount for anchovies. Half the fish weight, 1/2 tsp of salt, and 1 tsp each of sugar and vinegar in the cream to stand in for the sweet brine are our own adjustment, not from a reference.</p>
+<p class="small"><b>Ours:</b> Fish: the recipe said 2 tins of sardines, which no reference uses. Erik's decision (2026-12-21): ordinary US anchovy fillets in oil are the main line, and Swedish ansjovis (spiced, sweet-cured sprats) if IKEA has them. There are now two complete recipes, one per fish (Erik, 2026-12-21), the same except for the fish and what goes into the cream: 1 tin of anchovies (2 oz / 56 g, about half the fish weight of a tin of ansjovis, because they are stronger and saltier), or 1 tin of ansjovis (125 g) with its brine. Liquid was 1 1/2 cups cream for 2 1/2 lb potato, at the bottom of the range with no brine: now 2 cups, all cream (Erik). Salt is now stated: 1/2 tsp in the cream. Bake time 45-55 minutes changed to 50-60, with a knife test. Potato, onion, butter, breadcrumbs, dish size and temperature hold up.</p>
+<p class="small"><b>Note:</b> The references that discuss it prefer ansjovis, then chopped pickled herring, matjes if possible (Nigella, ScandiKitchen, Scandicuisine, Honest Cooking). On true anchovies they disagree: ScandiKitchen says not to use oil-packed ones, Honest Cooking allows them with a stronger flavor. None gives an amount for anchovies. Half the fish weight, 1/2 tsp of salt, and 1 tsp each of sugar and vinegar in the cream to stand in for the sweet brine are our own adjustment, not from a reference.</p>
 <ul class="prep">
 <li>Arla: <a href="https://www.arla.se/recept/janssons-frestelse/">Janssons frestelse</a></li>
 <li>Köket / Abba: <a href="https://www.koket.se/janssons-klassiska-frestelse">Janssons klassiska frestelse</a></li>
@@ -196,7 +202,7 @@
 <h3 id="mashed-potatoes">Mashed potatoes</h3>
 <p class="small"><b>The references span:</b> For 3 lb (1.4 kg) of potato: butter from 2 tbsp (Köket, Arla) to 1 stick (Love and Lemons), milk from 1/2 cup (RecipeTin Eats) to 2 cups (Köket). Swedish mash is looser and leaner, American richer. Boil 15-20 minutes from cold salted water, 1 tbsp salt in the water; warm the milk. 3 lb serves 6-8.</p>
 <p class="small"><b>Ours:</b> Checked on 2026-12-21: 3 lb potato, 1 stick butter, 3/4 cup of liquid, 15-20 minutes, 1 tbsp salt in the water. The liquid is now 1/2 cup cream and 1/4 cup milk, the same 3/4 cup, and the butter is 1 1/2 sticks (Erik, 2026-12-21), above the reference range.</p>
-<p class="small"><b>Note:</b> The method was then adapted from a friend's recipe: a mix of russet, Yukon Gold and red potatoes, some boil water saved for loosening, the potatoes dried in the pot, half riced and half rough-mashed, all the dairy warmed and folded in, cream as well as milk, and a head of roasted garlic. These additions were not checked against the references.</p>
+<p class="small"><b>Note:</b> The method goes beyond the references: a mix of russet, Yukon Gold and red potatoes, some boil water saved for loosening, the potatoes dried in the pot, half riced and half rough-mashed, all the dairy warmed and folded in, and cream as well as milk. These additions were not checked against the references.</p>
 <ul class="prep">
 <li>Arla: <a href="https://www.arla.se/recept/grundrecept-potatismos/">Potatismos (grundrecept)</a></li>
 <li>Köket: <a href="https://www.koket.se/grundrecept-till-potatismos">Grundrecept till potatismos</a></li>
@@ -248,6 +254,6 @@
 </ul>
 </article>
 
-<!-- published: v10 @ 2026-12-21T20:39:33Z -->
+<!-- published: v11 @ 2026-12-21T20:50:04Z -->
 </body>
 </html>

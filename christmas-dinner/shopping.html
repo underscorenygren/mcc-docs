@@ -89,6 +89,12 @@
   table.shop td.n i { font-style: italic; }
   table.shop tr.grp td { border-bottom: 1.5pt solid #000; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.55em; }
   .small { font-size: 10.5pt; }
+  .refs { columns: 2; column-gap: 0.4in; font-size: 8.5pt; line-height: 1.25; margin-top: 0.6em; }
+  .refs section { break-inside: avoid; margin-bottom: 0.8em; }
+  .refs h4 { margin: 0 0 0.2em; font-size: 9.5pt; border-bottom: 1pt solid #000; }
+  .refs ul { margin: 0; padding: 0; list-style: none; }
+  .refs li { margin: 0.25em 0; break-inside: avoid; overflow-wrap: anywhere; }
+  .refs h4 a { text-decoration: none; }
   @media (max-width: 600px) { .sheet { padding: 0.25in; } figure.draw { width: 1in; height: 1in; } .head { grid-template-columns: 1fr 1in; } .pair { grid-template-columns: 1fr; } ul.equip { columns: 1; } }
   @media print {
     html { background: #fff; }
@@ -113,7 +119,7 @@
 <tr class="grp"><td colspan="4">Fish and meat</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Fresh salmon, one whole side, skin-on</td><td class="a">about 3 lb (1.4 kg)</td><td class="n">In one piece, pin-boned. <i>Baked salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Smoked salmon</td><td class="a">8-12 oz (200-300 g)</td><td class="n"><i>Fish plate</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Lean ground beef</td><td class="a">2 lb (900 g)</td><td class="n">90% lean or leaner (90/10 or 93/7 on the label). Ground turkey if there is no lean beef. <i>Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Ground meat for the meatballs</td><td class="a"><strong>Lean beef:</strong> 2 lb (900 g), 90% lean or leaner (90/10 or 93/7 on the label)</td><td class="n"><strong>No lean beef:</strong> 2 lb (900 g) ground turkey instead. <i>Meatballs</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Small cooked shrimp (salad shrimp)</td><td class="a">8-12 oz (225-340 g) (1 small bag)</td><td class="n">Cooked, peeled, tail-off; frozen is fine. Size 51/60 or smaller. <i>Egg halves</i></td></tr>
 <tr class="grp"><td colspan="4">Dairy and eggs</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Eggs</td><td class="a">10 (1 dozen)</td><td class="n">8 for the egg halves, 2 for the meatballs. <i>Egg halves, Meatballs</i></td></tr>
@@ -131,7 +137,6 @@
 <tr><td class="b"><span></span></td><td class="i">Curly kale</td><td class="a">1 large bunch, about 9 oz (250 g)</td><td class="n"><i>Kale salad</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Fresh dill</td><td class="a">2 bunches</td><td class="n">Chives also work for the garnish, but the salmon needs dill. <i>Baked salmon, Fish plate, Egg halves</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Fresh ginger</td><td class="a">1 small piece</td><td class="n"><i>Kale salad</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Garlic</td><td class="a">1 head</td><td class="n"><i>Mash</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Oranges</td><td class="a">7</td><td class="n">Blood oranges if available. <i>Fruit bowl, Kale salad</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Lemons</td><td class="a">2</td><td class="n"><i>Baked salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Pears</td><td class="a">3</td><td class="n">Ripe but firm. <i>Fruit bowl</i></td></tr>
@@ -145,19 +150,18 @@
 <tr class="grp"><td colspan="4">Shelf items</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Good bread for toasting</td><td class="a">about 14 slices (1 loaf)</td><td class="n">2 slices each. <i>Bread and cheese</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Plain breadcrumbs</td><td class="a">3/4 cup + 2 tbsp (2 dl) (1 small pack)</td><td class="n">Or rolled oats for the meatballs (3/4 cup); the Jansson's still needs 2 tbsp of breadcrumbs. <i>Meatballs, Jansson's</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Plain sparkling water</td><td class="a">3/4 cup (1.8 dl) (1 small bottle or can)</td><td class="n">Club soda or seltzer, unflavoured. <i>Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Plain sparkling water</td><td class="a">3/4 cup (1.8 dl) (1 small bottle or can)</td><td class="n">Club soda or seltzer, unflavored. <i>Meatballs</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Soy sauce</td><td class="a">2 tbsp + 1 tsp (1 small bottle)</td><td class="n"><i>Meatballs</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Stock, chicken or beef</td><td class="a">4 cups (1 liter) (1 quart carton)</td><td class="n">Gravy 2 cups, cabbage 2 cups. <i>Meatballs, Brown cabbage</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Anchovy fillets in oil</td><td class="a">2 oz (56 g) (1 tin)</td><td class="n">Ordinary supermarket anchovies. <i>Jansson's</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Or, if IKEA has it: Swedish ansjovis</td><td class="a">4.4 oz (125 g) (1 tin)</td><td class="n">Spiced sprat fillets. In place of the anchovies; the recipe says what changes. <i>Jansson's</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Maybe: pressed cucumber (pressgurka)</td><td class="a">1 jar, if IKEA has it</td><td class="n">Pickled cucumber. <i>Meatballs</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Fish for the Jansson's: one version gets made</td><td class="a"><strong>Swedish version:</strong> 1 tin Swedish ansjovis, 4.4 oz (125 g) (IKEA)</td><td class="n"><strong>American version:</strong> 1 tin anchovy fillets in oil, 2 oz (56 g), plus 1 tsp sugar and 1 tsp vinegar from the kitchen. The rest of the Jansson's is the same for both and listed once. <i>Jansson's</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Pressed cucumber (pressgurka)</td><td class="a"><strong>IKEA has it:</strong> 1 jar</td><td class="n"><strong>IKEA does not:</strong> nothing, skip it. <i>Meatballs</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Mayonnaise</td><td class="a">1/3 cup (80 ml) (1 small jar)</td><td class="n"><i>Egg halves</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Dijon mustard</td><td class="a">2 tbsp (1 jar)</td><td class="n">5 tbsp if there is no Swedish mustard. <i>Baked salmon</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Dijon mustard</td><td class="a"><strong>With Swedish mustard:</strong> 2 tbsp (1 jar)</td><td class="n"><strong>No Swedish mustard:</strong> 5 tbsp, still 1 jar. <i>Baked salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Honey, runny</td><td class="a">3 tbsp + 1 tsp (1 small jar)</td><td class="n">Clover or acacia. <i>Baked salmon, Kale salad</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Capers</td><td class="a">2 tbsp (1 small jar)</td><td class="n"><i>Baked salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Hazelnuts</td><td class="a">about 2 oz (50 g) (1 small bag)</td><td class="n">A small handful. Almonds or pecans also work. <i>Kale salad</i></td></tr>
 <tr class="grp"><td colspan="4">Check the kitchen first (small amounts)</td></tr>
-<tr><td class="b"><span></span></td><td class="i">Olive oil</td><td class="a">about 1/3 cup (80 ml)</td><td class="n"><i>Baked salmon, Kale salad, Roasted sprouts, Mash</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Olive oil</td><td class="a">about 1/3 cup (80 ml)</td><td class="n"><i>Baked salmon, Kale salad, Roasted sprouts</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Neutral cooking oil</td><td class="a">about 1/3 cup (80 ml)</td><td class="n"><i>Brown cabbage, Meatballs, Baked salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Apple cider vinegar or other vinegar</td><td class="a">about 3 tbsp</td><td class="n"><i>Kale salad, Brown cabbage, Jansson's</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Brown sugar</td><td class="a">3 tbsp</td><td class="n">Dark brown if there is a choice. <i>Brown cabbage</i></td></tr>
@@ -165,16 +169,16 @@
 <tr><td class="b"><span></span></td><td class="i">Cornstarch</td><td class="a">1 1/2 tbsp</td><td class="n">Or 3 tbsp flour. <i>Meatballs</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Salt, white pepper, black pepper</td><td class="a">small amounts</td><td class="n">Flaky sea salt for the salmon if there is some. <i>Baked salmon, Meatballs, Jansson's, Mash, Kale salad</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Ground cinnamon</td><td class="a">a pinch</td><td class="n"><i>Kale salad</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Foil and baking parchment</td><td class="a"></td><td class="n"><i>Baked salmon, Meatballs, Mash</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Foil and baking parchment</td><td class="a"></td><td class="n"><i>Baked salmon, Meatballs</i></td></tr>
 <tr class="grp"><td colspan="4">Brought from Sweden or New York (not bought locally)</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Pickled herring</td><td class="a">2 jars, two kinds</td><td class="n">About 2 oz (50 g) of herring each. Cream-sauce kinds contain dairy. <i>Fish plate</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Lingonberry preserve</td><td class="a">about 1 cup (2.5 dl) (1 jar)</td><td class="n">A jar of 14 oz (400 g) is enough. <i>Meatballs</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Coarse-grain Swedish mustard</td><td class="a">3 tbsp (1 jar)</td><td class="n">Optional: Dijon alone also works. <i>Baked salmon</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Coarse-grain Swedish mustard</td><td class="a"><strong>If there is some:</strong> 3 tbsp (1 jar)</td><td class="n"><strong>If not:</strong> nothing; the Dijon covers it. <i>Baked salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Glögg (mulled wine)</td><td class="a">about 5 cups (1.2 liters) (2 bottles of 750 ml)</td><td class="n">Ready-made, only warmed; not wine plus spices. Two small cups each for 6 adults; 1 bottle gives one each</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Swedish sweets</td><td class="a">a selection</td><td class="n"></td></tr>
 </tbody></table>
 </article>
 
-<!-- published: v11 @ 2026-12-21T20:39:33Z -->
+<!-- published: v12 @ 2026-12-21T20:50:04Z -->
 </body>
 </html>
