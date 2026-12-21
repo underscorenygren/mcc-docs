@@ -20,36 +20,50 @@
   h3 { font-size: 10.5pt; letter-spacing: 0.12em; text-transform: uppercase; margin: 0.9em 0 0.3em; padding-bottom: 0.15em; border-bottom: 1.5pt solid #000; break-after: avoid; }
   h4 { font-size: 11pt; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.7em 0 0.25em; break-after: avoid; }
   p { margin: 0.25em 0; }
-  .head { min-height: 1.5in; }
-  .head::after { content: ""; display: block; clear: both; }
-  figure.draw { float: right; width: 1.5in; height: 1.5in; margin: 0 0 0.1in 0.25in; }
+  .head { display: grid; grid-template-columns: 1fr 1.5in; gap: 0 0.25in; }
+  figure.draw { grid-column: 2; grid-row: 1; width: 1.5in; height: 1.5in; margin: 0; }
   figure.draw img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .head.noimg { min-height: 0; }
+  ul.equip { columns: 2; column-gap: 0.3in; margin: 0; padding-left: 1.2em; font-size: 11pt; }
+  ul.equip li { break-inside: avoid; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.35in; }
+  .pair.one { grid-template-columns: 1fr; }
+  table.kv { font-size: 11pt; }
+  table.kv td { padding: 0.06em 0; }
+  table.kv td.k { width: 1%; white-space: nowrap; padding-right: 0.9em; font-size: 0.82em; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; vertical-align: baseline; }
   .sub { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14pt; margin: 0.15em 0 0.5em; }
   .meta { font-size: 11.5pt; margin: 0.2em 0; }
-  .meta b, .equip b { font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5em; }
-  .draft { display: inline-block; font-size: 10.5pt; font-weight: 700; border: 1.5pt solid #000; padding: 0.1em 0.5em; margin-top: 0.4em; }
+  .meta b { font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5em; }
+  .draft { font-size: 10pt; font-style: italic; margin: 0.1em 0 0; }
   table { width: 100%; border-collapse: collapse; }
   td, th { vertical-align: top; text-align: left; padding: 0.12em 0; }
-  table.ing td { border-bottom: 0.5pt solid #999; }
-  table.ing td.q { width: 33%; text-align: right; padding-right: 0.9em; font-weight: 700; font-variant-numeric: tabular-nums; }
-  table.ing td.i { width: 67%; }
+  table.ing th { font-size: 8.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 0 0.1em; }
+  table.ing th.q { width: 1%; }
+  table.ing th.m { width: 30%; padding-left: 0.7em; }
+  table.ing td { border-bottom: 0.5pt dotted #999; }
+  table.ing tr.end td, table.ing td.m { border-bottom: 0.75pt solid #000; }
+  table.ing td.q { text-align: right; white-space: nowrap; padding-right: 0.9em; font-variant-numeric: tabular-nums; }
+  table.ing td.i b { font-size: 1.06em; }
+  table.ing td.m { padding-left: 0.7em; border-left: 0.5pt solid #999; font-size: 0.92em; vertical-align: middle; }
+  table.ing td.m.grp { border-left: 2.5pt solid #000; }
+  table.ing td.m b { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9em; margin-right: 0.4em; }
   table.ing .n { font-size: 10.5pt; font-style: italic; }
   table.ing td.alt { font-weight: 700; font-size: 10pt; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 0.5em; border-bottom: 1pt solid #000; }
   tr { break-inside: avoid; }
   ul.prep { margin: 0.3em 0 0; padding-left: 1.2em; font-size: 11.5pt; }
   ul.prep li { margin: 0.1em 0; break-inside: avoid; }
-  .equip { font-size: 11.5pt; margin-top: 0.5em; }
   .step { display: grid; grid-template-columns: 2.1em 1fr; margin: 0.35em 0; font-size: 12.5pt; break-inside: avoid; }
   .compact { font-size: 11pt; line-height: 1.28; }
   .compact .step { font-size: 11.5pt; margin: 0.28em 0; }
-  .compact .meta, .compact ul.prep, .compact .equip { font-size: 10.5pt; }
+  .compact .meta, .compact ul.prep, .compact ul.equip, .compact table.kv { font-size: 10.5pt; }
   .compact h3 { margin-top: 0.6em; }
   .tight { font-size: 10.3pt; line-height: 1.24; }
   .tight .step { font-size: 10.8pt; margin: 0.2em 0; }
-  .tight .meta, .tight ul.prep, .tight .equip { font-size: 10pt; }
+  .tight .meta, .tight ul.prep, .tight ul.equip, .tight table.kv { font-size: 10pt; }
   .tight table.ing .n { font-size: 9.5pt; }
-  .tight h3 { margin-top: 0.5em; }
+  .tight h3 { margin-top: 0.4em; }
+  .tight table.ing td { padding-top: 0.05em; padding-bottom: 0.05em; }
+  .tight ul.equip { columns: 3; column-gap: 0.2in; }
+  .tight .step .num { font-size: 12.5pt; }
   .tight .sub { font-size: 12.5pt; margin-bottom: 0.3em; }
   .step .num { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15pt; line-height: 1.15; }
   .cont { display: none; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 16pt; }
@@ -75,14 +89,14 @@
   table.shop td.n i { font-style: italic; }
   table.shop tr.grp td { border-bottom: 1.5pt solid #000; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.55em; }
   .small { font-size: 10.5pt; }
-  @media (max-width: 600px) { .sheet { padding: 0.25in; } figure.draw { width: 1in; height: 1in; } .head { min-height: 0; } }
+  @media (max-width: 600px) { .sheet { padding: 0.25in; } figure.draw { width: 1in; height: 1in; } .head { grid-template-columns: 1fr 1in; } .pair { grid-template-columns: 1fr; } ul.equip { columns: 1; } }
   @media print {
     html { background: #fff; }
     body { padding: 0; }
     .bar { display: none; }
     .sheet { max-width: none; margin: 0; padding: 0; border: 0; }
     .sheet + .sheet, .newpage { break-before: page; }
-    .two .method { break-before: page; }
+    .two .brk { break-before: page; }
     a { text-decoration: none; }
     .two .cont { display: block; }
   }
@@ -94,9 +108,11 @@
 
 <article class="sheet" id="cover">
 <div class="head">
-<figure class="draw"><img src="img/line/cover.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h1>Christmas Dinner</h1>
 <p class="sub">December 24, 2026 · 7 people (6 adults, one 4-year-old)</p>
+</div>
+<figure class="draw"><img src="img/line/cover.png" alt="" onerror="this.parentNode.remove()"></figure>
 </div>
 <h3>The menu</h3>
 <div class="glance">
@@ -162,25 +178,36 @@
 </article>
 <article class="sheet " id="fish-plate">
 <div class="head">
-<figure class="draw"><img src="img/line/pickled-herring.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Cold fish plate</h2>
 <p class="sub">Pickled herring and smoked salmon</p>
 <p class="meta"><b>Makes</b>7 as part of the cold table</p>
-<p class="meta"><b>Timing</b>No cooking, <strong>5 minutes</strong>. Can be plated up to <strong>1 hour</strong> early, covered, in the fridge.</p>
 <p class="draft">Checked against 5 reference recipes.</p>
-</div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">2 jars</td><td class="i">Pickled herring, two kinds <span class="n">Brought from Sweden or New York. About 2 oz (50 g) of herring each</span></td></tr>
-<tr><td class="q">8-12 oz (200-300 g)</td><td class="i">Smoked salmon</td></tr>
-<tr><td class="q">a few sprigs</td><td class="i">Fresh dill or chives <span class="n">Garnish</span></td></tr>
-</tbody></table>
-<p class="equip"><b>Equipment</b>One large plate or platter, 1-2 small bowls for the herring, small forks, sieve</p>
-<ul class="prep">
-<li>Herring jars and smoked salmon cold from the fridge</li>
-<li>Dill or chives rinsed and dried; pick small sprigs</li>
-<li>Drain the herring in a sieve, one kind at a time</li>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Large plate or platter</li>
+<li>Small bowls (herring), 1 per kind</li>
+<li>Sieve</li>
+<li>Small forks</li>
 </ul>
+</div>
+<figure class="draw"><img src="img/line/pickled-herring.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">2 jars</td><td class="i"><b>Pickled herring, two kinds</b> <span class="n">Brought from Sweden or New York. About 2 oz (50 g) of herring each</span></td><td class="m" rowspan="1">Drained in a sieve, one small bowl per kind</td></tr>
+<tr class="end"><td class="q">8-12 oz (200-300 g)</td><td class="i"><b>Smoked salmon</b></td><td class="m" rowspan="1">Cold in its pack until plating</td></tr>
+<tr class="end"><td class="q">a few sprigs</td><td class="i"><b>Fresh dill or chives</b> <span class="n">Garnish</span></td><td class="m" rowspan="1">Rinsed and dried, in small sprigs</td></tr>
+</tbody></table>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Total</td><td><strong>5 min</strong>, no cooking</td></tr>
+<tr><td class="k">Plate early</td><td>up to <strong>1 hour</strong>, covered, in the fridge</td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
+<li>Herring jars and smoked salmon cold from the fridge</li>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Put the drained herring in the small bowls, one kind per bowl, and set them on the plate.</span></div>
@@ -189,53 +216,85 @@
 </div></article>
 <article class="sheet " id="egg-halves-with-shrimp">
 <div class="head">
-<figure class="draw"><img src="img/line/egg-halves-with-shrimp.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Egg halves with mayo and shrimp</h2>
 <p class="meta"><b>Makes</b>16 halves, about 2 per person</p>
-<p class="meta"><b>Timing</b>Start at least <strong>1 hour</strong> before serving: <strong>10 minutes</strong> to boil, <strong>10 minutes</strong> in ice water, then into the fridge. The shrimp thaw in <strong>15 minutes</strong>. Putting them together takes <strong>5 minutes</strong>.</p>
 <p class="draft">Checked against 5 reference recipes.</p>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Saucepan</li>
+<li>Bowl (ice water)</li>
+<li>Bowl (shrimp)</li>
+<li>Paper towel</li>
+<li>Sharp knife</li>
+<li>Teaspoon</li>
+<li>Serving plate</li>
+</ul>
 </div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">8</td><td class="i">Eggs</td></tr>
-<tr><td class="q">about 1/3 cup (80 ml)</td><td class="i">Mayonnaise <span class="n">1 teaspoon per half</span></td></tr>
-<tr><td class="q">8-12 oz (225-340 g)</td><td class="i">Small cooked shrimp (salad shrimp) <span class="n">Cooked, peeled, tail-off. 2-3 per half; the rest go in a bowl next to the plate</span></td></tr>
-<tr><td class="q">16 small sprigs</td><td class="i">Fresh dill <span class="n">Chives also work</span></td></tr>
+<figure class="draw"><img src="img/line/egg-halves-with-shrimp.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">8</td><td class="i"><b>Eggs</b></td><td class="m" rowspan="1">Boiled and chilled in the shell</td></tr>
+<tr class="end"><td class="q">about 1/3 cup (80 ml)</td><td class="i"><b>Mayonnaise</b> <span class="n">1 teaspoon per half</span></td><td class="m" rowspan="1">In its jar, with the teaspoon</td></tr>
+<tr class="end"><td class="q">8-12 oz (225-340 g)</td><td class="i"><b>Small cooked shrimp (salad shrimp)</b> <span class="n">Cooked, peeled, tail-off. 2-3 per half; the rest go in a bowl next to the plate</span></td><td class="m" rowspan="1">Thawed and patted dry, in a bowl</td></tr>
+<tr class="end"><td class="q">16 small sprigs</td><td class="i"><b>Fresh dill</b> <span class="n">Chives also work</span></td><td class="m" rowspan="1">Rinsed and dried, in sprigs</td></tr>
 </tbody></table>
-<p class="equip"><b>Equipment</b>Saucepan, 2 bowls, paper towel, sharp knife, teaspoon, serving plate</p>
-<ul class="prep">
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Start</td><td>at least <strong>1 hour</strong> before serving</td></tr>
+<tr><td class="k">Boil</td><td><strong>10 min</strong></td></tr>
+<tr><td class="k">Ice water</td><td><strong>10 min</strong>, then the fridge</td></tr>
+<tr><td class="k">Shrimp thaw</td><td><strong>15 min</strong></td></tr>
+<tr><td class="k">Put together</td><td><strong>5 min</strong></td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
 <li>Bowl of ice water ready for the eggs</li>
 <li>Frozen shrimp: in a bowl of cold water for about <strong>15 minutes</strong>, then drained and patted dry with paper towel</li>
-<li>Dill rinsed and dried; pick 16 small sprigs</li>
-</ul>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
-<div class="step"><span class="num">1</span><span>Cover the eggs with cold water in a saucepan and bring to a boil. Lower the heat and simmer for <strong>10 minutes</strong>. Move them to ice water for <strong>10 minutes</strong>, then refrigerate in the shell until needed, at least <strong>30 minutes</strong>.</span></div>
-<div class="step"><span class="num">2</span><span>Thaw the shrimp in cold water, <strong>15 minutes</strong>. Drain and pat dry.</span></div>
-<div class="step"><span class="num">3</span><span>Peel the eggs and cut them in half lengthwise. Wipe the knife between cuts for clean halves.</span></div>
-<div class="step"><span class="num">4</span><span>Set the halves on the plate, cut side up. Put <strong>1 teaspoon</strong> of mayonnaise on each.</span></div>
-<div class="step"><span class="num">5</span><span>Top each with <strong>2-3 shrimp</strong> and a sprig of dill. Serve cold.</span></div>
+<div class="step"><span class="num">1</span><span>Cover the eggs with cold water in a saucepan and bring to a boil. Lower the heat and simmer for <strong>10 minutes</strong>.</span></div>
+<div class="step"><span class="num">2</span><span>Move them to ice water for <strong>10 minutes</strong>, then refrigerate in the shell until needed, at least <strong>30 minutes</strong>.</span></div>
+<div class="step"><span class="num">3</span><span>Thaw the shrimp in cold water, <strong>15 minutes</strong>. Drain and pat dry.</span></div>
+<div class="step"><span class="num">4</span><span>Peel the eggs and cut them in half lengthwise. Wipe the knife between cuts for clean halves.</span></div>
+<div class="step"><span class="num">5</span><span>Set the halves on the plate, cut side up. Put <strong>1 teaspoon</strong> of mayonnaise on each.</span></div>
+<div class="step"><span class="num">6</span><span>Top each with <strong>2-3 shrimp</strong> and a sprig of dill. Serve cold.</span></div>
 </div></article>
 <article class="sheet " id="toasted-bread-and-cheese">
 <div class="head">
-<figure class="draw"><img src="img/line/toasted-bread-and-cheese.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Toasted bread and cheese</h2>
 <p class="sub">Jarlsberg or other hard cheese</p>
 <p class="meta"><b>Makes</b>7 as part of the cold table</p>
-<p class="meta"><b>Timing</b><strong>10 minutes</strong>. The cheese can be sliced up to <strong>2 hours</strong> early and kept covered. Toast the bread in the <strong>last 10 minutes</strong>.</p>
 <p class="draft">Checked against 5 reference recipes.</p>
-</div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">1 loaf</td><td class="i">Good bread for toasting</td></tr>
-<tr><td class="q">about 8 oz (250 g)</td><td class="i">Jarlsberg or other hard cheese <span class="n">Swiss (Emmental), Gruyère or Gouda also work</span></td></tr>
-</tbody></table>
-<p class="equip"><b>Equipment</b>Toaster oven, bread knife, cheese slicer or knife, board or plate, bread basket with a cloth</p>
-<ul class="prep">
-<li>Cheese out of the fridge <strong>30 minutes</strong> before serving</li>
-<li>Bread sliced, about 2 slices per person</li>
-<li>Toaster oven free (the second one, if the meatballs are reheating in the first)</li>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Toaster oven</li>
+<li>Bread knife</li>
+<li>Cheese slicer or knife</li>
+<li>Board or plate (cheese)</li>
+<li>Bread basket with a cloth</li>
 </ul>
+</div>
+<figure class="draw"><img src="img/line/toasted-bread-and-cheese.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">1 loaf</td><td class="i"><b>Good bread for toasting</b> <span class="n">About 2 slices per person</span></td><td class="m" rowspan="1">Sliced, next to the toaster oven</td></tr>
+<tr class="end"><td class="q">about 8 oz (250 g)</td><td class="i"><b>Jarlsberg or other hard cheese</b> <span class="n">Swiss (Emmental), Gruyère or Gouda also work</span></td><td class="m" rowspan="1">Out of the fridge 30 minutes early; sliced</td></tr>
+</tbody></table>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Total</td><td><strong>10 min</strong></td></tr>
+<tr><td class="k">Slice the cheese</td><td>up to <strong>2 hours</strong> early, covered</td></tr>
+<tr><td class="k">Toast</td><td>in the <strong>last 10 min</strong>, <strong>3-4 min</strong> a batch</td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
+<li>Toaster oven free: the second one, if the meatballs are reheating in the first</li>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Slice the cheese thinly and lay it out on a board or plate.</span></div>
@@ -244,249 +303,372 @@
 </div></article>
 <article class="sheet tight" id="meatballs">
 <div class="head">
-<figure class="draw"><img src="img/line/meatballs.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Meatballs</h2>
-<p class="sub">The headliner. Oats or breadcrumbs soaked in sparkling water, grated onion, soy sauce. Baked in the oven or fried on the stove</p>
 <p class="meta"><b>Makes</b>about 50 walnut-size meatballs, for 7</p>
-<p class="meta"><b>Timing</b>About <strong>1 hour</strong> with the oven: 10 minutes for the oats or breadcrumbs to swell, 30 to mix and roll, <strong>12-15 minutes</strong> to bake. Frying on the stove takes about <strong>30 minutes</strong> instead. Reheat covered, <strong>15-20 minutes</strong>.</p>
 <p class="draft">Family recipe (as dictated), amounts adapted from references.</p>
-</div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">3/4 cup (1.8 dl)</td><td class="i">Rolled oats or plain breadcrumbs <span class="n">Either works. Quick or old-fashioned oats, not steel-cut</span></td></tr>
-<tr><td class="q">3/4 cup (1.8 dl)</td><td class="i">Plain sparkling water <span class="n">Club soda or seltzer, unflavoured. In place of milk. No cream</span></td></tr>
-<tr><td class="q">1 large</td><td class="i">Yellow onion, grated raw <span class="n">With its juice. Or 2 small</span></td></tr>
-<tr><td class="q">2</td><td class="i">Eggs</td></tr>
-<tr><td class="q">2 tbsp</td><td class="i">Soy sauce <span class="n">For colour and depth</span></td></tr>
-<tr><td class="q">1 tsp</td><td class="i">Salt <span class="n">Less than usual, because of the soy sauce</span></td></tr>
-<tr><td class="q">1/2 tsp</td><td class="i">White pepper</td></tr>
-<tr><td class="q">2 lb (900 g)</td><td class="i">Lean ground beef <span class="n">90/10 or leaner. Ground turkey if there is no lean beef</span></td></tr>
-<tr><td class="q">2 tbsp (30 g)</td><td class="i">Butter, with 1 tbsp cooking oil <span class="n">Only for the stove method</span></td></tr>
-</tbody></table>
-<p class="equip"><b>Equipment</b>Large mixing bowl, box grater, 2 sheet trays or a wide frying pan, tablespoon, oven dish, foil, thermometer if there is one</p>
-<ul class="prep">
-<li>Oven: oven to <strong>425°F (220°C)</strong>; two sheet trays lined with parchment or lightly oiled</li>
-<li>Stove: wide frying pan, and a plate for the rolled meatballs</li>
-<li>Onion peeled, ready to grate straight into the bowl on the coarse side of the grater</li>
-<li>Small bowl of cold water for wetting your hands. Ground beef out of the fridge just before mixing</li>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Large mixing bowl (soak)</li>
+<li>Cup (egg mix)</li>
+<li>Box grater</li>
+<li>Tablespoon</li>
+<li>Bowl of cold water (hands)</li>
+<li>2 sheet trays, or a frying pan</li>
+<li>Plate (stove method)</li>
+<li>Oven dish and foil</li>
+<li>Thermometer, if there is one</li>
 </ul>
+</div>
+<figure class="draw"><img src="img/line/meatballs.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr><td class="q">3/4 cup (1.8 dl)</td><td class="i"><b>Rolled oats or plain breadcrumbs</b> <span class="n">Not steel-cut oats</span></td><td class="m grp" rowspan="2"><b>Soak</b>Stirred together in the large mixing bowl</td></tr>
+<tr class="end"><td class="q">3/4 cup (1.8 dl)</td><td class="i"><b>Plain, unflavoured sparkling water</b> <span class="n">Club soda or seltzer</span></td></tr>
+<tr class="end"><td class="q">1 large</td><td class="i"><b>Yellow onion</b> <span class="n">Grated raw, with its juice. Or 2 small</span></td><td class="m" rowspan="1">Grated straight into the bowl</td></tr>
+<tr><td class="q">2</td><td class="i"><b>Eggs</b></td><td class="m grp" rowspan="4"><b>Egg mix</b>Measured into one cup, forked together</td></tr>
+<tr><td class="q">2 tbsp</td><td class="i"><b>Soy sauce</b> <span class="n">For colour and depth</span></td></tr>
+<tr><td class="q">1 tsp</td><td class="i"><b>Salt</b> <span class="n">Less than usual: the soy is salty</span></td></tr>
+<tr class="end"><td class="q">1/2 tsp</td><td class="i"><b>White pepper</b></td></tr>
+<tr class="end"><td class="q">2 lb (900 g)</td><td class="i"><b>Lean ground beef</b> <span class="n">90/10 or leaner. Or ground turkey</span></td><td class="m" rowspan="1">In the fridge until it goes in</td></tr>
+<tr><td class="q">2 tbsp (30 g)</td><td class="i"><b>Butter</b></td><td class="m grp" rowspan="2"><b>Frying fat</b>By the stove. Stove method only</td></tr>
+<tr class="end"><td class="q">1 tbsp</td><td class="i"><b>Cooking oil</b></td></tr>
+</tbody></table>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Total</td><td>about <strong>1 hour</strong> with the oven</td></tr>
+<tr><td class="k">Soak</td><td><strong>10 min</strong></td></tr>
+<tr><td class="k">Mix and roll</td><td><strong>30 min</strong></td></tr>
+<tr><td class="k">Oven</td><td><strong>12-15 min</strong> at <strong>425°F (220°C)</strong></td></tr>
+<tr><td class="k">Or stove</td><td>about <strong>30 min</strong>; <strong>8-10 min</strong> a batch</td></tr>
+<tr><td class="k">Done at</td><td><strong>160°F (71°C)</strong> beef, <strong>165°F (74°C)</strong> turkey</td></tr>
+<tr><td class="k">Reheat</td><td><strong>15-20 min</strong> at <strong>325°F (165°C)</strong>, covered</td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
+<li>Oven method: oven to <strong>425°F (220°C)</strong>; trays lined with parchment or lightly oiled</li>
+<li>Stove method: rolled meatballs wait on the plate</li>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
-<div class="step"><span class="num">1</span><span>Stir the oats or breadcrumbs into the sparkling water in the large bowl and let them swell for <strong>10 minutes</strong>.</span></div>
-<div class="step"><span class="num">2</span><span>Grate the onion into the bowl, juice and all. Add the eggs, soy sauce, salt and white pepper and stir. Add the meat and mix with a hand just until even.</span></div>
-<div class="step"><span class="num">3</span><span>The mixture is soft. If it is too loose to roll, wait <strong>5 minutes</strong> or add 1-2 tbsp more oats or breadcrumbs. To check the salt, microwave a teaspoon of it for 20 seconds and taste.</span></div>
-<div class="step"><span class="num">4</span><span>With wet hands, roll into walnut-size balls, a heaped tablespoon each (about <strong>1 oz, 25-30 g</strong>). Then cook them one of two ways.</span></div>
-<div class="step"><span class="num">5</span><span><strong>Oven:</strong> space them out on the trays. Bake at <strong>425°F (220°C)</strong> for <strong>12-15 minutes</strong>, swapping the trays halfway, until browned and cooked through: <strong>160°F (71°C)</strong> inside for beef, <strong>165°F (74°C)</strong> for turkey.</span></div>
-<div class="step"><span class="num">6</span><span><strong>Or stove:</strong> melt a third of the butter with 1 tsp of the oil in a wide frying pan over <strong>medium heat</strong>. Fry in 3-4 batches, with room to roll, <strong>8-10 minutes</strong> a batch, shaking the pan often. Done when browned all round, firm and no longer pink in the middle (same temperatures as the oven). More butter and oil for each batch.</span></div>
-<div class="step"><span class="num">7</span><span>Move them to an oven dish and cover with foil. Scrape any browned juices from the trays into a cup for the gravy. Set a dozen meatballs aside for the gravy.</span></div>
-<div class="step"><span class="num">8</span><span>Shortly before serving, reheat the covered dish at <strong>325°F (165°C)</strong> for <strong>15-20 minutes</strong>, until hot through. Serve with the gravy and lingonberry preserve.</span></div>
+<div class="step"><span class="num">1</span><span>Stir the soak together in the large bowl and let it swell for <strong>10 minutes</strong>.</span></div>
+<div class="step"><span class="num">2</span><span>Grate the onion into the soak on the coarse side of the grater, juice and all. Stir in the egg mix.</span></div>
+<div class="step"><span class="num">3</span><span>Add the meat and mix with a hand just until even.</span></div>
+<div class="step"><span class="num">4</span><span>The mixture is soft. Too loose to roll: wait <strong>5 minutes</strong> or add 1-2 tbsp more oats or breadcrumbs. To check the salt, microwave a teaspoon for 20 seconds and taste.</span></div>
+<div class="step"><span class="num">5</span><span>With wet hands, roll into walnut-size balls, a heaped tablespoon each (about <strong>1 oz, 25-30 g</strong>).</span></div>
+<div class="step"><span class="num">6</span><span><strong>Oven:</strong> space them out on the trays. Bake <strong>12-15 minutes</strong> at <strong>425°F (220°C)</strong>, swapping the trays halfway, until browned and <strong>160°F (71°C)</strong> inside for beef, <strong>165°F (74°C)</strong> for turkey.</span></div>
+<div class="step"><span class="num">7</span><span><strong>Or stove:</strong> melt a third of the frying fat in the pan over <strong>medium heat</strong>. Fry in 3-4 batches, with room to roll, <strong>8-10 minutes</strong> a batch, shaking the pan often, until browned all round, firm and no longer pink inside. More fat for each batch.</span></div>
+<div class="step"><span class="num">8</span><span>Move them to an oven dish and cover with foil. Scrape any browned juices from the trays into a cup for the gravy. Set a dozen meatballs aside for the gravy.</span></div>
+<div class="step"><span class="num">9</span><span>Shortly before serving, reheat covered, <strong>15-20 minutes</strong> at <strong>325°F (165°C)</strong>, until hot through. Serve with the gravy and lingonberry preserve.</span></div>
 </div></article>
 <article class="sheet compact" id="pan-sauce-gravy">
 <div class="head">
-<figure class="draw"><img src="img/line/pan-sauce-gravy.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Pan sauce gravy</h2>
 <p class="sub">For the meatballs</p>
 <p class="meta"><b>Makes</b>about 2 1/2 cups (6 dl)</p>
-<p class="meta"><b>Timing</b><strong>15 minutes</strong>, in the <strong>last 25 minutes</strong> before serving. Holds on the lowest heat for <strong>20 minutes</strong>; whisk before serving.</p>
 <p class="draft">Checked against 5 reference recipes.</p>
-</div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">1 tbsp</td><td class="i">Cooking oil</td></tr>
-<tr><td class="q">12</td><td class="i">Cooked meatballs <span class="n">From the meatball batch</span></td></tr>
-<tr><td class="q">2 cups (5 dl)</td><td class="i">Stock, chicken or beef <span class="n">The same carton as the cabbage</span></td></tr>
-<tr><td class="q">1 1/2 tbsp</td><td class="i">Cornstarch <span class="n">Or 3 tbsp flour, cooked in the pan fat for 1 minute before the stock goes in</span></td></tr>
-<tr><td class="q">2 tbsp</td><td class="i">Cold water <span class="n">For the cornstarch</span></td></tr>
-<tr><td class="q">1/2 cup (1.2 dl)</td><td class="i">Cream <span class="n">From the same carton as the Jansson's. Non-dairy cream, or just stock, also works</span></td></tr>
-<tr><td class="q">1 tsp</td><td class="i">Soy sauce <span class="n">For colour; add more to taste. Tamari or gluten-free soy sauce for a gluten-free gravy</span></td></tr>
-<tr><td class="q">to taste</td><td class="i">Salt and white pepper</td></tr>
-</tbody></table>
-<p class="equip"><b>Equipment</b>Wide frying pan, wooden spoon or whisk, measuring cup, cup for the cornstarch</p>
-<ul class="prep">
-<li>Stock, cream and soy sauce measured</li>
-<li>Cornstarch stirred smooth with the cold water in a cup</li>
-<li>A dozen of the cooked meatballs, and the saved tray juices if there are any</li>
-<li>Gravy boat or small jug warmed with hot water</li>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Wide frying pan</li>
+<li>Wooden spoon or whisk</li>
+<li>Measuring jug (stock)</li>
+<li>Cup (slurry)</li>
+<li>Cup (cream mix)</li>
+<li>Plate (meatballs)</li>
+<li>Gravy boat or small jug, warmed with hot water</li>
 </ul>
+</div>
+<figure class="draw"><img src="img/line/pan-sauce-gravy.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">1 tbsp</td><td class="i"><b>Cooking oil</b></td><td class="m" rowspan="1">By the stove</td></tr>
+<tr class="end"><td class="q">12</td><td class="i"><b>Cooked meatballs</b> <span class="n">From the meatball batch</span></td><td class="m" rowspan="1">On a plate</td></tr>
+<tr class="end"><td class="q">2 cups (5 dl)</td><td class="i"><b>Stock, chicken or beef</b> <span class="n">The same carton as the cabbage</span></td><td class="m" rowspan="1">Measured in a jug, with any saved tray juices</td></tr>
+<tr><td class="q">1 1/2 tbsp</td><td class="i"><b>Cornstarch</b> <span class="n">Or 3 tbsp flour, cooked 1 minute in the pan fat before the stock</span></td><td class="m grp" rowspan="2"><b>Slurry</b>Stirred smooth in a cup</td></tr>
+<tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Cold water</b></td></tr>
+<tr><td class="q">1/2 cup (1.2 dl)</td><td class="i"><b>Cream</b> <span class="n">Same carton as the Jansson's. Non-dairy cream or stock also works</span></td><td class="m grp" rowspan="2"><b>Cream mix</b>Measured into one cup</td></tr>
+<tr class="end"><td class="q">1 tsp</td><td class="i"><b>Soy sauce</b> <span class="n">For colour; more to taste. Tamari for a gluten-free gravy</span></td></tr>
+<tr class="end"><td class="q">to taste</td><td class="i"><b>Salt and white pepper</b></td><td class="m" rowspan="1">By the stove, for the end</td></tr>
+</tbody></table>
+<div class="pair one">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Total</td><td><strong>15 min</strong></td></tr>
+<tr><td class="k">When</td><td>in the <strong>last 25 min</strong> before serving</td></tr>
+<tr><td class="k">Holds</td><td><strong>20 min</strong> on the lowest heat</td></tr>
+<tr><td class="k">Then</td><td>whisk before serving</td></tr>
+</tbody></table></div>
+</div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Heat the oil in the pan over medium-high heat. Brown the dozen meatballs on all sides, <strong>3-4 minutes</strong>. Lift them out. If the meatballs were fried on the stove, skip the browning and use that pan, unwashed.</span></div>
-<div class="step"><span class="num">2</span><span>Pour in the stock (and any saved tray juices) and scrape the browned bits loose. Simmer for <strong>5 minutes</strong>.</span></div>
-<div class="step"><span class="num">3</span><span>Stir the cornstarch and water again, then whisk it into the simmering stock. Simmer <strong>1-2 minutes</strong>, until it coats a spoon. For a thicker gravy, whisk in another 1/2 tbsp of cornstarch stirred into 1 tbsp of cold water.</span></div>
-<div class="step"><span class="num">4</span><span>Stir in the cream and the soy sauce and simmer <strong>1 minute</strong> more. Taste, then season with salt and white pepper; the stock and soy sauce are already salty.</span></div>
+<div class="step"><span class="num">2</span><span>Pour in the stock and scrape the browned bits loose. Simmer for <strong>5 minutes</strong>.</span></div>
+<div class="step"><span class="num">3</span><span>Stir the slurry again, then whisk it into the simmering stock. Simmer <strong>1-2 minutes</strong>, until it coats a spoon. For a thicker gravy, whisk in another 1/2 tbsp of cornstarch stirred into 1 tbsp of cold water.</span></div>
+<div class="step"><span class="num">4</span><span>Stir in the cream mix and simmer <strong>1 minute</strong> more. Taste, then season with salt and white pepper; the stock and soy sauce are already salty.</span></div>
 <div class="step"><span class="num">5</span><span>Put the browned meatballs back in, or serve the gravy in a jug on the side.</span></div>
 </div></article>
-<article class="sheet two" id="baked-salmon">
+<article class="sheet two compact" id="baked-salmon">
 <div class="head">
-<figure class="draw"><img src="img/line/baked-salmon.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Baked salmon with mustard-honey glaze</h2>
 <p class="sub">Swedish mustard, honey, dill, lemon and capers</p>
 <p class="meta"><b>Makes</b>7, as the second main</p>
-<p class="meta"><b>Timing</b>Glaze the salmon in the <strong>morning</strong> and keep it covered in the fridge until it bakes. Out of the fridge <strong>30 minutes</strong> before baking. Bakes in <strong>18-25 minutes</strong>; best straight from the oven, fine at room temperature.</p>
 <p class="draft">Written recipe, checked against 5 reference recipes.</p>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Large baking tray</li>
+<li>Foil</li>
+<li>Small bowl (glaze)</li>
+<li>Whisk</li>
+<li>Spoon</li>
+<li>Small covered bowl (reserved glaze)</li>
+<li>Plastic wrap</li>
+<li>Platter</li>
+<li>Thermometer, if there is one</li>
+</ul>
 </div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">3 tbsp</td><td class="i">Coarse-grain Swedish mustard <span class="n">Or use 5 tbsp Dijon in total</span></td></tr>
-<tr><td class="q">2 tbsp</td><td class="i">Dijon mustard</td></tr>
-<tr><td class="q">3 tbsp</td><td class="i">Honey, runny <span class="n">Clover or acacia</span></td></tr>
-<tr><td class="q">2 tbsp</td><td class="i">Fresh lemon juice <span class="n">About 1 large lemon</span></td></tr>
-<tr><td class="q">1 tsp</td><td class="i">Lemon zest <span class="n">From the same lemon</span></td></tr>
-<tr><td class="q">1 tbsp</td><td class="i">Olive oil</td></tr>
-<tr><td class="q">1 tsp</td><td class="i">Kosher salt</td></tr>
-<tr><td class="q">1/2 tsp</td><td class="i">White pepper</td></tr>
-<tr><td class="q">1/4 cup (1/2 dl)</td><td class="i">Fresh dill, chopped <span class="n">For the glaze</span></td></tr>
-<tr><td class="q">2 tbsp</td><td class="i">Capers, roughly chopped <span class="n">Optional but recommended</span></td></tr>
-<tr><td class="q">2 tsp</td><td class="i">Neutral oil <span class="n">For the foil</span></td></tr>
-<tr><td class="q">about 3 lb (1.4 kg)</td><td class="i">Salmon side, skin-on, pin-boned <span class="n">In one piece</span></td></tr>
-<tr><td class="q">1</td><td class="i">Lemon, in thin rounds <span class="n">Optional</span></td></tr>
-<tr><td class="q">1/4 cup (1/2 dl)</td><td class="i">Fresh dill leaves <span class="n">Garnish</span></td></tr>
-<tr><td class="q">a pinch</td><td class="i">Flaky sea salt <span class="n">To finish</span></td></tr>
+<figure class="draw"><img src="img/line/baked-salmon.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr><td class="q">3 tbsp</td><td class="i"><b>Coarse-grain Swedish mustard</b> <span class="n">Or use 5 tbsp Dijon in total</span></td><td class="m grp" rowspan="10"><b>Glaze</b>Whisked together in one small bowl; dill and capers folded in last</td></tr>
+<tr><td class="q">2 tbsp</td><td class="i"><b>Dijon mustard</b></td></tr>
+<tr><td class="q">3 tbsp</td><td class="i"><b>Honey, runny</b> <span class="n">Clover or acacia</span></td></tr>
+<tr><td class="q">2 tbsp</td><td class="i"><b>Fresh lemon juice</b> <span class="n">About 1 large lemon</span></td></tr>
+<tr><td class="q">1 tsp</td><td class="i"><b>Lemon zest</b> <span class="n">From the same lemon</span></td></tr>
+<tr><td class="q">1 tbsp</td><td class="i"><b>Olive oil</b></td></tr>
+<tr><td class="q">1 tsp</td><td class="i"><b>Kosher salt</b></td></tr>
+<tr><td class="q">1/2 tsp</td><td class="i"><b>White pepper</b></td></tr>
+<tr><td class="q">1/4 cup (1/2 dl)</td><td class="i"><b>Fresh dill, chopped</b> <span class="n">Stems are fine</span></td></tr>
+<tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Capers, roughly chopped</b> <span class="n">Drained. Optional but recommended</span></td></tr>
+<tr class="end"><td class="q">2 tsp</td><td class="i"><b>Neutral oil</b></td><td class="m" rowspan="1">Brushed on the foil</td></tr>
+<tr class="end"><td class="q">about 3 lb (1.4 kg)</td><td class="i"><b>Salmon side, skin-on, pin-boned</b> <span class="n">In one piece</span></td><td class="m" rowspan="1">Cold until it is glazed</td></tr>
+<tr class="end"><td class="q">1</td><td class="i"><b>Lemon, in thin rounds</b> <span class="n">Optional</span></td><td class="m" rowspan="1">Sliced, to lay on the glaze</td></tr>
+<tr><td class="q">1/4 cup (1/2 dl)</td><td class="i"><b>Fresh dill leaves</b></td><td class="m grp" rowspan="2"><b>Garnish</b>Set aside together for the end; dill kept cold</td></tr>
+<tr class="end"><td class="q">a pinch</td><td class="i"><b>Flaky sea salt</b></td></tr>
 </tbody></table>
-<p class="equip"><b>Equipment</b>Large baking tray, foil, small bowl, whisk, spoon, plastic wrap, small covered bowl for the reserved glaze, platter, thermometer if there is one</p>
-<ul class="prep">
+<div class="brk"><p class="cont">Baked salmon with mustard-honey glaze, continued</p>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Glaze</td><td>in the <strong>morning</strong>; covered in the fridge until it bakes</td></tr>
+<tr><td class="k">Out of the fridge</td><td><strong>30 min</strong> before baking</td></tr>
+<tr><td class="k">Oven</td><td><strong>400°F (200°C)</strong>; convection <strong>375°F (190°C)</strong></td></tr>
+<tr><td class="k">Bake</td><td><strong>18-25 min</strong>; check at <strong>18</strong></td></tr>
+<tr><td class="k">Done at</td><td><strong>125-130°F (52-54°C)</strong> in the thickest part</td></tr>
+<tr><td class="k">Rest</td><td><strong>5 min</strong></td></tr>
+<tr><td class="k">Serve</td><td>straight from the oven, or at room temperature</td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
 <li>Large baking tray lined with foil, brushed with the neutral oil</li>
 <li>Lemon 1 zested, then juiced. Lemon 2 sliced into thin rounds</li>
-<li>Half the dill chopped (stems are fine); the other half picked into leaves and kept cold for the garnish</li>
-<li>Capers drained well and roughly chopped</li>
-<li>Later: salmon out of the fridge <strong>30 minutes</strong> before baking; oven to <strong>400°F (200°C)</strong>, convection <strong>375°F (190°C)</strong></li>
-</ul>
+<li>Half the dill chopped for the glaze; the other half picked into leaves for the garnish</li>
+</ul></div>
+</div>
 <div class="method">
-<p class="cont">Baked salmon with mustard-honey glaze, continued</p>
 <h3>Method</h3>
 <h4>Glaze, in the morning</h4>
-<div class="step"><span class="num">1</span><span>Whisk both mustards, the honey, lemon juice, zest, olive oil, salt and white pepper in a small bowl. Fold in the chopped dill and the capers. Taste: sharp, sweet, herby, slightly briny. Flat: a squeeze more lemon. Too sharp: 1 more teaspoon of honey.</span></div>
+<div class="step"><span class="num">1</span><span>Whisk the glaze in its bowl, folding in the chopped dill and the capers last. Taste: sharp, sweet, herby, slightly briny. Flat: a squeeze more lemon. Too sharp: 1 more teaspoon of honey.</span></div>
 <div class="step"><span class="num">2</span><span>Lay the salmon skin-side down on the oiled foil. Spread about <strong>two-thirds</strong> of the glaze over the flesh, out to the edges. Keep the last third in a small covered bowl. Lay the lemon rounds on top.</span></div>
 <div class="step"><span class="num">3</span><span>Cover the tray loosely with plastic wrap and keep it in the fridge until it is time to bake.</span></div>
 <h4>Bake</h4>
-<div class="step"><span class="num">4</span><span>Take the salmon out <strong>30 minutes</strong> before baking and remove the wrap. Heat the oven to <strong>400°F (200°C)</strong>; convection <strong>375°F (190°C)</strong>.</span></div>
-<div class="step"><span class="num">5</span><span>Spoon the reserved glaze over the salmon just before it goes in.</span></div>
-<div class="step"><span class="num">6</span><span>Bake uncovered for <strong>18-25 minutes</strong>. Start checking at <strong>18 minutes</strong>; a 3 lb side about 1 1/2 inches (4 cm) thick usually takes about 22. It is done when the glaze is golden at the edges, the thickest part flakes when pressed and a thermometer there reads <strong>125-130°F (52-54°C)</strong>. The food-safety figure is <strong>145°F (63°C)</strong>, which is firmer. Do not overcook: it keeps cooking off the heat.</span></div>
-<div class="step"><span class="num">7</span><span>Rest on the tray for <strong>5 minutes</strong>. Scatter the dill leaves and a pinch of flaky salt over the top. Serve from the tray or slide onto a platter, in large flaked pieces.</span></div>
-</div></article>
+<div class="step"><span class="num">4</span><span>Take the salmon out <strong>30 minutes</strong> before baking and remove the wrap.</span></div>
+<div class="step"><span class="num">5</span><span>Heat the oven to <strong>400°F (200°C)</strong>; convection <strong>375°F (190°C)</strong>.</span></div>
+<div class="step"><span class="num">6</span><span>Spoon the reserved glaze over the salmon just before it goes in.</span></div>
+<div class="step"><span class="num">7</span><span>Bake uncovered for <strong>18-25 minutes</strong>. Start checking at <strong>18 minutes</strong>; a 3 lb side about 1 1/2 inches (4 cm) thick usually takes about 22.</span></div>
+<div class="step"><span class="num">8</span><span>It is done at <strong>125-130°F (52-54°C)</strong> in the thickest part, when that part flakes when pressed and the glaze is golden at the edges. The food-safety figure is <strong>145°F (63°C)</strong>, which is firmer. Do not overcook: it keeps cooking off the heat.</span></div>
+<div class="step"><span class="num">9</span><span>Rest on the tray for <strong>5 minutes</strong>.</span></div>
+<div class="step"><span class="num">10</span><span>Scatter the garnish over the top. Serve from the tray or slide onto a platter, in large flaked pieces.</span></div>
+</div></div></article>
 <article class="sheet tight" id="janssons-temptation">
 <div class="head">
-<figure class="draw"><img src="img/line/janssons-temptation.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Jansson's Temptation</h2>
 <p class="sub">Potato gratin with onion, cream and anchovies</p>
 <p class="meta"><b>Makes</b>7 as a side</p>
-<p class="meta"><b>Timing</b>About <strong>1 hour 40 minutes</strong>: <strong>30 minutes</strong> to cut and layer, <strong>50-60 minutes</strong> in the oven, <strong>10 minutes</strong> to rest. Holds warm for <strong>30 minutes</strong>.</p>
 <p class="draft">Checked against 5 reference recipes.</p>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Baking dish, 2 1/2 quarts (2.5 liters) or 9 x 13 inch</li>
+<li>Frying pan (onions)</li>
+<li>Jug (cream mix)</li>
+<li>Small bowl (anchovies)</li>
+<li>Sharp knife</li>
+<li>Foil</li>
+<li>Sheet tray, under the dish</li>
+</ul>
 </div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">2 tbsp (30 g)</td><td class="i">Butter <span class="n">1 for the dish and the onions, 1 for the top</span></td></tr>
-<tr><td class="q">3</td><td class="i">Yellow onions, thinly sliced</td></tr>
-<tr><td class="q">about 2 1/2 lb (1.1 kg)</td><td class="i">Potatoes, in thin sticks <span class="n">Yukon Gold or another all-purpose potato</span></td></tr>
-<tr><td class="q">1 tin, 2 oz (56 g)</td><td class="i">Anchovy fillets in oil, drained <span class="n">About 10 fillets. They are saltier and stronger than Swedish ansjovis, so this is half the usual weight of fish</span></td></tr>
-<tr><td class="q">2 cups (5 dl)</td><td class="i">Cream <span class="n">Heavy or whipping cream. The rest of the carton goes in the gravy</span></td></tr>
-<tr><td class="q">1/2 tsp</td><td class="i">Salt <span class="n">In the cream. No more: the anchovies are salty</span></td></tr>
-<tr><td class="q">1 tsp each</td><td class="i">Sugar and vinegar <span class="n">In the cream. They stand in for the sweet, spiced brine of Swedish ansjovis</span></td></tr>
-<tr><td class="q">1/4 tsp</td><td class="i">White pepper</td></tr>
-<tr><td class="q">2 tbsp</td><td class="i">Plain breadcrumbs</td></tr>
-<tr><td class="alt" colspan="2">If IKEA has Swedish ansjovis (spiced sprat fillets, not anchovies)</td></tr>
-<tr><td class="q">1 tin, 4.4 oz (125 g)</td><td class="i">Swedish ansjovis, in place of the anchovies <span class="n">Use all the fish, and pour the brine from the tin into the cream. Leave out the sugar and vinegar</span></td></tr>
+<figure class="draw"><img src="img/line/janssons-temptation.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">2 tbsp (30 g)</td><td class="i"><b>Butter</b></td><td class="m" rowspan="1">Half now, half for the top</td></tr>
+<tr class="end"><td class="q">3</td><td class="i"><b>Yellow onions, thinly sliced</b></td><td class="m" rowspan="1">Sliced thin, by the stove</td></tr>
+<tr class="end"><td class="q">about 2 1/2 lb (1.1 kg)</td><td class="i"><b>Potatoes, in thin sticks</b> <span class="n">Yukon Gold or another all-purpose potato</span></td><td class="m" rowspan="1">Cut last, not rinsed</td></tr>
+<tr class="end"><td class="q">1 tin</td><td class="i"><b>Anchovy fillets in oil</b> <span class="n">2 oz (56 g), about 10. Saltier than ansjovis, so half the usual weight</span></td><td class="m" rowspan="1">Drained and roughly chopped, in a small bowl</td></tr>
+<tr><td class="q">2 cups (5 dl)</td><td class="i"><b>Cream</b> <span class="n">Heavy or whipping. The rest goes in the gravy</span></td><td class="m grp" rowspan="3"><b>Cream mix</b>Stirred together in a jug</td></tr>
+<tr><td class="q">1/2 tsp</td><td class="i"><b>Salt</b> <span class="n">No more: the anchovies are salty</span></td></tr>
+<tr class="end"><td class="q">1 tsp each</td><td class="i"><b>Sugar and vinegar</b> <span class="n">In place of the sweet ansjovis brine</span></td></tr>
+<tr class="end"><td class="q">1/4 tsp</td><td class="i"><b>White pepper</b></td><td class="m" rowspan="1">By the dish, for the layers</td></tr>
+<tr class="end"><td class="q">2 tbsp</td><td class="i"><b>Plain breadcrumbs</b></td><td class="m" rowspan="1">By the dish, for the top</td></tr>
+<tr><td class="alt" colspan="3">If IKEA has Swedish ansjovis (spiced sprat fillets, not anchovies)</td></tr>
+<tr class="end"><td class="q">1 tin</td><td class="i"><b>Swedish ansjovis</b> <span class="n">4.4 oz (125 g). Use all the fish</span></td><td class="m" rowspan="1">Replaces the anchovies. Brine into the cream mix; no sugar or vinegar</td></tr>
 </tbody></table>
-<p class="equip"><b>Equipment</b>Baking dish of about 2 1/2 quarts (2.5 liters); a 9 x 13 inch dish works. Frying pan, sharp knife, foil, a sheet tray under the dish</p>
-<ul class="prep">
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Total</td><td>about <strong>1 h 40</strong></td></tr>
+<tr><td class="k">Cut and layer</td><td><strong>30 min</strong></td></tr>
+<tr><td class="k">Oven</td><td><strong>50-60 min</strong> at <strong>400°F (200°C)</strong></td></tr>
+<tr><td class="k">Rest</td><td><strong>10 min</strong></td></tr>
+<tr><td class="k">Holds warm</td><td><strong>30 min</strong></td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
 <li>Potatoes peeled and cut into thin sticks, about 1/4 inch (5 mm), like thin fries. Do not rinse them after cutting</li>
-<li>Onions peeled, halved and sliced thin</li>
-<li>Anchovies drained and roughly chopped</li>
-<li>Cream measured, with the salt, sugar and vinegar stirred in</li>
 <li>Baking dish buttered with a little of the butter</li>
 <li>Oven to <strong>400°F (200°C)</strong></li>
-</ul>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Soften the onions in half the butter over medium heat, <strong>8-10 minutes</strong>, without browning.</span></div>
 <div class="step"><span class="num">2</span><span>Layer the buttered dish: half the potatoes, then all the onions and the chopped anchovies, then the rest of the potatoes. Sprinkle with the white pepper.</span></div>
-<div class="step"><span class="num">3</span><span>Stir the cream with its salt, sugar and vinegar and pour it over. It should come almost to the top of the potatoes; press them down into it.</span></div>
-<div class="step"><span class="num">4</span><span>Sprinkle the breadcrumbs over the top and dot with the rest of the butter. Stand the dish on a sheet tray in case it bubbles over.</span></div>
-<div class="step"><span class="num">5</span><span>Bake on the lower rack at <strong>400°F (200°C)</strong> for <strong>50-60 minutes</strong>, until a knife goes through the middle with no resistance and the top is golden. Cover loosely with foil if it browns too early.</span></div>
-<div class="step"><span class="num">6</span><span>Rest <strong>10 minutes</strong> before serving.</span></div>
+<div class="step"><span class="num">3</span><span>Stir the cream mix and pour it over. It should come almost to the top of the potatoes; press them down into it.</span></div>
+<div class="step"><span class="num">4</span><span>Sprinkle the breadcrumbs over the top and dot with the rest of the butter.</span></div>
+<div class="step"><span class="num">5</span><span>Stand the dish on a sheet tray in case it bubbles over.</span></div>
+<div class="step"><span class="num">6</span><span>Bake on the lower rack at <strong>400°F (200°C)</strong> for <strong>50-60 minutes</strong>, until a knife goes through the middle with no resistance and the top is golden. Cover loosely with foil if it browns too early.</span></div>
+<div class="step"><span class="num">7</span><span>Rest <strong>10 minutes</strong> before serving.</span></div>
 </div></article>
 <article class="sheet " id="mashed-potatoes">
 <div class="head">
-<figure class="draw"><img src="img/line/mashed-potatoes.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Mashed potatoes</h2>
 <p class="meta"><b>Makes</b>7 as a side</p>
-<p class="meta"><b>Timing</b><strong>40 minutes</strong>. Start about <strong>1 hour</strong> before serving. Holds warm, covered, for up to <strong>1 hour</strong>. The potatoes can be peeled and cut earlier in the day and kept under cold water.</p>
 <p class="draft">Checked against 5 reference recipes.</p>
-</div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">about 3 lb (1.4 kg)</td><td class="i">Potatoes <span class="n">Russet or Yukon Gold</span></td></tr>
-<tr><td class="q">1 tbsp</td><td class="i">Salt <span class="n">For the water</span></td></tr>
-<tr><td class="q">1 stick (115 g)</td><td class="i">Butter</td></tr>
-<tr><td class="q">3/4 to 1 cup (2-2.5 dl)</td><td class="i">Milk, warm <span class="n">Regular dairy milk. Start with 3/4 cup</span></td></tr>
-<tr><td class="q">to taste</td><td class="i">Salt and white pepper</td></tr>
-</tbody></table>
-<p class="equip"><b>Equipment</b>Large pot with lid, colander, potato masher, small pan for the milk, wooden spoon</p>
-<ul class="prep">
-<li>Potatoes peeled and cut into even chunks, about 1 1/2 inches (4 cm)</li>
-<li>Large pot of cold water, salted with 1 tablespoon of salt</li>
-<li>Butter cut into pieces, at room temperature</li>
-<li>Milk warmed in a small pan or the microwave</li>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Large pot with lid</li>
+<li>Colander</li>
+<li>Potato masher</li>
+<li>Small pan (milk)</li>
+<li>Wooden spoon</li>
 </ul>
+</div>
+<figure class="draw"><img src="img/line/mashed-potatoes.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">about 3 lb (1.4 kg)</td><td class="i"><b>Potatoes</b> <span class="n">Russet or Yukon Gold</span></td><td class="m" rowspan="1">Peeled and cut, under cold water</td></tr>
+<tr class="end"><td class="q">1 tbsp</td><td class="i"><b>Salt</b> <span class="n">For the water</span></td><td class="m" rowspan="1">Into the pot of cold water</td></tr>
+<tr class="end"><td class="q">1 stick (115 g)</td><td class="i"><b>Butter</b></td><td class="m" rowspan="1">In pieces, at room temperature</td></tr>
+<tr class="end"><td class="q">3/4 to 1 cup (2-2.5 dl)</td><td class="i"><b>Milk</b> <span class="n">Regular dairy milk. Start with 3/4 cup</span></td><td class="m" rowspan="1">Warmed in a small pan or the microwave</td></tr>
+<tr class="end"><td class="q">to taste</td><td class="i"><b>Salt and white pepper</b></td><td class="m" rowspan="1">By the stove, for the end</td></tr>
+</tbody></table>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Total</td><td><strong>40 min</strong></td></tr>
+<tr><td class="k">Start</td><td>about <strong>1 hour</strong> before serving</td></tr>
+<tr><td class="k">Boil</td><td><strong>15-20 min</strong></td></tr>
+<tr><td class="k">Holds warm</td><td>up to <strong>1 hour</strong>, covered</td></tr>
+<tr><td class="k">Peel and cut</td><td>earlier in the day, kept under cold water</td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
+<li>Potatoes peeled and cut into even chunks, about 1 1/2 inches (4 cm)</li>
+<li>Large pot filled with cold water</li>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Put the potatoes in the cold salted water and bring to a boil. Simmer until a knife slides in easily, <strong>15-20 minutes</strong>.</span></div>
 <div class="step"><span class="num">2</span><span>Drain well. Return the potatoes to the hot pot for <strong>2 minutes</strong> to steam dry.</span></div>
 <div class="step"><span class="num">3</span><span>Mash with the butter. Stir in the warm milk a little at a time until smooth and soft.</span></div>
-<div class="step"><span class="num">4</span><span>Season with salt and white pepper. Cover and keep warm on the lowest heat, or in an oven at <strong>200°F (95°C)</strong>. Stir in a splash of warm milk before serving if it has stiffened.</span></div>
+<div class="step"><span class="num">4</span><span>Season with salt and white pepper.</span></div>
+<div class="step"><span class="num">5</span><span>Cover and keep warm on the lowest heat, or in an oven at <strong>200°F (95°C)</strong>. Stir in a splash of warm milk before serving if it has stiffened.</span></div>
 </div></article>
-<article class="sheet " id="brown-cabbage">
+<article class="sheet compact" id="brown-cabbage">
 <div class="head">
-<figure class="draw"><img src="img/line/brown-cabbage.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Brown cabbage (brunkål)</h2>
 <p class="sub">White cabbage browned with sugar, then slowly braised</p>
 <p class="meta"><b>Makes</b>7 as a small side</p>
-<p class="meta"><b>Timing</b>About <strong>2 hours</strong>, mostly unattended. Start it first. It sits well off the heat with the lid on; reheat over low heat for <strong>10 minutes</strong>, stirring.</p>
 <p class="draft">Checked against 5 reference recipes.</p>
-</div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">3 tbsp</td><td class="i">Cooking oil</td></tr>
-<tr><td class="q">1 medium head, about 3 lb (1.5 kg)</td><td class="i">White cabbage, shredded</td></tr>
-<tr><td class="q">3 tbsp</td><td class="i">Brown sugar <span class="n">In place of Swedish sirap; dark brown if there is a choice. 1 tbsp of it can be molasses (not blackstrap). Maple syrup also works</span></td></tr>
-<tr><td class="q">2 cups (5 dl)</td><td class="i">Stock <span class="n">The same carton as the gravy</span></td></tr>
-<tr><td class="q">1 tsp</td><td class="i">Salt <span class="n">Then to taste</span></td></tr>
-<tr><td class="q">1-2 tbsp</td><td class="i">Vinegar <span class="n">To taste, at the end</span></td></tr>
-</tbody></table>
-<p class="equip"><b>Equipment</b>Largest heavy pot with a lid, wooden spoon, sharp knife, large bowl for the shredded cabbage</p>
-<ul class="prep">
-<li>Cabbage quartered, cored and shredded finely</li>
-<li>Stock measured</li>
-<li>Brown sugar and vinegar by the stove</li>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Largest heavy pot with a lid</li>
+<li>Wooden spoon</li>
+<li>Sharp knife</li>
+<li>Large bowl (cabbage)</li>
+<li>Jug (braise)</li>
 </ul>
+</div>
+<figure class="draw"><img src="img/line/brown-cabbage.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">3 tbsp</td><td class="i"><b>Cooking oil</b></td><td class="m" rowspan="1">By the stove; half for each batch</td></tr>
+<tr class="end"><td class="q">1 medium head</td><td class="i"><b>White cabbage</b> <span class="n">About 3 lb (1.5 kg)</span></td><td class="m" rowspan="1">Shredded, in a large bowl</td></tr>
+<tr class="end"><td class="q">3 tbsp</td><td class="i"><b>Brown sugar</b> <span class="n">In place of sirap. Dark brown if possible; 1 tbsp can be molasses (not blackstrap). Maple syrup also works</span></td><td class="m" rowspan="1">Measured, by the stove</td></tr>
+<tr><td class="q">2 cups (5 dl)</td><td class="i"><b>Stock</b> <span class="n">The same carton as the gravy</span></td><td class="m grp" rowspan="2"><b>Braise</b>Stock measured in a jug, salt stirred in</td></tr>
+<tr class="end"><td class="q">1 tsp</td><td class="i"><b>Salt</b> <span class="n">Then to taste</span></td></tr>
+<tr class="end"><td class="q">1-2 tbsp</td><td class="i"><b>Vinegar</b> <span class="n">To taste</span></td><td class="m" rowspan="1">By the stove, for the end</td></tr>
+</tbody></table>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Total</td><td>about <strong>2 hours</strong>, mostly unattended</td></tr>
+<tr><td class="k">Start</td><td>first</td></tr>
+<tr><td class="k">Brown</td><td><strong>8-10 min</strong> a batch, two batches</td></tr>
+<tr><td class="k">Braise</td><td><strong>1 to 1 1/2 hours</strong>, lid on</td></tr>
+<tr><td class="k">Lid off</td><td>the last <strong>15 min</strong></td></tr>
+<tr><td class="k">Holds</td><td>off the heat, lid on</td></tr>
+<tr><td class="k">Reheat</td><td><strong>10 min</strong> on low, stirring</td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
+<li>Cabbage quartered, cored and shredded finely</li>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Heat half the oil in the pot over medium-high heat. Brown half the cabbage, stirring now and then, <strong>8-10 minutes</strong>, until it has colour. Tip it out and brown the second half in the rest of the oil.</span></div>
 <div class="step"><span class="num">2</span><span>Return all the cabbage to the pot. Stir in the brown sugar and cook <strong>2-3 minutes</strong>, until glossy.</span></div>
-<div class="step"><span class="num">3</span><span>Add the stock and the salt. Cover and braise over low heat for <strong>1 to 1 1/2 hours</strong>, stirring every 20 minutes, until soft and brown. Add a splash of water if it gets dry.</span></div>
+<div class="step"><span class="num">3</span><span>Pour in the braise. Cover and cook over low heat for <strong>1 to 1 1/2 hours</strong>, stirring every 20 minutes, until soft and brown. Add a splash of water if it gets dry.</span></div>
 <div class="step"><span class="num">4</span><span>Take the lid off for the last <strong>15 minutes</strong> so most of the liquid cooks away.</span></div>
-<div class="step"><span class="num">5</span><span>Season with vinegar and salt: it should be sweet with a little sharpness. Leave covered off the heat and reheat for serving.</span></div>
+<div class="step"><span class="num">5</span><span>Season with vinegar and salt: it should be sweet with a little sharpness.</span></div>
+<div class="step"><span class="num">6</span><span>Leave covered off the heat and reheat for serving.</span></div>
 </div></article>
 <article class="sheet " id="roasted-brussels-sprouts">
 <div class="head">
-<figure class="draw"><img src="img/line/roasted-brussels-sprouts.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Roasted Brussels sprouts</h2>
 <p class="meta"><b>Makes</b>7 as a side</p>
-<p class="meta"><b>Timing</b><strong>10 minutes</strong> to trim, whenever there is a gap. Roast in the <strong>last 25 minutes</strong> before serving.</p>
 <p class="draft">Checked against 5 reference recipes.</p>
-</div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">about 1 1/2 lb (700 g)</td><td class="i">Brussels sprouts, halved <span class="n">On top of the 1/2 lb (200 g) for the kale salad</span></td></tr>
-<tr><td class="q">2 tbsp</td><td class="i">Olive oil</td></tr>
-<tr><td class="q">1/2 tsp</td><td class="i">Salt <span class="n">Then to taste</span></td></tr>
-</tbody></table>
-<p class="equip"><b>Equipment</b>Air fryer, or a sheet tray in the oven or toaster oven; mixing bowl</p>
-<ul class="prep">
-<li>Sprouts trimmed and halved; loose outer leaves removed. Dry them well</li>
-<li>Air fryer to <strong>375°F (190°C)</strong>, or oven to <strong>425°F (220°C)</strong></li>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Air fryer, or a sheet tray in the oven or toaster oven</li>
+<li>Mixing bowl (sprouts)</li>
 <li>Serving bowl</li>
 </ul>
+</div>
+<figure class="draw"><img src="img/line/roasted-brussels-sprouts.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr><td class="q">about 1 1/2 lb (700 g)</td><td class="i"><b>Brussels sprouts, halved</b> <span class="n">On top of the 1/2 lb (200 g) for the kale salad</span></td><td class="m grp" rowspan="3"><b>Sprouts</b>All three in one mixing bowl, tossed</td></tr>
+<tr><td class="q">2 tbsp</td><td class="i"><b>Olive oil</b></td></tr>
+<tr class="end"><td class="q">1/2 tsp</td><td class="i"><b>Salt</b> <span class="n">Then to taste</span></td></tr>
+</tbody></table>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Trim</td><td><strong>10 min</strong>, whenever there is a gap</td></tr>
+<tr><td class="k">Roast</td><td>in the <strong>last 25 min</strong> before serving</td></tr>
+<tr><td class="k">Air fryer</td><td><strong>12-15 min</strong> at <strong>375°F (190°C)</strong></td></tr>
+<tr><td class="k">Or oven</td><td><strong>20-25 min</strong> at <strong>425°F (220°C)</strong></td></tr>
+<tr><td class="k">With the salmon</td><td><strong>25-30 min</strong> at <strong>400°F (200°C)</strong></td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
+<li>Sprouts trimmed and halved; loose outer leaves removed. Dry them well</li>
+<li>Air fryer to <strong>375°F (190°C)</strong>, or oven to <strong>425°F (220°C)</strong></li>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Toss the sprouts with the olive oil and salt in a bowl.</span></div>
@@ -494,80 +676,112 @@
 <div class="step"><span class="num">3</span><span>Or oven: cut side down on a sheet tray at <strong>425°F (220°C)</strong> for <strong>20-25 minutes</strong>. At <strong>400°F (200°C)</strong>, alongside the salmon, allow <strong>25-30 minutes</strong>.</span></div>
 <div class="step"><span class="num">4</span><span>They are done when browned at the edges and tender when pierced. Taste for salt and serve hot.</span></div>
 </div></article>
-<article class="sheet compact" id="kale-salad">
+<article class="sheet tight" id="kale-salad">
 <div class="head">
-<figure class="draw"><img src="img/line/kale-salad.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Christmas kale salad</h2>
 <p class="sub">With orange, pomegranate and hazelnuts</p>
 <p class="meta"><b>Makes</b>7 as a small side</p>
-<p class="meta"><b>Timing</b><strong>25 minutes</strong> to make, then at least <strong>30 minutes</strong> to chill. Can be dressed up to <strong>4 hours</strong> before serving and kept cold. Nuts go on at the last minute.</p>
 <p class="draft">Written recipe, checked against 5 reference recipes.</p>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Large salad bowl (kale)</li>
+<li>Small bowl (dressing)</li>
+<li>Whisk</li>
+<li>Zester or fine grater</li>
+<li>Sharp knife</li>
+<li>Small pan (hazelnuts)</li>
+<li>Clean towel</li>
+</ul>
 </div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">2 oz (50 g), a handful</td><td class="i">Hazelnuts <span class="n">Almonds or pecans also work</span></td></tr>
-<tr><td class="q">1 large bunch, 9 oz (250 g)</td><td class="i">Curly kale</td></tr>
-<tr><td class="q">1 tbsp</td><td class="i">Olive oil <span class="n">For massaging the kale</span></td></tr>
-<tr><td class="q">a good pinch</td><td class="i">Salt</td></tr>
-<tr><td class="q">7 oz (200 g)</td><td class="i">Brussels sprouts, shaved</td></tr>
-<tr><td class="q">1/3 cup (80 ml)</td><td class="i">Orange juice, with the zest <span class="n">From 1 orange</span></td></tr>
-<tr><td class="q">2 tbsp</td><td class="i">Olive oil <span class="n">For the dressing</span></td></tr>
-<tr><td class="q">1 tbsp</td><td class="i">Apple cider vinegar or lemon juice</td></tr>
-<tr><td class="q">1 tsp</td><td class="i">Honey or maple syrup</td></tr>
-<tr><td class="q">1 tsp</td><td class="i">Fresh ginger, finely grated</td></tr>
-<tr><td class="q">1 pinch</td><td class="i">Ground cinnamon <span class="n">Keep it small</span></td></tr>
-<tr><td class="q">to taste</td><td class="i">Salt and black pepper</td></tr>
-<tr><td class="q">2</td><td class="i">Oranges, in pieces <span class="n">Blood oranges if available</span></td></tr>
-<tr><td class="q">1 tub, 5 oz (150 g)</td><td class="i">Pomegranate seeds, ready-to-eat</td></tr>
+<figure class="draw"><img src="img/line/kale-salad.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr class="end"><td class="q">2 oz (50 g)</td><td class="i"><b>Hazelnuts</b> <span class="n">A handful. Almonds or pecans also work</span></td><td class="m" rowspan="1">Toasted and chopped, for the top</td></tr>
+<tr><td class="q">1 large bunch</td><td class="i"><b>Curly kale</b> <span class="n">9 oz (250 g)</span></td><td class="m grp" rowspan="3"><b>Kale</b>Together in the large salad bowl, massaged</td></tr>
+<tr><td class="q">1 tbsp</td><td class="i"><b>Olive oil</b></td></tr>
+<tr class="end"><td class="q">a good pinch</td><td class="i"><b>Salt</b></td></tr>
+<tr class="end"><td class="q">7 oz (200 g)</td><td class="i"><b>Brussels sprouts, shaved</b></td><td class="m" rowspan="1">Shaved, on the board</td></tr>
+<tr><td class="q">1/3 cup (80 ml)</td><td class="i"><b>Orange juice, with the zest</b> <span class="n">From 1 orange</span></td><td class="m grp" rowspan="7"><b>Dressing</b>Whisked together in one small bowl</td></tr>
+<tr><td class="q">2 tbsp</td><td class="i"><b>Olive oil</b></td></tr>
+<tr><td class="q">1 tbsp</td><td class="i"><b>Apple cider vinegar or lemon juice</b></td></tr>
+<tr><td class="q">1 tsp</td><td class="i"><b>Honey or maple syrup</b></td></tr>
+<tr><td class="q">1 tsp</td><td class="i"><b>Fresh ginger, finely grated</b></td></tr>
+<tr><td class="q">1 pinch</td><td class="i"><b>Ground cinnamon</b> <span class="n">Keep it small</span></td></tr>
+<tr class="end"><td class="q">to taste</td><td class="i"><b>Salt and black pepper</b></td></tr>
+<tr class="end"><td class="q">2</td><td class="i"><b>Oranges, in pieces</b> <span class="n">Blood oranges if available</span></td><td class="m" rowspan="1">Peeled and sliced, on the board</td></tr>
+<tr class="end"><td class="q">1 tub</td><td class="i"><b>Pomegranate seeds, ready-to-eat</b> <span class="n">5 oz (150 g)</span></td><td class="m" rowspan="1">In its tub; a little kept back for the top</td></tr>
 </tbody></table>
-<p class="equip"><b>Equipment</b>Large salad bowl, small bowl and whisk, zester or fine grater, sharp knife, clean towel, small pan</p>
-<ul class="prep">
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Make</td><td><strong>25 min</strong></td></tr>
+<tr><td class="k">Chill</td><td>at least <strong>30 min</strong></td></tr>
+<tr><td class="k">Dress</td><td>up to <strong>4 hours</strong> before serving, kept cold</td></tr>
+<tr><td class="k">Nuts</td><td>on at the last minute</td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
 <li>Kale stripped from the stems, torn into bite-size pieces, rinsed and dried</li>
 <li>Brussels sprouts trimmed and sliced as thinly as possible, raw</li>
 <li>1 orange zested, then squeezed (about 1/3 cup, 80 ml). 2 oranges peeled with a knife and sliced into half-moons</li>
-</ul>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span>Toast the hazelnuts in a dry pan for <strong>5 minutes</strong>, or in the toaster oven at <strong>350°F (175°C)</strong> for <strong>8 minutes</strong>, until fragrant. Rub off the loose skins in a towel and chop roughly.</span></div>
-<div class="step"><span class="num">2</span><span>Put the kale in the large bowl with 1 tbsp olive oil and a good pinch of salt. Massage with your hands for <strong>1-2 minutes</strong>, until it darkens and softens.</span></div>
-<div class="step"><span class="num">3</span><span>Whisk the orange juice and zest with 2 tbsp olive oil, the vinegar, honey, ginger, cinnamon, salt and pepper. Taste: bright and slightly sweet.</span></div>
-<div class="step"><span class="num">4</span><span>Toss the kale and shaved sprouts with the dressing. Fold in the orange pieces and most of the pomegranate seeds.</span></div>
-<div class="step"><span class="num">5</span><span>Chill for at least <strong>30 minutes</strong>, up to <strong>4 hours</strong>.</span></div>
-<div class="step"><span class="num">6</span><span>Just before serving, scatter the hazelnuts and the rest of the pomegranate over the top.</span></div>
+<div class="step"><span class="num">2</span><span>Massage the kale with its oil and salt in the large bowl for <strong>1-2 minutes</strong>, until it darkens and softens.</span></div>
+<div class="step"><span class="num">3</span><span>Whisk the dressing. Taste: bright and slightly sweet.</span></div>
+<div class="step"><span class="num">4</span><span>Toss the kale and shaved sprouts with the dressing.</span></div>
+<div class="step"><span class="num">5</span><span>Fold in the orange pieces and most of the pomegranate seeds.</span></div>
+<div class="step"><span class="num">6</span><span>Chill for at least <strong>30 minutes</strong>, up to <strong>4 hours</strong>.</span></div>
+<div class="step"><span class="num">7</span><span>Just before serving, scatter the hazelnuts and the rest of the pomegranate over the top.</span></div>
 </div></article>
 <article class="sheet " id="fruit-bowl">
 <div class="head">
-<figure class="draw"><img src="img/line/fruit-bowl.png" alt="" onerror="this.parentNode.remove()"></figure>
+<div>
 <h2>Cut fruit bowl (fruktsallad)</h2>
 <p class="sub">Orange, pear and banana in orange juice</p>
 <p class="meta"><b>Makes</b>7 as a light dessert</p>
-<p class="meta"><b>Timing</b><strong>15 minutes</strong>, then at least <strong>30 minutes</strong> to chill. Can be cut up to <strong>3 hours</strong> before serving and kept cold. Add the banana in the <strong>last 30 minutes</strong>.</p>
 <p class="draft">Written recipe, checked against 5 reference recipes.</p>
-</div>
-<h3>Mise en place</h3>
-<table class="ing"><tbody>
-<tr><td class="q">1</td><td class="i">Orange, squeezed <span class="n">Add extra orange juice if one does not give enough</span></td></tr>
-<tr><td class="q">1-2 tbsp</td><td class="i">Sugar <span class="n">Optional. Skip if the oranges are sweet</span></td></tr>
-<tr><td class="q">3</td><td class="i">Oranges, in pieces</td></tr>
-<tr><td class="q">3</td><td class="i">Pears <span class="n">Ripe but firm</span></td></tr>
-<tr><td class="q">2</td><td class="i">Bananas <span class="n">Last</span></td></tr>
-</tbody></table>
-<p class="equip"><b>Equipment</b>Serving bowl, citrus squeezer, sharp knife, cutting board, spoon</p>
-<ul class="prep">
-<li>Serving bowl and a cover for it</li>
-<li>1 orange halved for squeezing; 3 oranges peeled with a knife</li>
-<li>Pears washed. Cut them straight into the juice, not earlier</li>
-<li>Bananas left whole until just before serving</li>
+<h3>Equipment</h3>
+<ul class="equip">
+<li>Serving bowl, with a cover</li>
+<li>Citrus squeezer</li>
+<li>Sharp knife</li>
+<li>Cutting board</li>
+<li>Spoon</li>
 </ul>
+</div>
+<figure class="draw"><img src="img/line/fruit-bowl.png" alt="" onerror="this.parentNode.remove()"></figure>
+</div>
+<h3>Ingredients</h3>
+<table class="ing"><thead><tr><th class="q"></th><th></th><th class="m">Mise en place</th></tr></thead><tbody>
+<tr><td class="q">1</td><td class="i"><b>Orange, squeezed</b> <span class="n">Add extra orange juice if one does not give enough</span></td><td class="m grp" rowspan="2"><b>Juice</b>Squeezed straight into the serving bowl, sugar stirred in</td></tr>
+<tr class="end"><td class="q">1-2 tbsp</td><td class="i"><b>Sugar</b> <span class="n">Optional. Skip if the oranges are sweet</span></td></tr>
+<tr class="end"><td class="q">3</td><td class="i"><b>Oranges, in pieces</b></td><td class="m" rowspan="1">Peeled with a knife, on the board</td></tr>
+<tr class="end"><td class="q">3</td><td class="i"><b>Pears</b> <span class="n">Ripe but firm</span></td><td class="m" rowspan="1">Whole until they are diced into the juice</td></tr>
+<tr class="end"><td class="q">2</td><td class="i"><b>Bananas</b></td><td class="m" rowspan="1">Whole until the end</td></tr>
+</tbody></table>
+<div class="pair">
+<div><h3>Timing</h3><table class="kv"><tbody>
+<tr><td class="k">Make</td><td><strong>15 min</strong></td></tr>
+<tr><td class="k">Chill</td><td>at least <strong>30 min</strong></td></tr>
+<tr><td class="k">Cut</td><td>up to <strong>3 hours</strong> before serving, kept cold</td></tr>
+<tr><td class="k">Bananas</td><td>in the <strong>last 30 min</strong></td></tr>
+</tbody></table></div>
+<div><h3>Set up</h3><ul class="prep">
+<li>Pears washed</li>
+</ul></div>
+</div>
 <div class="method">
 <h3>Method</h3>
-<div class="step"><span class="num">1</span><span>Squeeze 1 orange into the serving bowl. Stir in the sugar, if using, until dissolved.</span></div>
+<div class="step"><span class="num">1</span><span>Make the juice: squeeze 1 orange into the serving bowl and stir in the sugar, if using, until dissolved.</span></div>
 <div class="step"><span class="num">2</span><span>Cut the flesh of the other 3 oranges into pieces and add to the bowl.</span></div>
 <div class="step"><span class="num">3</span><span>Dice the pears straight into the juice and toss, so they do not brown.</span></div>
 <div class="step"><span class="num">4</span><span>Cover and chill for at least <strong>30 minutes</strong>, up to <strong>3 hours</strong>.</span></div>
 <div class="step"><span class="num">5</span><span>Slice in the bananas shortly before serving and toss gently.</span></div>
 </div></article>
 
-<!-- published: v5 @ 2026-12-21T18:48:15Z -->
+<!-- published: v6 @ 2026-12-21T18:59:09Z -->
 </body>
 </html>

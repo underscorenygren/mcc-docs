@@ -20,36 +20,50 @@
   h3 { font-size: 10.5pt; letter-spacing: 0.12em; text-transform: uppercase; margin: 0.9em 0 0.3em; padding-bottom: 0.15em; border-bottom: 1.5pt solid #000; break-after: avoid; }
   h4 { font-size: 11pt; letter-spacing: 0.06em; text-transform: uppercase; margin: 0.7em 0 0.25em; break-after: avoid; }
   p { margin: 0.25em 0; }
-  .head { min-height: 1.5in; }
-  .head::after { content: ""; display: block; clear: both; }
-  figure.draw { float: right; width: 1.5in; height: 1.5in; margin: 0 0 0.1in 0.25in; }
+  .head { display: grid; grid-template-columns: 1fr 1.5in; gap: 0 0.25in; }
+  figure.draw { grid-column: 2; grid-row: 1; width: 1.5in; height: 1.5in; margin: 0; }
   figure.draw img { display: block; width: 100%; height: 100%; object-fit: contain; }
-  .head.noimg { min-height: 0; }
+  ul.equip { columns: 2; column-gap: 0.3in; margin: 0; padding-left: 1.2em; font-size: 11pt; }
+  ul.equip li { break-inside: avoid; }
+  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0 0.35in; }
+  .pair.one { grid-template-columns: 1fr; }
+  table.kv { font-size: 11pt; }
+  table.kv td { padding: 0.06em 0; }
+  table.kv td.k { width: 1%; white-space: nowrap; padding-right: 0.9em; font-size: 0.82em; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700; vertical-align: baseline; }
   .sub { font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 14pt; margin: 0.15em 0 0.5em; }
   .meta { font-size: 11.5pt; margin: 0.2em 0; }
-  .meta b, .equip b { font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5em; }
-  .draft { display: inline-block; font-size: 10.5pt; font-weight: 700; border: 1.5pt solid #000; padding: 0.1em 0.5em; margin-top: 0.4em; }
+  .meta b { font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 0.5em; }
+  .draft { font-size: 10pt; font-style: italic; margin: 0.1em 0 0; }
   table { width: 100%; border-collapse: collapse; }
   td, th { vertical-align: top; text-align: left; padding: 0.12em 0; }
-  table.ing td { border-bottom: 0.5pt solid #999; }
-  table.ing td.q { width: 33%; text-align: right; padding-right: 0.9em; font-weight: 700; font-variant-numeric: tabular-nums; }
-  table.ing td.i { width: 67%; }
+  table.ing th { font-size: 8.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding: 0 0 0.1em; }
+  table.ing th.q { width: 1%; }
+  table.ing th.m { width: 30%; padding-left: 0.7em; }
+  table.ing td { border-bottom: 0.5pt dotted #999; }
+  table.ing tr.end td, table.ing td.m { border-bottom: 0.75pt solid #000; }
+  table.ing td.q { text-align: right; white-space: nowrap; padding-right: 0.9em; font-variant-numeric: tabular-nums; }
+  table.ing td.i b { font-size: 1.06em; }
+  table.ing td.m { padding-left: 0.7em; border-left: 0.5pt solid #999; font-size: 0.92em; vertical-align: middle; }
+  table.ing td.m.grp { border-left: 2.5pt solid #000; }
+  table.ing td.m b { text-transform: uppercase; letter-spacing: 0.06em; font-size: 0.9em; margin-right: 0.4em; }
   table.ing .n { font-size: 10.5pt; font-style: italic; }
   table.ing td.alt { font-weight: 700; font-size: 10pt; letter-spacing: 0.06em; text-transform: uppercase; padding-top: 0.5em; border-bottom: 1pt solid #000; }
   tr { break-inside: avoid; }
   ul.prep { margin: 0.3em 0 0; padding-left: 1.2em; font-size: 11.5pt; }
   ul.prep li { margin: 0.1em 0; break-inside: avoid; }
-  .equip { font-size: 11.5pt; margin-top: 0.5em; }
   .step { display: grid; grid-template-columns: 2.1em 1fr; margin: 0.35em 0; font-size: 12.5pt; break-inside: avoid; }
   .compact { font-size: 11pt; line-height: 1.28; }
   .compact .step { font-size: 11.5pt; margin: 0.28em 0; }
-  .compact .meta, .compact ul.prep, .compact .equip { font-size: 10.5pt; }
+  .compact .meta, .compact ul.prep, .compact ul.equip, .compact table.kv { font-size: 10.5pt; }
   .compact h3 { margin-top: 0.6em; }
   .tight { font-size: 10.3pt; line-height: 1.24; }
   .tight .step { font-size: 10.8pt; margin: 0.2em 0; }
-  .tight .meta, .tight ul.prep, .tight .equip { font-size: 10pt; }
+  .tight .meta, .tight ul.prep, .tight ul.equip, .tight table.kv { font-size: 10pt; }
   .tight table.ing .n { font-size: 9.5pt; }
-  .tight h3 { margin-top: 0.5em; }
+  .tight h3 { margin-top: 0.4em; }
+  .tight table.ing td { padding-top: 0.05em; padding-bottom: 0.05em; }
+  .tight ul.equip { columns: 3; column-gap: 0.2in; }
+  .tight .step .num { font-size: 12.5pt; }
   .tight .sub { font-size: 12.5pt; margin-bottom: 0.3em; }
   .step .num { font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 15pt; line-height: 1.15; }
   .cont { display: none; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 16pt; }
@@ -75,14 +89,14 @@
   table.shop td.n i { font-style: italic; }
   table.shop tr.grp td { border-bottom: 1.5pt solid #000; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.55em; }
   .small { font-size: 10.5pt; }
-  @media (max-width: 600px) { .sheet { padding: 0.25in; } figure.draw { width: 1in; height: 1in; } .head { min-height: 0; } }
+  @media (max-width: 600px) { .sheet { padding: 0.25in; } figure.draw { width: 1in; height: 1in; } .head { grid-template-columns: 1fr 1in; } .pair { grid-template-columns: 1fr; } ul.equip { columns: 1; } }
   @media print {
     html { background: #fff; }
     body { padding: 0; }
     .bar { display: none; }
     .sheet { max-width: none; margin: 0; padding: 0; border: 0; }
     .sheet + .sheet, .newpage { break-before: page; }
-    .two .method { break-before: page; }
+    .two .brk { break-before: page; }
     a { text-decoration: none; }
     .two .cont { display: block; }
   }
@@ -157,6 +171,6 @@
 </tbody></table>
 </article>
 
-<!-- published: v5 @ 2026-12-21T18:48:15Z -->
+<!-- published: v6 @ 2026-12-21T18:59:09Z -->
 </body>
 </html>
