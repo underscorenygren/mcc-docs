@@ -78,23 +78,12 @@
   .kicker { font-size: 10.5pt; font-weight: 700; letter-spacing: 0.22em; text-transform: uppercase; margin: 0 0 0.1em; }
   .chart h2 { font-size: 20pt; }
   .chart .key { font-size: 9pt; line-height: 1.25; margin: 0.15em 0 0.3em; }
-  .chart .key .tk { display: inline; padding: 0 0.3em; min-height: 0; font-size: 8.5pt; text-transform: none; font-weight: 400; letter-spacing: 0; }
-  .lanes { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 0.2in; }
-  .lanes.names { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
-  .unit { break-inside: avoid; }
   .hour { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7em; border-top: 1.5pt solid #000; padding-top: 0.1em; margin: 0.018in 0 0.012in; font-size: 9pt; }
   .hour b { font-family: Georgia, "Times New Roman", serif; font-size: 12pt; }
   .hour .tg { font-weight: 700; }
   .by, .bynow b { font-size: 7.5pt; letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; }
   .state { white-space: nowrap; margin-right: 0.7em; }
   .state .tick, ul.todo .tick { display: inline-block; flex: none; width: 0.11in; height: 0.11in; border: 0.9pt solid #000; margin-right: 0.3em; vertical-align: -0.01in; }
-  .tk { display: flex; align-items: center; gap: 0.4em; border: 1.3pt solid #000; padding: 0.07em 0.4em 0.02em; margin-bottom: 0.01in; font-size: 9pt; font-weight: 700; letter-spacing: 0.03em; text-transform: uppercase; line-height: 1.1; min-height: 0.14in; background: #fff; }
-  .tk.flex { border: 1.1pt dashed #000; }
-  .tk.break { border: 0; border-radius: 0.14in; justify-content: center; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-weight: 400; text-transform: none; font-size: 12pt; background: repeating-linear-gradient(135deg, #999 0 0.5pt, #fff 0.5pt 5pt); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .tk.break > span { background: #fff; padding: 0 0.6em; }
-  .tk a { color: #000; text-decoration: none; }
-  .tk .at { font-variant-numeric: tabular-nums; margin-right: 0.5em; text-transform: none; }
-  .tk .tick { flex: none; width: 0.12in; height: 0.12in; border: 0.9pt solid #000; background: #fff; }
   table.res { font-size: 9pt; }
   #kitchen-oven table.heat { font-size: 8.5pt; }
   #kitchen-oven table.heat td, #kitchen-oven table.heat th { padding: 0.35em 0.5em 0.35em 0; }
@@ -113,10 +102,29 @@
   .wu h3 span { font-weight: 400; letter-spacing: 0.04em; text-transform: none; margin-left: 0.6em; }
   .bynow { font-size: 9pt; margin: 0.1em 0; }
   svg.cal { display: block; margin-top: 0.06in; }
-  p.inday { font-size: 8pt; margin: -0.15em 0 0.1em; }
-  .tight .sub:has(+ p.inday) { margin-bottom: 0.1em; }
-  p.inday a { color: #000; }
-  p.donelist { font-size: 8.5pt; margin-top: 0.06in; }
+  b.tag { display: inline-block; border: 0.8pt solid #000; font-family: Arial, Helvetica, sans-serif; font-size: 0.68em; font-weight: 700; letter-spacing: 0.1em; padding: 0.05em 0.35em 0; margin-right: 0.25em; vertical-align: 0.08em; line-height: 1.25; }
+  b.tag.inv { background: #000; color: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .blk { display: grid; grid-template-columns: 0.48in 1fr 1fr; column-gap: 0.12in; break-inside: avoid; margin-bottom: 0.035in; align-items: start; }
+  .blk.names { font-size: 8.5pt; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 0; }
+  .blk .bt { font-size: 11pt; font-weight: 700; font-variant-numeric: tabular-nums; padding-top: 0.07in; text-align: right; }
+  .bx { border: 1.3pt solid #000; padding: 0.045in 0.08in 0.03in; font-size: 11pt; line-height: 1.2; }
+  .bx a, .fin a { color: #000; text-decoration: none; }
+  .bx.on { border-style: dashed; }
+  .bx.free { border: 0.8pt dashed #000; font-style: italic; }
+  .bx.brk { grid-column: 2 / 4; border: 0; border-radius: 0.14in; text-align: center; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 13pt; background: repeating-linear-gradient(135deg, #fff 0 5px, #bbb 5px 6px); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .bx.brk > span { background: #fff; padding: 0 0.6em; }
+  .call { font-size: 9.5pt; line-height: 1.2; margin: 0.03in 0 0 0.05in; }
+  .hold { font-size: 9.5pt; white-space: nowrap; }
+  .bx .hold { display: block; margin-top: 0.02in; }
+  #kitchen-oven ul.conf { font-size: 9pt; }
+  .blk.calls { margin-top: -0.02in; }
+  .blk.fin ol { margin: 0; padding-left: 1.3em; font-size: 10pt; line-height: 1.25; }
+  .blk.fin ol li { margin-bottom: 0.025in; }
+  .blk.fin .at { font-variant-numeric: tabular-nums; }
+  .glance .hour { margin: 0.05in 0 0.04in; }
+  .glance .hour b { font-size: 14pt; }
+  .glance .hour i.now { font-size: 10.5pt; }
+  ul.todo .who { flex: none; width: 0.2in; font-size: 9.5pt; }
   .hour i.now { font-family: Georgia, "Times New Roman", serif; font-size: 9pt; }
   ul.todo { list-style: none; margin: 0; padding: 0; font-size: 8.5pt; line-height: 1.18; }
   ul.todo li { display: flex; align-items: baseline; margin: 0.04em 0; break-inside: avoid; }
@@ -238,6 +246,6 @@
 </tbody></table>
 </article>
 
-<!-- published: v24 @ 2026-12-21 23:08 UTC -->
+<!-- published: v25 @ 2026-12-21T23:44Z -->
 </body>
 </html>
