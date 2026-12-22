@@ -112,11 +112,12 @@
   .grow .gt { grid-column: 1; }
   .gt b { display: block; font-size: 11pt; font-variant-numeric: tabular-nums; }
   .gt small { display: block; font-size: 6.5pt; white-space: nowrap; }
-  .bx { display: flex; align-items: center; height: 0.2in; border: 1pt solid #000; padding: 0 0.06in; font-size: 9.5pt; white-space: nowrap; overflow: hidden; margin-bottom: 0.02in; }
+  .bx { display: flex; align-items: center; height: 0.2in; border: 1pt solid #000; padding: 0 0.06in; font-size: 9.5pt; white-space: nowrap; overflow: hidden; margin-bottom: 0.012in; }
   .bx a { color: #000; text-decoration: none; }
   .bx .mn { flex: none; margin-left: auto; padding-left: 0.4em; font-size: 8pt; font-style: italic; }
   .bx > span:first-child { overflow: hidden; }
   .bx.on { border-style: dashed; }
+  .bx.two { height: 0.35in; white-space: normal; line-height: 1.2; }
   .bx.fika { justify-content: center; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 11pt; background: repeating-linear-gradient(135deg, #fff 0 5px, #bbb 5px 6px); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .bx.fika > span { background: #fff; padding: 0 0.6em; }
   .load { display: grid; grid-template-columns: 0.6in minmax(0, 1fr) minmax(0, 1fr); column-gap: 0.25in; padding: 0.07in 0 0.06in; border-top: 0.5pt solid #999; break-inside: avoid; }
@@ -128,9 +129,10 @@
   .load .lb b { width: 0.25in; text-align: right; font-variant-numeric: tabular-nums; }
   .load .ld { font-size: 9.5pt; margin-top: 0.03in; }
   .load .lf { align-self: center; text-align: center; font-family: Georgia, "Times New Roman", serif; font-style: italic; font-size: 11pt; background: repeating-linear-gradient(135deg, #fff 0 5px, #bbb 5px 6px); padding: 0.06in 0; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-  .cp { display: grid; grid-template-columns: 1.1in minmax(0, 1fr); column-gap: 0.2in; padding: 0.1in 0; border-top: 1.5pt solid #000; break-inside: avoid; font-size: 14pt; line-height: 1.5; }
+  .cp { display: grid; grid-template-columns: 0.9in minmax(0, 0.85fr) minmax(0, 1fr); column-gap: 0.2in; padding: 0.1in 0; border-top: 1.5pt solid #000; break-inside: avoid; font-size: 11.5pt; line-height: 1.6; min-height: 1in; }
+  .cp.head { min-height: 0; border-top: 0; padding: 0.06in 0 0.03in; font-size: 9pt; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; }
   .cp .ct { font-family: Georgia, "Times New Roman", serif; font-size: 24pt; font-weight: 700; line-height: 1.1; }
-  .cp b.tag { margin-left: 0.5em; }
+  .cp b.tag { margin-left: 0.4em; }
   .chart .key.foot { margin-top: 0.05in; font-size: 7.5pt; line-height: 1.7; }
   .step b.tag { font-size: 0.62em; }
   .hour i.now { font-family: Georgia, "Times New Roman", serif; font-size: 9pt; }
@@ -192,7 +194,7 @@
 <article class="sheet chart glance" id="kitchen-prep">
 <p class="kicker">Kitchen, page 1 of 5</p>
 <h2>The day at a glance</h2>
-<p class="key">Dinner at 6:00. Each row is half an hour; each cook does their blocks top to bottom. The number in a block is hands-on minutes, not cooking time; under the time are the totals for Cook A and Cook B, 30 at most.</p>
+<p class="key">Dinner at 6:00. Each cook does their blocks top to bottom. The number is hands-on minutes, not cooking time.</p>
 <div class="grow names"><div></div><div>Cook A <span>hands-on min</span></div><div>Cook B <span>hands-on min</span></div></div>
 <div class="grow hr"><div class="gt"><b>12:00</b><small>A 30 · B 30</small></div><div><div class="bx"><span><b class="tag">PREP</b> <b>Kitchen and stations</b>: tools out*</span><span class="mn">30</span></div></div><div><div class="bx"><span><b class="tag">PREP</b> <b>Kitchen and stations</b>: butter out*</span><span class="mn">25</span></div><div class="bx"><span><b class="tag">PREP</b> <a href="#egg-halves-with-shrimp"><b>Egg halves</b></a>: eggs out, shrimp to thaw</span><span class="mn">5</span></div></div></div>
 <div class="grow"><div class="gt"><b>12:30</b><small>A 30 · B 30</small></div><div><div class="bx"><span><b class="tag">PREP</b> <a href="#baked-salmon"><b>Baked salmon</b></a></span><span class="mn">15</span></div><div class="bx"><span><b class="tag">ASSEMBLE</b> <a href="#baked-salmon"><b>Baked salmon</b></a>: glaze</span><span class="mn">15</span></div></div><div><div class="bx"><span><b class="tag">PREP</b> <a href="#meatballs"><b>Meatballs</b></a>: soak, then mix</span><span class="mn">30</span></div></div></div>
@@ -203,21 +205,22 @@
 <div class="grow hr"><div class="gt"><b>3:00</b><small>A 30 · B 25</small></div><div><div class="bx"><span><b class="tag">COOK</b> <a href="#janssons-temptation"><b>Janssons frestelse</b></a>: soften onions</span><span class="mn">10</span></div><div class="bx"><span><b class="tag">ASSEMBLE</b> <a href="#janssons-temptation"><b>Janssons frestelse</b></a></span><span class="mn">20</span></div><div class="bx"><span><b class="tag inv">DO</b> <b>Brown cabbage</b>: lid off at 3:15</span></div></div><div><div class="bx"><span><b class="tag">PREP</b> <a href="#fish-plate"><b>Cold fish plate</b></a>*</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">ASSEMBLE</b> <a href="#fish-plate"><b>Cold fish plate</b></a>*</span><span class="mn">15</span></div><div class="bx"><span><b class="tag">PREP</b> <a href="#pan-sauce-gravy"><b>Pan sauce gravy</b></a></span><span class="mn">5</span></div></div></div>
 <div class="grow"><div class="gt"><b>3:30</b><small>A 25 · B 15</small></div><div><div class="bx"><span><b class="tag inv">DO</b> <b>Brown cabbage</b>: heat off, lid on</span></div><div class="bx"><span><b class="tag">PREP</b> <a href="#mashed-potatoes"><b>Mashed potatoes</b></a>*</span><span class="mn">15</span></div><div class="bx"><span><b class="tag">COOK</b> <a href="#mashed-potatoes"><b>Mashed potatoes</b></a>: boil 20 min, drain</span><span class="mn">10</span></div></div><div><div class="bx"><span><b class="tag inv">PREHEAT</b> <b>Oven 400°F, Warming 200°F</b></span></div><div class="bx"><span><b class="tag">PREP</b> <a href="#egg-halves-with-shrimp"><b>Egg halves</b></a>: peel, dry shrimp, pick dill*</span><span class="mn">15</span></div></div></div>
 <div class="grow hr"><div class="gt"><b>4:00</b><small>A 25 · B 5</small></div><div><div class="bx"><span><b class="tag">OVEN</b> <a href="#janssons-temptation"><b>Janssons frestelse</b></a>: in at 4:00, 1 hour</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">COOK</b> <a href="#pan-sauce-gravy"><b>Pan sauce gravy</b></a></span><span class="mn">20</span></div><div class="bx"><span><b class="tag inv">HOLD</b> <b>Mashed potatoes</b>: drained, lid on</span></div></div><div><div class="bx"><span><b class="tag inv">HOLD</b> <b>Meatballs</b>: into Warming, 12 stay in the pan</span></div><div class="bx"><span><b class="tag">PREP</b> <b>Glögg</b>: pan, bottle, cups out</span><span class="mn">5</span></div></div></div>
-<div class="grow"><div class="gt"><b>4:30</b><small>A 0 · B 0</small></div><div><div class="bx"><span><b class="tag inv">DO</b> <a href="#baked-salmon"><b>Baked salmon</b></a>: out of the fridge</span></div><div class="bx fika"><span>Fika</span></div></div><div><div class="bx fika"><span>Fika</span></div></div></div>
-<div class="grow hr"><div class="gt"><b>5:00</b><small>A 25 · B 30</small></div><div><div class="bx"><span><b class="tag inv">HOLD</b> <b>Janssons frestelse</b>: Oven to Warming</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#brown-cabbage"><b>Brown cabbage</b></a>: back on low, season</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">OVEN</b> <a href="#baked-salmon"><b>Baked salmon</b></a>: in, 20 min</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">COOK</b> <a href="#mashed-potatoes"><b>Mashed potatoes</b></a>: mash</span><span class="mn">15</span></div></div><div><div class="bx"><span><b class="tag">ASSEMBLE</b> <a href="#egg-halves-with-shrimp"><b>Egg halves</b></a>: mayo, shrimp, dill*</span><span class="mn">15</span></div><div class="bx"><span><b class="tag inv">PREHEAT</b> <b>Air fryer 375°F</b></span></div><div class="bx"><span><b class="tag">COOK</b> <a href="#roasted-brussels-sprouts"><b>Roasted Brussels sprouts</b></a>: 2 x 15 min</span><span class="mn">10</span></div><div class="bx"><span><b class="tag">COOK</b> <b>Glögg</b>: warm on low</span><span class="mn">5</span></div></div></div>
-<div class="grow"><div class="gt"><b>5:30</b><small>A 20 · B 25</small></div><div><div class="bx"><span><b class="tag">FINISH</b> <a href="#baked-salmon"><b>Baked salmon</b></a>: out, garnish</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#pan-sauce-gravy"><b>Pan sauce gravy</b></a>: whisk</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#janssons-temptation"><b>Janssons frestelse</b></a>: out of Warming</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#meatballs"><b>Meatballs</b></a>: out of Warming</span><span class="mn">5</span></div></div><div><div class="bx"><span><b class="tag">COOK</b> <a href="#toasted-bread-and-cheese"><b>Toasted bread and cheese</b></a>: toast</span><span class="mn">10</span></div><div class="bx"><span><b class="tag">FINISH</b> <b>Cold fish plate, Egg halves</b>: to table</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#kale-salad"><b>Christmas kale salad</b></a>: dress</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#fruit-bowl"><b>Cut fruit bowl</b></a>: bananas*</span><span class="mn">5</span></div></div></div>
+<div class="grow"><div class="gt"><b>4:30</b><small>A 0 · B 0</small></div><div><div class="bx"><span><b class="tag inv">DO</b> <a href="#baked-salmon"><b>Baked salmon</b></a>: out of the fridge</span></div><div class="bx fika"><span>Fika</span></div></div><div><div class="bx"><span><b class="tag inv">PREHEAT</b> <b>Air fryer 375°F</b>: after Fika</span></div><div class="bx fika"><span>Fika</span></div></div></div>
+<div class="grow hr"><div class="gt"><b>5:00</b><small>A 25 · B 30</small></div><div><div class="bx"><span><b class="tag inv">HOLD</b> <b>Janssons frestelse</b>: Oven to Warming</span></div><div class="bx"><span><b class="tag">COOK</b> <a href="#mashed-potatoes"><b>Mashed potatoes</b></a>: mash</span><span class="mn">15</span></div><div class="bx"><span><b class="tag">OVEN</b> <a href="#baked-salmon"><b>Baked salmon</b></a>: in at 5:15, 20 min</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#brown-cabbage"><b>Brown cabbage</b></a>: low heat, season</span><span class="mn">5</span></div></div><div><div class="bx"><span><b class="tag">COOK</b> <a href="#roasted-brussels-sprouts"><b>Roasted Brussels sprouts</b></a>: 2 x 15 min</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">ASSEMBLE</b> <a href="#egg-halves-with-shrimp"><b>Egg halves</b></a>: mayo, shrimp, dill*</span><span class="mn">15</span></div><div class="bx"><span><b class="tag">COOK</b> <b>Glögg</b>: warm on low</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <b>Glögg</b>: into cups</span><span class="mn">5</span></div></div></div>
+<div class="grow"><div class="gt"><b>5:30</b><small>A 20 · B 25</small></div><div><div class="bx two"><span><b class="tag">FINISH</b> <a href="#pan-sauce-gravy"><b>Pan sauce gravy, Mashed potatoes</b></a>: whisk, into the boat; stir, to the table</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#baked-salmon"><b>Baked salmon</b></a>: out, rest 5 min, garnish</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#janssons-temptation"><b>Janssons frestelse</b></a>: rest 10 min, to table</span><span class="mn">5</span></div><div class="bx"><span><b class="tag">FINISH</b> <a href="#meatballs"><b>Meatballs</b></a>: out of Warming, lingonberry</span><span class="mn">5</span></div></div><div><div class="bx"><span><b class="tag">COOK</b> <a href="#toasted-bread-and-cheese"><b>Toasted bread and cheese</b></a>: toast</span><span class="mn">10</span></div><div class="bx two"><span><b class="tag">FINISH</b> <a href="#toasted-bread-and-cheese"><b>Toasted bread and cheese, Roasted Brussels sprouts</b></a>: to the table hot</span><span class="mn">5</span></div><div class="bx two"><span><b class="tag">FINISH</b> <a href="#fish-plate"><b>Cold fish plate, Egg halves</b></a>: out of the fridge, to the table</span><span class="mn">5</span></div><div class="bx two"><span><b class="tag">FINISH</b> <a href="#kale-salad"><b>Christmas kale salad, Cut fruit bowl</b></a>: dress and toss; slice in bananas*</span><span class="mn">5</span></div></div></div>
 <p class="key foot"><b class="tag">PREP</b> cut, measure, set out · <b class="tag">ASSEMBLE</b> put together · <b class="tag">COOK</b> hands-on heat · <b class="tag">OVEN</b> in the Oven, unattended · <b class="tag">FINISH</b> at serving · <b class="tag inv">PREHEAT</b> · <b class="tag inv">HOLD</b> where it waits · <b class="tag inv">DO</b> a one-minute job · * good for a helper · <i>15</i> hands-on minutes</p>
 </article>
 <article class="sheet chart" id="kitchen-check">
 <p class="kicker">Kitchen, page 2 of 5</p>
 <h2>Checkpoints</h2>
-<p class="key">By each time, these should be in this state. Read upward from now: everything above should already be true.</p>
-<div class="cp"><div class="ct">1:00</div><div><div><b>Baked salmon</b> <b class="tag inv">HOLD</b></div><div><b>Meatballs</b> <b class="tag">PREPPED</b></div></div></div>
-<div class="cp"><div class="ct">2:00</div><div><div><b>Egg halves</b> <b class="tag inv">HOLD</b></div><div><b>Meatballs</b> <b class="tag">ASSEMBLED</b></div><div><b>Brown cabbage</b> <b class="tag">COOKING</b></div><div><b>Cut fruit bowl</b> <b class="tag inv">HOLD</b></div></div></div>
-<div class="cp"><div class="ct">3:00</div><div><div><b>Meatballs</b> <b class="tag inv">HOLD</b></div><div><b>Christmas kale salad</b> <b class="tag inv">HOLD</b></div><div><b>Janssons frestelse</b> <b class="tag">PREPPED</b></div><div><b>Roasted Brussels sprouts</b> <b class="tag">PREPPED</b></div></div></div>
-<div class="cp"><div class="ct">4:00</div><div><div><b>Janssons frestelse</b> <b class="tag">ASSEMBLED</b></div><div><b>Cold fish plate</b> <b class="tag inv">HOLD</b></div><div><b>Brown cabbage</b> <b class="tag inv">HOLD</b></div><div><b>Mashed potatoes</b> <b class="tag">COOKING</b></div></div></div>
-<div class="cp"><div class="ct">5:00</div><div><div><b>Janssons frestelse</b> <b class="tag">IN OVEN</b></div><div><b>Meatballs</b> <b class="tag">WARMING</b></div><div><b>Pan sauce gravy</b> <b class="tag inv">HOLD</b></div><div><b>Mashed potatoes</b> <b class="tag inv">HOLD</b></div></div></div>
-<div class="cp"><div class="ct">6:00</div><div><div><b>Everything</b> <b class="tag">DONE</b></div></div></div>
+<p class="key"><b class="tag">DONE</b> nothing more to do on it until its <b class="tag">FINISH</b> in the last hour. Read upward from now: everything above should already be done.</p>
+<div class="cp head"><div></div><div>Done by this time</div><div>In progress</div></div>
+<div class="cp"><div class="ct">1:00</div><div><div><b>Baked salmon</b> <b class="tag">DONE</b></div></div><div><div><b>Meatballs</b> <b class="tag">PREPPED</b></div><div><b>Egg halves</b> <b class="tag">PREPPED</b></div></div></div>
+<div class="cp"><div class="ct">2:00</div><div><div><b>Cut fruit bowl</b> <b class="tag">DONE</b></div></div><div><div><b>Brown cabbage</b> <b class="tag">COOKING</b></div><div><b>Meatballs</b> <b class="tag">ASSEMBLED</b></div><div><b>Egg halves</b> <b class="tag inv">HOLD</b></div></div></div>
+<div class="cp"><div class="ct">3:00</div><div><div><b>Meatballs</b> <b class="tag">DONE</b></div><div><b>Christmas kale salad</b> <b class="tag">DONE</b></div></div><div><div><b>Brown cabbage</b> <b class="tag">COOKING</b></div><div><b>Janssons frestelse</b> <b class="tag">PREPPED</b></div><div><b>Roasted Brussels sprouts</b> <b class="tag">PREPPED</b></div><div><b>Toasted bread and cheese</b> <b class="tag">PREPPED</b></div></div></div>
+<div class="cp"><div class="ct">4:00</div><div><div><b>Cold fish plate</b> <b class="tag">DONE</b></div><div><b>Brown cabbage</b> <b class="tag">DONE</b></div></div><div><div><b>Janssons frestelse</b> <b class="tag">ASSEMBLED</b></div><div><b>Mashed potatoes</b> <b class="tag">COOKING</b></div><div><b>Pan sauce gravy</b> <b class="tag">PREPPED</b></div><div><b>Egg halves</b> <b class="tag">PREPPED</b></div></div></div>
+<div class="cp"><div class="ct">5:00</div><div><div><b>Pan sauce gravy</b> <b class="tag">DONE</b></div></div><div><div><b>Janssons frestelse</b> <b class="tag">IN OVEN</b></div><div><b>Meatballs</b> <b class="tag">WARMING</b></div><div><b>Mashed potatoes</b> <b class="tag inv">HOLD</b></div><div><b>Baked salmon</b> <b class="tag inv">HOLD</b></div></div></div>
+<div class="cp"><div class="ct">6:00</div><div><div><b>Everything</b> <b class="tag">FINISHED</b> on the table</div></div><div></div></div>
 </article>
 <article class="sheet chart" id="kitchen-load">
 <p class="kicker">Kitchen, page 3 of 5</p>
@@ -234,8 +237,8 @@
 <div class="load"><div class="gt"><b>3:30</b></div><div><div class="lb"><span class="bar"><span style="width: 83%"></span></span><b>25</b></div><div class="ld">Mashed potatoes</div></div><div><div class="lb"><span class="bar"><span style="width: 50%"></span></span><b>15</b></div><div class="ld">Egg halves</div></div></div>
 <div class="load hr"><div class="gt"><b>4:00</b></div><div><div class="lb"><span class="bar"><span style="width: 83%"></span></span><b>25</b></div><div class="ld">Janssons frestelse, Pan sauce gravy</div></div><div><div class="lb"><span class="bar"><span style="width: 17%"></span></span><b>5</b></div><div class="ld">Glögg</div></div></div>
 <div class="load"><div class="gt"><b>4:30</b></div><div class="lf">Fika</div><div class="lf">Fika</div></div>
-<div class="load hr"><div class="gt"><b>5:00</b></div><div><div class="lb"><span class="bar"><span style="width: 83%"></span></span><b>25</b></div><div class="ld">Brown cabbage, Baked salmon, Mashed potatoes</div></div><div><div class="lb"><span class="bar"><span style="width: 100%"></span></span><b>30</b></div><div class="ld">Egg halves, Roasted Brussels sprouts, Glögg</div></div></div>
-<div class="load"><div class="gt"><b>5:30</b></div><div><div class="lb"><span class="bar"><span style="width: 67%"></span></span><b>20</b></div><div class="ld">Baked salmon, Pan sauce gravy, Janssons frestelse, Meatballs</div></div><div><div class="lb"><span class="bar"><span style="width: 83%"></span></span><b>25</b></div><div class="ld">Toasted bread and cheese, Cold fish plate, Egg halves, Christmas kale salad, Cut fruit bowl</div></div></div>
+<div class="load hr"><div class="gt"><b>5:00</b></div><div><div class="lb"><span class="bar"><span style="width: 83%"></span></span><b>25</b></div><div class="ld">Mashed potatoes, Baked salmon, Brown cabbage</div></div><div><div class="lb"><span class="bar"><span style="width: 100%"></span></span><b>30</b></div><div class="ld">Roasted Brussels sprouts, Egg halves, Glögg</div></div></div>
+<div class="load"><div class="gt"><b>5:30</b></div><div><div class="lb"><span class="bar"><span style="width: 67%"></span></span><b>20</b></div><div class="ld">Pan sauce gravy, Mashed potatoes, Baked salmon, Janssons frestelse, Meatballs</div></div><div><div class="lb"><span class="bar"><span style="width: 83%"></span></span><b>25</b></div><div class="ld">Toasted bread and cheese, Roasted Brussels sprouts, Cold fish plate, Egg halves, Christmas kale salad, Cut fruit bowl</div></div></div>
 </article>
 <article class="sheet chart heatpage" id="kitchen-oven">
 <p class="kicker">Kitchen, page 4 of 5</p>
@@ -246,7 +249,7 @@
 <tr><td class="t">2:00 – 3:00</td><td></td><td></td><td></td></tr>
 <tr><td class="t">3:00 – 4:00</td><td>PREHEAT <strong>400°F</strong> at 3:30</td><td>PREHEAT <strong>200°F</strong> at 3:30</td><td></td></tr>
 <tr><td class="t">4:00 – 5:00</td><td>Janssons frestelse in at 4:00, 1 hour</td><td>Meatballs in from 4:00</td><td></td></tr>
-<tr><td class="t">5:00 – 5:30</td><td>Janssons frestelse out at 5:00. Baked salmon in, 20 min</td><td>Meatballs. Janssons frestelse in at 5:00</td><td>PREHEAT Air fryer <strong>375°F</strong>. Roasted Brussels sprouts, first batch</td></tr>
+<tr><td class="t">5:00 – 5:30</td><td>Janssons frestelse out at 5:00. Baked salmon in at 5:15, 20 min</td><td>Meatballs. Janssons frestelse in at 5:00</td><td>PREHEAT Air fryer <strong>375°F</strong>. Roasted Brussels sprouts, first batch</td></tr>
 <tr><td class="t">5:30 – 6:00</td><td>Baked salmon out</td><td>Meatballs, Janssons frestelse</td><td>Air fryer: second batch. Toaster oven: toast</td></tr>
 </tbody></table>
 <h3>HOLD: off the stove</h3>
@@ -388,8 +391,7 @@
 <h3>Method</h3>
 <div class="step"><span class="num">1</span><span><b class="tag">PREP</b> Slice the cheese thinly and lay it out on a board or plate.</span></div>
 <div class="step"><span class="num">2</span><span><b class="tag">COOK</b> Toast the bread slices in the toaster oven until golden, <strong>3-4 minutes</strong>, in batches.</span></div>
-<div class="step"><span class="num">3</span><span>Serve the toast warm in a basket under a cloth, next to the cheese and the herring.</span></div>
-<div class="step"><span class="num"></span><span><b class="tag">FINISH</b> To the table warm, next to the cheese.</span></div>
+<div class="step"><span class="num">3</span><span><b class="tag">FINISH</b> Serve the toast warm in a basket under a cloth, next to the cheese and the herring.</span></div>
 </div></article>
 <article class="sheet tight" id="meatballs">
 <div class="head">
@@ -497,7 +499,7 @@
 <div class="step"><span class="num">3</span><span>Stir the slurry again, then whisk it into the simmering stock. Simmer <strong>1-2 minutes</strong>, until it coats a spoon. For a thicker gravy, whisk in another 1/2 tbsp of cornstarch stirred into 1 tbsp of cold water.</span></div>
 <div class="step"><span class="num">4</span><span>Stir in the cream mix and simmer <strong>1 minute</strong> more. Taste, then season with salt and white pepper; the stock and soy sauce are already salty.</span></div>
 <div class="step"><span class="num">5</span><span>Put the browned meatballs back in, or serve the gravy in the gravy boat on the side.</span></div>
-<div class="step"><span class="num"></span><span><b class="tag">FINISH</b> Whisk, with a spoon of stock if it is thick. Into a warm jug.</span></div>
+<div class="step"><span class="num"></span><span><b class="tag">FINISH</b> Whisk, with a spoon of stock if it is thick. Into the gravy boat.</span></div>
 </div></article>
 <article class="sheet two compact" id="baked-salmon">
 <div class="head">
@@ -825,8 +827,7 @@
 <div class="step"><span class="num">1</span><span><b class="tag">COOK</b> Toss the sprouts with the olive oil and salt in a bowl.</span></div>
 <div class="step"><span class="num">2</span><span>Air fryer: <strong>375°F</strong> for <strong>12-15 minutes</strong>, shaking the basket halfway, in two batches if the basket is crowded.</span></div>
 <div class="step"><span class="num">3</span><span>Or oven: cut side down on a sheet tray at <strong>425°F</strong> for <strong>20-25 minutes</strong>. At <strong>400°F</strong>, alongside the salmon, allow <strong>25-30 minutes</strong>.</span></div>
-<div class="step"><span class="num">4</span><span>They are done when browned at the edges and tender when pierced. Taste for salt and serve hot.</span></div>
-<div class="step"><span class="num"></span><span><b class="tag">FINISH</b> Straight from the Air fryer to the table.</span></div>
+<div class="step"><span class="num">4</span><span><b class="tag">FINISH</b> They are done when browned at the edges and tender when pierced. Taste for salt and serve hot.</span></div>
 </div></article>
 <article class="sheet tight" id="kale-salad">
 <div class="head">
@@ -1031,6 +1032,6 @@
 </ul></section>
 </div></article>
 
-<!-- published: v29 @ 2026-12-22T00:41Z -->
+<!-- published: v30 @ 2026-12-22T00:51Z -->
 </body>
 </html>
