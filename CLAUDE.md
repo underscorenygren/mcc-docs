@@ -51,6 +51,7 @@ Docs are grouped by concept into **topic folders**. Convention:
 
 <h1>Doc Title</h1>
 <p class="subtitle">One-line description.</p>
+<p class="subtitle">Last updated <time class="updated" datetime="">-</time></p>
 
 <!-- Content here. Use h2 for sections, .card for callouts, .tag for labels -->
 
@@ -60,7 +61,9 @@ Docs are grouped by concept into **topic folders**. Convention:
 
 For docs in subdirectories, adjust the stylesheet path: `href="../../style.css"`.
 
-3. Add a card entry to `index.html` under the appropriate section:
+3. Set the last-updated stamp (see "Last updated" below): `python3 /home/macbook/mcc-tasks/bin/stamp.py path/to/doc.html`, run from the repo root.
+
+4. Add a card entry to `index.html` under the appropriate section:
 
 ```html
 <div class="card">
@@ -72,9 +75,17 @@ For docs in subdirectories, adjust the stylesheet path: `href="../../style.css"`
 </div>
 ```
 
+### Last updated: date and time on every page
+
+Every doc shows when its content last changed as a date and time with the timezone, never a date alone. It is set when the doc is published, not when it is viewed.
+
+- Markup: `<time class="updated" datetime="2026-12-22T18:42:00+00:00">2026-12-22 18:42 UTC</time>` followed by a one-line script that rewrites the text into the reader's timezone ("Dec 22, 2026, 10:42 AM PST"). The UTC text is the fallback without scripts. This script is the one exception to "no JavaScript".
+- Whoever edits a doc updates its stamp before committing: `python3 /home/macbook/mcc-tasks/bin/stamp.py path/to/doc.html` from the repo root. It fills in the template's empty `<time>`, adds the script, sets the time to now when the doc changed, and adds a stamp under the `<h1>` of a doc that has none.
+- Generated pages (the trip pages, the Christmas dinner pages) get it from their builders. Lists of pages (`/all/`, the trip index) show the date and time as well.
+
 ### The generated "All pages" index
 
-The deploy workflow runs `bin/build-all-pages.py` before uploading the site. It writes `all/index.html` (served at `/all/`), listing every HTML page with its title, path and last git change, grouped by folder. A new page appears there without any hand edit; the card on `index.html` is for curation only.
+The deploy workflow runs `bin/build-all-pages.py` before uploading the site. It writes `all/index.html` (served at `/all/`), listing every HTML page with its title, path and the date and time of its last git change, grouped by folder. A new page appears there without any hand edit; the card on `index.html` is for curation only.
 
 - A page with `<meta name="robots" content="noindex">` is left out. Use that for pages published unlisted on purpose.
 - `all/` is gitignored. Preview locally: `python3 bin/build-all-pages.py --root . --out all/index.html --name "MCC Docs" --skip-noindex`

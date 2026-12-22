@@ -82,7 +82,7 @@ def title_of(path, text):
 
 
 def git_dates(repo_dir):
-    """Path (relative to the repo top) -> YYYY-MM-DD of the newest commit touching it."""
+    """Path (relative to the repo top) -> ISO 8601 UTC time of the newest commit touching it."""
     def git(*args):
         return subprocess.run(('git', '-c', 'core.quotepath=off') + args, cwd=repo_dir, check=True,
                               capture_output=True, text=True).stdout
@@ -98,8 +98,8 @@ def git_dates(repo_dir):
             stamp = int(line[1:])
         elif line and stamp > newest.get(line, 0):
             newest[line] = stamp
-    day = lambda s: datetime.fromtimestamp(s, timezone.utc).strftime('%Y-%m-%d')
-    return {path: day(s) for path, s in newest.items()}, top
+    iso = lambda s: datetime.fromtimestamp(s, timezone.utc).isoformat()
+    return {path: iso(s) for path, s in newest.items()}, top
 
 
 def collect(args):
@@ -161,11 +161,14 @@ def render(args, pages):
         parts.append(f'<section class="folder"><h2>{html.escape(folder + "/" if folder else "Top level")} '
                      f'<span class="n">{len(rows)}</span></h2>\n<ul class="pages">')
         for p in rows:
-            search = html.escape(f"{p['title']} {p['path']} {p['date']}".lower(), quote=True)
+            # UTC text to the minute; the script below rewrites it into the reader's timezone.
+            utc = p['date'][:16].replace('T', ' ') + ' UTC' if p['date'] else ''
+            when = f'<time class="local" datetime="{p["date"]}">{utc}</time>' if p['date'] else ''
+            search = html.escape(f"{p['title']} {p['path']} {utc}".lower(), quote=True)
             parts.append(
                 f'<li data-s="{search}"><a href="{html.escape(up + p["href"], quote=True)}">{html.escape(p["title"])}</a>'
                 f'<span class="path">{html.escape(p["path"])}</span>'
-                f'<span class="date">{p["date"]}</span></li>')
+                f'<span class="date">{when}</span></li>')
         parts.append('</ul></section>')
     body = '\n'.join(parts)
     name = html.escape(args.name)
@@ -199,7 +202,7 @@ def render(args, pages):
 </nav>
 
 <h1>All pages</h1>
-<p class="subtitle">Every page on this site, by folder. Generated on each build; the date is the last change in git.</p>
+<p class="subtitle">Every page on this site, by folder. Generated on each build; the date and time is the last change in git, shown in your timezone.</p>
 
 <input id="q" type="search" placeholder="Filter by title, path or date" autocomplete="off" aria-label="Filter pages">
 <div id="count">{len(pages)} pages</div>
@@ -208,6 +211,12 @@ def render(args, pages):
 
 <script>
 (function () {{
+  document.querySelectorAll('time.local').forEach(function (t) {{
+    var d = new Date(t.getAttribute('datetime'));
+    if (isNaN(d)) return;
+    t.title = t.textContent;
+    t.textContent = d.toLocaleString([], {{ year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }});
+  }});
   var q = document.getElementById('q');
   var count = document.getElementById('count');
   var total = {len(pages)};
