@@ -34,7 +34,7 @@
   {"path":"reports/render.html?src=traceability-2026-12-05.json","title":"Traceability Report 2026-12-05","type":"traceability","date":"2026-12-05","datetime":"2026-12-07T08:19:17Z"},
   {"path":"reports/render.html?src=traceability-2026-12-06.json","title":"Traceability Report 2026-12-06","type":"traceability","date":"2026-12-06","datetime":"2026-12-07T08:08:00Z"},
   {"path":"reports/backend-inventory-2026-12-11","title":"Backend inventory: what is used, what JSONL replaces, split and Rust (2026-12-11)","type":"report","date":"2026-12-11","datetime":"2026-12-11T14:45:46+00:00"},
-  {"path":"reports/condo-net-and-tax-2026-12-23","title":"Condo: tax effect and gain or loss from renting","type":"report","date":"2026-12-23","datetime":"2026-12-23T01:28:00+00:00"},
+  {"path":"reports/condo-net-and-tax-2026-12-23","title":"Condo: 2026 result and tax","type":"report","date":"2026-12-23","datetime":"2026-12-23T01:57:00+00:00"},
   {"path":"reports/main-thread-audit-2026-12-22","title":"Audit: is the app's main thread busy? (MCC-131)","type":"report","date":"2026-12-22","datetime":"2026-12-22T21:15:00+00:00"},
   {"path":"reports/message-activity-2026-12-08","title":"Message activity 2026-04-30 to 2026-12-08","type":"report","date":"2026-12-08","datetime":"2026-12-08T14:25:17+00:00"},
   {"path":"reports/mid-turn-messages-2026-12-10","title":"Held chat messages: cause and fix (2026-12-10)","type":"report","date":"2026-12-10","datetime":"2026-12-10T17:51:02+00:00"},
