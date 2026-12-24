@@ -134,6 +134,9 @@
   .cp b.tag { margin-left: 0.4em; }
   .chart .key.foot { margin-top: 0.05in; font-size: 7.5pt; line-height: 1.7; }
   .step b.tag { font-size: 0.62em; }
+  .step.was { font-size: 9.5pt; }
+  .step.was .num { font-size: 10.5pt; white-space: nowrap; }
+  .step.was b.tag { font-size: 0.73em; }
   .hour i.now { font-family: Georgia, "Times New Roman", serif; font-size: 9pt; }
   #plan .meta { font-size: 9.5pt; }
   table.time { font-size: 10.5pt; line-height: 1.25; }
@@ -158,6 +161,8 @@
   table.shop td.n i { font-style: italic; }
   table.shop tr.grp td { border-bottom: 1.5pt solid #000; font-weight: 700; font-size: 9.5pt; letter-spacing: 0.1em; text-transform: uppercase; padding-top: 0.55em; }
   .small { font-size: 10.5pt; }
+  .remaining { border: 0.8pt solid #000; padding: 0.06in 0.14in; margin: 0.1in 0; }
+  .remaining p, .remaining ul { margin: 0.04in 0; }
   .refs { columns: 2; column-gap: 0.4in; font-size: 8.5pt; line-height: 1.25; margin-top: 0.6em; }
   .refs section { break-inside: avoid; margin-bottom: 0.8em; }
   .refs h4 { margin: 0 0 0.2em; font-size: 9.5pt; border-bottom: 1pt solid #000; }
@@ -205,17 +210,17 @@
 </head>
 <body>
 
-<p class="bar"><button type="button" onclick="window.print()">Print</button> <a href="index.html">Menu and buy list</a> · <a href="grocery.html">Grocery list for the phone</a> · <a href="recipes.html">Recipes</a> · <a href="sources.html">Sources</a> · Prints black on white, Letter or A4. · Last updated <time class="updated" datetime="2026-12-23T17:54:00+00:00">2026-12-23 17:54 UTC</time><script>document.querySelectorAll('time.updated,time.local').forEach(function(t){var d=new Date(t.getAttribute('datetime'));if(isNaN(d)||t.title)return;t.title=t.textContent;t.textContent=d.toLocaleString([],{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})})</script></p>
+<p class="bar"><button type="button" onclick="window.print()">Print</button> <a href="index.html">Menu and overview</a> · <a href="recipes.html">Recipes</a> · <a href="sources.html">Sources</a> · <a href="grocery.html">Grocery list</a> · Prints black on white, Letter or A4. · Last updated <time class="updated" datetime="2026-12-24T03:52:00+00:00">2026-12-24 03:52 UTC</time><script>document.querySelectorAll('time.updated,time.local').forEach(function(t){var d=new Date(t.getAttribute('datetime'));if(isNaN(d)||t.title)return;t.title=t.textContent;t.textContent=d.toLocaleString([],{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'})})</script></p>
 
 <article class="sheet">
 <h2>Shopping list</h2><p class="meta">Christmas Dinner, December 24, 2026 · 7 people (6 adults, one 4-year-old)</p>
-<p class="small">Amounts are totals across all recipes. The dish each item is for is in italics.</p>
+<p class="small"><b>The shopping was done on Dec 23. Still to get:</b> Mayonnaise (1 small jar: not bought yet); Pears (1 more: 2 of the 3 were bought). Yukon Gold potatoes: about 3 lb (1.4 kg) bought, 4 lb (1.8 kg) on the list. Russet potatoes: 4 bought, 2 on the list.</p>
+<p class="small">The full list, as shopped from. Amounts are totals across all recipes; the dish each item is for is in italics.</p>
 <table class="shop"><tbody>
 <tr class="grp"><td colspan="4">Fish and meat</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Fresh salmon, one whole side, skin-on</td><td class="a">about 3 lb (1.4 kg)</td><td class="n">In one piece, pin-boned. <i>Salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Smoked salmon</td><td class="a">8-12 oz (200-300 g)</td><td class="n"><i>Fish plate</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Ground meat for the meatballs</td><td class="a"><strong>Lean beef:</strong> 2 lb (900 g), 90% lean or leaner (90/10 or 93/7 on the label)</td><td class="n"><strong>No lean beef:</strong> 2 lb (900 g) ground turkey instead. <i>Meatballs</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Small cooked shrimp (salad shrimp)</td><td class="a">8-12 oz (225-340 g) (1 small bag)</td><td class="n">Cooked, peeled, tail-off; frozen is fine. Size 51/60 or smaller. <i>Egg halves</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Ground meat for the meatballs</td><td class="a">2 lb (900 g) in all</td><td class="n">Half and half: 1 lb (450 g) lean ground beef, 1 lb (450 g) ground turkey. <i>Meatballs</i></td></tr>
 <tr class="grp"><td colspan="4">Dairy and eggs</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Eggs</td><td class="a">10 (1 dozen)</td><td class="n">8 for the egg halves, 2 for the meatballs. <i>Egg halves, Meatballs</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Heavy cream</td><td class="a">3 cups (7 dl) (1 quart carton)</td><td class="n">Regular dairy cream. 2 cups for the Jansson's, 1/2 cup for the gravy, 1/2 cup for the mash; the rest is spare. <i>Jansson's, Meatballs, Mash</i></td></tr>
@@ -235,6 +240,7 @@
 <tr><td class="b"><span></span></td><td class="i">Garlic</td><td class="a">1 head</td><td class="n"><i>Salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Oranges</td><td class="a">7</td><td class="n">Blood oranges if available. <i>Fruit bowl, Kale salad</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Pears</td><td class="a">3</td><td class="n">Ripe but firm. <i>Fruit bowl</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Kiwis</td><td class="a">3</td><td class="n"><i>Fruit bowl</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Bananas</td><td class="a">2</td><td class="n"><i>Fruit bowl</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Pomegranate seeds, ready-to-eat</td><td class="a">1 tub, about 5 oz (150 g)</td><td class="n">Already removed, not a whole pomegranate. <i>Kale salad</i></td></tr>
 </tbody></table>
@@ -243,16 +249,15 @@
 <h2>Shopping list, page 2</h2><p class="meta">Christmas Dinner, December 24, 2026 · 7 people (6 adults, one 4-year-old)</p>
 <table class="shop"><tbody>
 <tr class="grp"><td colspan="4">Shelf items</td></tr>
-<tr><td class="b"><span></span></td><td class="i">Good bread for toasting</td><td class="a">about 14 slices (1 loaf)</td><td class="n">2 slices each. <i>Bread and cheese</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Dark bread for toasting</td><td class="a">about 14 slices (1 loaf)</td><td class="n">2 slices each. <i>Bread and cheese</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Plain breadcrumbs</td><td class="a">3/4 cup + 2 tbsp (2 dl) (1 small pack)</td><td class="n">Or rolled oats for the meatballs (3/4 cup); the Jansson's still needs 2 tbsp of breadcrumbs. <i>Meatballs, Jansson's</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Plain sparkling water</td><td class="a">3/4 cup (1.8 dl) (1 small bottle or can)</td><td class="n">Club soda or seltzer, unflavored. <i>Meatballs</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Soy sauce</td><td class="a">2 tbsp + 1 tsp (1 small bottle)</td><td class="n"><i>Meatballs</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Stock, chicken or beef</td><td class="a">4 cups (1 liter) (1 quart carton)</td><td class="n">Gravy 2 cups, cabbage 2 cups. <i>Meatballs, Brown cabbage</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Anchovy fillets in oil</td><td class="a">1 tin, 2 oz (56 g)</td><td class="n">Ordinary US anchovies, in place of the Swedish ansjovis that IKEA did not have. The Jansson's also takes 1 tsp sugar and 1 tsp vinegar from the kitchen. <i>Jansson's</i></td></tr>
+<tr><td class="b"><span></span></td><td class="i">Anchovy fillets in oil</td><td class="a">1 tin, 2 oz (56 g)</td><td class="n">Ordinary US anchovies. The Jansson's also takes 1 tsp sugar and 1 tsp vinegar from the kitchen. <i>Jansson's</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Sweet chili sauce</td><td class="a">1 bottle</td><td class="n">Sweet and sour chili sauce. <i>Salmon</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Pressed cucumber (pressgurka)</td><td class="a"><strong>IKEA has it:</strong> 1 jar</td><td class="n"><strong>IKEA does not:</strong> nothing, skip it. <i>Meatballs</i></td></tr>
 <tr><td class="b"><span></span></td><td class="i">Mayonnaise</td><td class="a">1/3 cup (80 ml) (1 small jar)</td><td class="n"><i>Egg halves</i></td></tr>
-<tr><td class="b"><span></span></td><td class="i">Mustard: one of these, in order of preference</td><td class="a"><strong>1.</strong> Ready-made sweet mustard, Swedish-style (1 jar), if found</td><td class="n"><strong>2.</strong> Colman's mustard powder (1 tin), to make a sweet mustard at home. <strong>3.</strong> Dijon mustard (1 jar), the fallback. IKEA had no Swedish mustard</td></tr>
+<tr><td class="b"><span></span></td><td class="i">Mustard</td><td class="a">2 kinds</td><td class="n">For the table. No Swedish mustard was found</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Hazelnuts</td><td class="a">about 2 oz (50 g) (1 small bag)</td><td class="n">A small handful. Almonds or pecans also work. <i>Kale salad</i></td></tr>
 <tr class="grp"><td colspan="4">Check the kitchen first (small amounts)</td></tr>
 <tr><td class="b"><span></span></td><td class="i">Olive oil</td><td class="a">about 1/3 cup (80 ml)</td><td class="n"><i>Kale salad, Roasted sprouts</i></td></tr>
@@ -273,6 +278,6 @@
 </tbody></table>
 </article>
 
-<!-- published: v34 @ 2026-12-23T17:54Z -->
+<!-- published: v35 @ 2026-12-24T03:52Z -->
 </body>
 </html>
