@@ -20,6 +20,7 @@
   {"path":"reports/render.html?src=harvest-2026-12-27.json","title":"Harvest Report 2026-12-27","type":"harvest","date":"2026-12-27","datetime":"2026-12-28T05:22:12Z"},
   {"path":"reports/render.html?src=harvest-2026-12-28.json","title":"Harvest Report 2026-12-28","type":"harvest","date":"2026-12-28","datetime":"2026-12-29T05:21:22Z"},
   {"path":"reports/render.html?src=harvest-2026-12-29.json","title":"Harvest Report 2026-12-29","type":"harvest","date":"2026-12-29","datetime":"2026-12-30T05:20:24Z"},
+  {"path":"reports/render.html?src=harvest-2026-12-30.json","title":"Harvest Report 2026-12-30","type":"harvest","date":"2026-12-30","datetime":"2026-12-31T05:24:16Z"},
   {"path":"reports/render.html?src=reaping-2026-12-02.json","title":"Reaping Report 2026-12-02","type":"reaping","date":"2026-12-02","datetime":"2026-12-03T20:37:00Z"},
   {"path":"reports/render.html?src=reaping-2026-12-03.json","title":"Reaping Report 2026-12-03","type":"reaping","date":"2026-12-03","datetime":"2026-12-03T21:15:00Z"},
   {"path":"reports/render.html?src=reaping-2026-12-03c.json","title":"Reaping Report 2026-12-03 (rev c)","type":"reaping","date":"2026-12-03","datetime":"2026-12-04T06:30:00Z"},
